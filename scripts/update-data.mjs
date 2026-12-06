@@ -299,12 +299,15 @@ const items = merge(osm.items, wp.items, od.items, pages, dsNames);
 const firstRun = !prevOut;
 const prevF = new Map((prevOut?.items || []).map((x) => [x[0], x[3]?.f || '']));
 const prevNear = grid((prevOut?.items || []).map((x) => ({ k: x[0], lat: x[1], lon: x[2], f: x[3]?.f || '' })));
+// Kommt ein Datensatz erstmals dazu, sind seine Schränke nicht „neu aufgestellt“, nur neu für uns – nicht als neu markieren
+const knownDs = new Set((prevOut?.datasets || []).map((d) => d.name));
+const fromNewSource = (it) => it.t.od != null && !it.t.osm && it.t.wp == null && !knownDs.has(dsNames[it.t.od]);
 const added = [];
 for (const it of items) {
   if (prevF.has(it.k)) { if (prevF.get(it.k)) it.t.f = prevF.get(it.k); continue; }
   const p = prevNear(it);
   if (p) { if (p.f) it.t.f = p.f; continue; }
-  if (!firstRun) { it.t.f = TODAY; added.push(it); }
+  if (!firstRun && !fromNewSource(it)) { it.t.f = TODAY; added.push(it); }
 }
 const nowNear = grid(items), nowKeys = new Set(items.map((i) => i.k));
 const removed = (prevOut?.items || []).filter((x) => !nowKeys.has(x[0]) && !nowNear({ lat: x[1], lon: x[2] }));
