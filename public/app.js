@@ -65,6 +65,12 @@
   });
   map.addLayer(cluster);
 
+  // Infobox nicht hinter der Liste verstecken: links Platz fürs Panel lassen (am Handy unten fürs Bottom-Sheet)
+  const popupOpts = () => {
+    const wide = !matchMedia('(max-width: 760px)').matches;
+    return { maxWidth: 300, autoPanPaddingTopLeft: [wide ? $('panel').getBoundingClientRect().right + 16 : 12, 16], autoPanPaddingBottomRight: [16, 24] };
+  };
+
   // Einheitliches Format: { id, lat, lon, t: { n, a, pl, ty, s, o, b, d, wc, bk, web, img, wp, osm, f } }
   const items = new Map();
   let pages = [], me = null, meMarker = null, onlyNew = false;
@@ -74,7 +80,7 @@
     const fresh = [];
     for (const it of list) {
       if (items.has(it.id)) continue;
-      it.marker = L.marker([it.lat, it.lon], { icon: isNew(it) ? newIcon : pinIcon, title: title(it) }).bindPopup(() => popup(it), { maxWidth: 300 });
+      it.marker = L.marker([it.lat, it.lon], { icon: isNew(it) ? newIcon : pinIcon, title: title(it) }).bindPopup(() => popup(it), popupOpts());
       items.set(it.id, it); fresh.push(it.marker);
     }
     cluster.addLayers(fresh);
