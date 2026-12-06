@@ -42,4 +42,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           npm install --no-audit --no-fund
+          node scripts/fonts.mjs
           npx --no-install wrangler deploy
