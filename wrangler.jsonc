@@ -1,7 +1,12 @@
 {
   "name": "lesefund",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  // Statische App; nur /api/* läuft durch den Worker (Push „Neu in deiner Nähe“)
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "PUSH", "id": "1e2c96e9ae524cb8aa1eafd583ac2681" }],
+  // 28 Minuten nach dem Datenabgleich (17 */3) nach neuen Schränken schauen und Push verschicken
+  "triggers": { "crons": ["45 */3 * * *"] },
   "routes": [
     { "pattern": "lesefund.kowalski.dev", "custom_domain": true }
     // später: ,{ "pattern": "lesefund.app", "custom_domain": true }

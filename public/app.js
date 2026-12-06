@@ -499,6 +499,7 @@
     nearEl.replaceChildren(...l.map(({ it, d }) => listItem(it, fmtKm(d))));
     renderTour(l);
     $('stamps').hidden = true;
+    paintPush();
   }
   // Bücherschrank-Tour: vom Standort aus immer zum nächsten Schrank, max. 5 Stopps im Umkreis von 3 km, zu Fuß
   function renderTour(l) {
@@ -515,6 +516,46 @@
     t.replaceChildren(ic('walk'), el('span', null, `Tour zu ${stops.length} Schränken · ${fmtKm(len * 1.25)} zu Fuß`));
     t.hidden = false;
   }
+  /* ---------- Push: „Neu in deiner Nähe“ ---------- */
+  const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const iosBrowser = /iPhone|iPad|iPod/.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone;
+  let PUSHCFG = store('lesefund-push', 'null');
+  const savePushCfg = async (cfg) => {
+    PUSHCFG = cfg;
+    try { if (cfg) localStorage.setItem('lesefund-push', JSON.stringify(cfg)); else localStorage.removeItem('lesefund-push'); } catch (e) {}
+    try { const c = await caches.open('lesefund-push'); if (cfg) await c.put('/__push', new Response(JSON.stringify({ lat: cfg.lat, lon: cfg.lon, r: cfg.r }))); else await c.delete('/__push'); } catch (e) {}
+  };
+  function paintPush() {
+    const b = $('push');
+    if ((!pushOk && !iosBrowser) || (!me && !PUSHCFG) || mode !== 'all') { b.hidden = true; return; }
+    b.hidden = false;
+    b.classList.toggle('on', !!PUSHCFG);
+    const txt = el('span');
+    if (PUSHCFG) txt.append(el('b', null, 'Benachrichtigung an.'), ` Neue Schränke im Umkreis von ${PUSHCFG.r} km. Tippen zum Ausschalten.`);
+    else txt.append(el('b', null, 'Neu in deiner Nähe?'), ' Ich sag Bescheid, wenn ein Schrank dazukommt.');
+    b.replaceChildren(ic(PUSHCFG ? 'check' : 'spark'), txt);
+  }
+  async function togglePush() {
+    if (iosBrowser && !pushOk) { toast('Auf dem iPhone: erst „Zum Home-Bildschirm“, dann in der App einschalten'); return; }
+    if (!pushOk) return;
+    const reg = await navigator.serviceWorker.ready;
+    if (PUSHCFG) {
+      try { const sub = await reg.pushManager.getSubscription(); if (sub) { await fetch('/api/push/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }); await sub.unsubscribe(); } } catch (e) {}
+      await savePushCfg(null); paintPush(); toast('Benachrichtigungen aus'); return;
+    }
+    if (!me) { toast('Tippe erst auf „In meiner Nähe“'); return; }
+    try {
+      if (await Notification.requestPermission() !== 'granted') { toast('Benachrichtigungen sind blockiert'); return; }
+      const { key } = await (await fetch('/api/push/key')).json();
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((key.length + 3) % 4)), (c) => c.charCodeAt(0)) });
+      const res = await fetch('/api/push/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint, lat: me.lat, lon: me.lon, r: 5 }) });
+      const j = await res.json(); if (!res.ok) throw new Error(j.error);
+      await savePushCfg({ lat: j.lat, lon: j.lon, r: j.r }); paintPush(); toast('Ich sag Bescheid, wenn in deiner Nähe ein Schrank dazukommt');
+    } catch (e) { toast('Hat nicht geklappt – bitte später nochmal'); }
+  }
+  $('push').addEventListener('click', togglePush);
+  paintPush();
+
   const BADGES = [[1, 'Erster Fund'], [5, 'Bücherwurm'], [10, 'Leseratte'], [25, 'Schrankkenner'], [50, 'Regalprofi'], [100, 'Lesefund-Legende']];
   function renderStamps() {
     const box = $('stamps'), ids = Object.keys(BEEN), n = ids.length;
@@ -529,7 +570,7 @@
     box.hidden = false;
   }
   function renderMode() {
-    $('tour').hidden = true;
+    $('tour').hidden = true; $('push').hidden = true;
     if (mode === 'been') renderStamps(); else $('stamps').hidden = true;
     const l = [...items.values()].filter(shown).sort((a, b) => me ? dist(me, a) - dist(me, b) : (b.t.f || '').localeCompare(a.t.f || '')).slice(0, 80);
     nearEl.replaceChildren(...l.map((it) => listItem(it, me ? fmtKm(dist(me, it)) : (mode === 'new' ? fmtDate(it.t.f) : ''))));
@@ -723,6 +764,7 @@
     if (it) openItem(it, true, true);
     else if (q.get('aktion') === 'naehe') locate();
     else if (q.get('aktion') === 'gemerkt') setMode('fav');
+    else if (q.get('aktion') === 'neu') setMode('new');
   }
   init();
 })();
