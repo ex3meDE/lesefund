@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesefund | kowalski.dev</title>
+<meta name="description" content="Lesefund: alle öffentlichen Bücherschränke in Deutschland auf einer Karte – mit Route über Google Maps. Täglich aktualisiert.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#panel">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="kowalski.dev – Lesefund">
+      <span class="logo-txt">kowalski<span class="dot-dev">.dev</span></span>
+      <span class="moin" id="moin" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span><span class="moin-txt">Moin!</span></span>
+    </a>
+    <span class="app-name">📚 Lesefund</span>
+    <div class="top-r">
+      <span class="pill" id="count" title="Geladene Bücherschränke">📚 –</span>
+      <button class="icon-btn" id="theme" type="button" aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel">🌓</button>
+    </div>
+  </div>
+  <div class="read-progress" id="progress"></div>
+</header>
+
+<main class="app">
+  <div id="map" class="map" role="region" aria-label="Karte der Bücherschränke">
+    <noscript><p class="nojs">Die Karte braucht JavaScript. Alle Bücherschränke findest du auch auf <a href="https://www.openstreetmap.org">openstreetmap.org</a>.</p></noscript>
+  </div>
+
+  <button class="area-btn" id="loadArea" type="button" hidden>🔄 Diesen Ausschnitt laden</button>
+
+  <section class="panel" id="panel" aria-labelledby="ptitle">
+    <button class="grip" id="grip" type="button" aria-expanded="true" aria-controls="pbody"><span></span><span class="sr">Liste ein- oder ausklappen</span></button>
+    <div class="p-head">
+      <p class="eyebrow">Tauschen statt kaufen</p>
+      <h1 id="ptitle">Offene Bücherschränke</h1>
+    </div>
+    <div class="p-body" id="pbody">
+      <form class="search" id="search" role="search">
+        <label class="sr" for="q">Ort oder Adresse suchen</label>
+        <input id="q" type="search" placeholder="Ort oder Adresse, z. B. Hamburg" autocomplete="off" enterkeyhint="search">
+        <button class="btn ghost" type="submit">Suchen</button>
+      </form>
+      <button class="btn primary wide" id="locate" type="button"><span aria-hidden="true">📍</span> Bücherschränke in meiner Nähe</button>
+      <button class="chip" id="newChip" type="button" aria-pressed="false" hidden>✨ neu</button>
+      <p class="status" id="status" role="status">Lade Bücherschränke …</p>
+      <ol class="near" id="near" aria-label="Nächste Bücherschränke"></ol>
+      <p class="foot">Daten täglich aktualisiert aus <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) und den <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Bücherschrank-Listen der Wikipedia</a> (CC BY-SA 4.0). Fehlt ein Schrank? Trag ihn in der Wikipedia-Liste deines Bundeslands oder auf <a href="https://www.openstreetmap.org">openstreetmap.org</a> ein – er erscheint dann am nächsten Tag hier.</p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
