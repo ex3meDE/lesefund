@@ -53,7 +53,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          IMPRESSUM_NAME: ${{ vars.IMPRESSUM_NAME }}
+          IMPRESSUM_ANSCHRIFT: ${{ vars.IMPRESSUM_ANSCHRIFT }}
+          IMPRESSUM_EMAIL: ${{ vars.IMPRESSUM_EMAIL }}
         run: |
           npm install --no-audit --no-fund
           node scripts/assets.mjs
+          node scripts/build.mjs
           npx --no-install wrangler deploy

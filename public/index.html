@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesefund – Bücherschränke in deiner Nähe</title>
+<meta property="og:image" content="https://lesefund.kowalski.dev/og.png">
+<meta property="og:title" content="Lesefund – Bücherschränke in deiner Nähe">
 <meta name="description" content="Lesefund zeigt fast 8.000 öffentliche Bücherschränke in Deutschland auf einer Karte – mit Route dorthin. Täglich aktualisiert aus Wikipedia und OpenStreetMap.">
 <meta name="theme-color" content="#1B2236">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lesefund">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#panel">Zum Inhalt springen</a>
@@ -71,6 +73,7 @@
       <ol class="list" id="near" aria-label="Bücherschränke in der Nähe"></ol>
       <a class="report" id="report" href="https://mapcomplete.org/bookcases?language=de" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>Schrank fehlt?</b> Hier eintragen – er erscheint dann in wenigen Stunden in Lesefund.</span></a>
       <button class="unhide" id="unhide" type="button" hidden></button>
+      <p class="links"><a href="/orte/">Alle Orte</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
       <p class="foot">Alle drei Stunden aktualisiert aus den <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia-Listen</a> (CC BY-SA 4.0), <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) und offenen Daten von Städten und Ländern über <a href="https://www.govdata.de">GovData</a> (je Schrank verlinkt). Eingetragen wird über MapComplete direkt in OpenStreetMap, damit die Daten für alle offen bleiben.</p>
       </div>
       <article class="detail" id="detail" hidden aria-live="polite"></article>
@@ -79,7 +82,7 @@
   <div class="toast" id="toast" role="status" hidden></div>
 </main>
 
-<script src="vendor/maplibre-gl.js"></script>
-<script src="app.js"></script>
+<script src="/vendor/maplibre-gl.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
