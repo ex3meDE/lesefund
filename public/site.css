@@ -216,7 +216,7 @@ h1 { margin: 0 0 6px; padding-right: 40px; font: 700 27px/1.08 var(--serif); let
 .fab svg { width: 24px; height: 24px; }
 .fab:active { transform: scale(.94); }
 @media (min-width: 761px) { .fab { display: none; } }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips { flex: none; display: flex; gap: 8px; flex-wrap: wrap; }
 .chips .chip { min-height: 38px; border-radius: 999px; }
 .chip.fav { border-color: var(--line); background: var(--card); color: var(--text); }
 .chip.fav svg { color: var(--poppy); }
@@ -267,3 +267,34 @@ body.offline .count::after { content: " · offline"; color: #B9BDC9; font-weight
 }
 
 @media print { .bar, .panel { display: none; } .app { height: 100vh; } }
+
+/* Filter, Stempelheft, Tour */
+.filters { flex: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px 2px; }
+.filters::-webkit-scrollbar { display: none; }
+.fchip { flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card-2); color: var(--muted); font: 600 13px/1 var(--sans); cursor: pointer; }
+.fchip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+:root[data-theme="dark"] .fchip[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: #1B2236; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fchip[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: #1B2236; } }
+.panel.is-detail .filters { display: none; }
+.dstamp { min-height: 42px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 12px; border: 1.5px dashed #2F7D5B; background: var(--card); color: #2F7D5B; font: 700 13.5px/1 var(--sans); cursor: pointer; transition: transform .15s, background .2s; }
+.dstamp svg { width: 18px; height: 18px; }
+.dstamp:active { transform: scale(.95); }
+.dstamp.on { border-style: solid; background: #2F7D5B; color: #fff; }
+:root[data-theme="dark"] .dstamp:not(.on) { color: #6FCF9F; border-color: #6FCF9F; }
+.stamps { margin: 4px 0 10px; padding: 14px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); }
+.st-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.st-num { font: 700 30px/1 var(--serif); color: #2F7D5B; }
+.st-head small { color: var(--faint); }
+.badges { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.badges li { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; border: 1.5px dashed var(--line); text-align: center; color: var(--faint); opacity: .7; }
+.badges li svg { width: 24px; height: 24px; }
+.badges li b { font-size: 12.5px; line-height: 1.2; }
+.badges li small { font-size: 11px; }
+.badges li.got { opacity: 1; border-style: solid; border-color: #2F7D5B; color: var(--text); background: color-mix(in srgb, #2F7D5B 10%, var(--card)); transform: rotate(-2deg); }
+.badges li.got:nth-child(even) { transform: rotate(1.5deg); }
+.badges li.got svg { color: #2F7D5B; }
+.st-next { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.btn.tour { width: 100%; margin: 4px 0 10px; background: var(--yellow-soft); color: var(--text); border: 1.5px solid var(--yellow-2); white-space: normal; text-align: left; }
+.btn.tour svg { flex: none; }
+@media (prefers-reduced-motion: reduce) { .badges li.got { transform: none; } }
+.toast { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; }

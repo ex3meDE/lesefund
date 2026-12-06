@@ -63,6 +63,13 @@
       <div class="chips">
         <button class="chip fav" id="favChip" type="button" aria-pressed="false">Gemerkt</button>
         <button class="chip" id="newChip" type="button" aria-pressed="false" hidden>Neu</button>
+        <button class="chip fav" id="beenChip" type="button" aria-pressed="false">Stempelheft</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter">
+        <button class="fchip" type="button" data-f="h24" aria-pressed="false">Rund um die Uhr</button>
+        <button class="fchip" type="button" data-f="wc" aria-pressed="false">Barrierefrei</button>
+        <button class="fchip" type="button" data-f="kids" aria-pressed="false">Kinderbücher</button>
+        <button class="fchip" type="button" data-f="img" aria-pressed="false">Mit Foto</button>
       </div>
       <div class="install" id="install" hidden>
         <p><b>Lesefund als App</b><span id="instTxt"></span></p>
@@ -70,7 +77,9 @@
       </div>
       <div id="list">
       <p class="status" id="status" role="status">Lade Bücherschränke …</p>
+      <div class="stamps" id="stamps" hidden></div>
       <ol class="list" id="near" aria-label="Bücherschränke in der Nähe"></ol>
+      <a class="btn tour" id="tour" href="#" target="_blank" rel="noopener" hidden></a>
       <a class="report" id="report" href="https://mapcomplete.org/bookcases?language=de" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>Schrank fehlt?</b> Hier eintragen – er erscheint dann in wenigen Stunden in Lesefund.</span></a>
       <button class="unhide" id="unhide" type="button" hidden></button>
       <p class="links"><a href="/orte/">Alle Orte</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
