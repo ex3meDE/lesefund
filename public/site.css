@@ -158,6 +158,27 @@ h1 { margin: 0 0 6px; padding-right: 40px; font: 700 27px/1.08 var(--serif); let
 .report b { color: var(--text); }
 .pp .fix { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
 .pp .fix svg { width: 14px; height: 14px; }
+.gone { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); display: grid; gap: 10px; }
+.gone-open { justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--muted); font: 600 14px/1 var(--sans); cursor: pointer; }
+.gone-open:hover { border-color: var(--poppy); color: var(--poppy); }
+.gone-open svg, .gone-known svg, .gone-done svg { width: 16px; height: 16px; }
+.gone-form { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--poppy-soft); }
+.gone-form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.gone-form legend { font: 700 16px/1.3 var(--serif); margin-bottom: 4px; color: var(--text); }
+.radio { display: flex; gap: 10px; align-items: center; min-height: 36px; font-size: 14.5px; color: var(--text); cursor: pointer; }
+.radio input { width: 20px; height: 20px; accent-color: var(--poppy); }
+.gone-form textarea { width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; resize: vertical; }
+.gone-info { margin: 0; font-size: 12.5px; color: var(--muted); }
+.gone-acts { display: flex; gap: 8px; }
+.gone-acts .btn { min-height: 42px; }
+.gone-msg { margin: 0; font-size: 13.5px; color: var(--poppy); }
+.gone-msg:empty { display: none; }
+.gone-done, .gone-known { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--muted); }
+.gone-done svg { color: #2E7D5B; margin-top: 2px; }
+.gone-known { padding: 10px 12px; border-radius: 10px; background: var(--yellow-soft); color: var(--text); }
+.gone-known svg { color: var(--poppy); margin-top: 2px; }
+.gone-hide { justify-self: start; min-height: 40px; }
+.unhide { justify-self: start; align-self: flex-start; margin-top: 4px; border: 0; background: none; padding: 6px 0; font: 600 13px/1.3 var(--sans); color: var(--muted); text-decoration: underline; text-decoration-color: var(--yellow-2); cursor: pointer; }
 .foot { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line-2); font-size: 12.5px; color: var(--faint); }
 
 /* ---------- Infobox ---------- */
