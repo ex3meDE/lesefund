@@ -153,31 +153,59 @@ async function loadOsm() {
 }
 
 // Städte und Orte (für die Stadtseiten): einmal pro Woche
-// Orte in drei Teilabfragen (alles auf einmal ist den öffentlichen Overpass-Servern zu groß)
-const Q_PLACES = (types) => `[out:json][timeout:300][maxsize:1073741824];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(${types})$"]["name"](area.a);out qt;`;
-const PLACE_KIND = { city: 1, town: 0, village: 'v' };   // alles andere (suburb, quarter) = 's'
-async function loadPlaces() {
-  const all = [], deadline = Date.now() + 12 * 60e3;   // höchstens 12 Minuten, der Lauf hat insgesamt 30
-  for (const types of ['city|town', 'village', 'suburb|quarter']) {
-    let part = null;
-    for (let round = 0; round < 2 && !part; round++) for (const url of OVERPASS) {
-      if (Date.now() > deadline) throw new Error('Zeitlimit – behalte alte Ortsliste');
-      try {
-        const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(Q_PLACES(types)), signal: AbortSignal.timeout(Math.max(30000, Math.min(320000, deadline - Date.now()))) });
-        const tx = await r.text();
-        if (!r.ok || !tx.trimStart().startsWith('{')) throw new Error(url + ' ' + r.status);
-        const j = JSON.parse(tx);
-        if (j.remark && /error|runtime/i.test(j.remark)) throw new Error(url + ' ' + j.remark.slice(0, 80));
-        part = j.elements.filter((e) => e.lat && e.tags?.name).map((e) => [e.tags.name, Math.round(e.lat * 1e4) / 1e4, Math.round(e.lon * 1e4) / 1e4, PLACE_KIND[e.tags.place] ?? 's']);
-        if (!part.length) { part = null; throw new Error(url + ' leer'); }
-        log(`   ${types}: ${part.length}`);
-        break;
-      } catch (e) { log('  Orte:', e.message); await sleep(10000); }
-    }
-    if (!part) throw new Error('Overpass nicht erreichbar (' + types + ')');
-    all.push(...part);
+// Städte (für die Stadtseiten) aus OpenStreetMap; scheitert Overpass, bleiben die Städte der letzten Liste.
+// Dörfer und Ortsteile (für Schränke ohne Namen) aus GeoNames (CC BY 4.0) – eine feste Datei statt einer
+// riesigen Overpass-Abfrage, die die öffentlichen Server nicht schaffen.
+const Q_CITIES = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(city|town)$"]["name"](area.a);out qt;';
+const GEONAMES = 'https://download.geonames.org/export/dump/DE.zip';
+const round4 = (x) => Math.round(x * 1e4) / 1e4;
+export function parseGeonames(txt) {
+  const out = [];
+  for (const line of txt.split('\n')) {
+    const c = line.split('\t');
+    if (c[6] !== 'P' || /^PPL(H|Q|W|CH)$/.test(c[7]) || !c[1]) continue;   // keine historischen/verlassenen Orte
+    out.push([c[1], round4(+c[4]), round4(+c[5]), c[7] === 'PPLX' ? 's' : 'v']);
   }
-  return all.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
+  return out;
+}
+async function loadCities(prev) {
+  const deadline = Date.now() + 8 * 60e3;
+  for (let round = 0; round < 2; round++) for (const url of OVERPASS) {
+    if (Date.now() > deadline) break;
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(Q_CITIES), signal: AbortSignal.timeout(Math.max(30000, Math.min(260000, deadline - Date.now()))) });
+      const tx = await r.text();
+      if (!r.ok || !tx.trimStart().startsWith('{')) throw new Error(url + ' ' + r.status);
+      const els = JSON.parse(tx).elements.filter((e) => e.lat && e.tags?.name);
+      if (els.length < 1000) throw new Error(url + ' nur ' + els.length);
+      return els.map((e) => [e.tags.name, round4(e.lat), round4(e.lon), e.tags.place === 'city' ? 1 : 0]);
+    } catch (e) { log('  Städte:', e.message); await sleep(10000); }
+  }
+  const old = (prev?.items || []).filter((p) => p[3] === 1 || p[3] === 0);
+  if (old.length < 1000) throw new Error('Städte nicht abrufbar');
+  log('   Städte: Overpass nicht erreichbar – behalte die letzten ' + old.length);
+  return old;
+}
+async function loadVillages(prev) {
+  try {
+    const r = await fetch(GEONAMES, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(120000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const { execFileSync } = await import('node:child_process'), os = await import('node:os'), path = await import('node:path');
+    const zip = path.join(os.tmpdir(), 'geonames-DE.zip');
+    await fs.writeFile(zip, Buffer.from(await r.arrayBuffer()));
+    const list = parseGeonames(execFileSync('unzip', ['-p', zip, 'DE.txt'], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8'));
+    if (list.length < 10000) throw new Error('nur ' + list.length + ' Orte');
+    return list;
+  } catch (e) {
+    const old = (prev?.items || []).filter((p) => p[3] === 'v' || p[3] === 's');
+    log('  Dörfer/Ortsteile (GeoNames):', e.message, old.length ? '– behalte die letzten ' + old.length : '');
+    return old;
+  }
+}
+async function loadPlaces(prev) {
+  const cities = await loadCities(prev), villages = await loadVillages(prev);
+  log(`   ${cities.length} Städte, ${villages.length} Dörfer und Ortsteile`);
+  return [...cities, ...villages].sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
 }
 
 /* ---------------- Offene Daten der Städte und Länder (GovData) ---------------- */
@@ -282,8 +310,8 @@ else try {
 
 const prevPlaces = await readJson(F.places, null);
 if (FORCE || HOURS(prevPlaces?.fetchedAt) > 24 * 7) try {
-  log('🏙️  Städte und Orte …'); const list = await loadPlaces();
-  if (list.length > 5000) await writeJson(F.places, { fetchedAt: NOW, items: list }, false);   // höchstens ein Commit pro Woche
+  log('🏙️  Städte und Orte …'); const list = await loadPlaces(prevPlaces);
+  if (list.length > 1000) await writeJson(F.places, { fetchedAt: NOW, items: list }, false);   // höchstens ein Commit pro Woche
   log(`   ${list.length} Städte und Orte`);
 } catch (e) { log('⚠️  Orte:', e.message); }
 

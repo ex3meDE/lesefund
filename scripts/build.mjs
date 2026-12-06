@@ -63,7 +63,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
 <main class="doc">
 ${body}
 </main>
-<footer class="pfoot"><a href="/">Karte</a> · <a href="/orte/">Alle Orte</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><br>Daten: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0), <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), offene Daten über <a href="https://www.govdata.de">GovData</a> · Stand ${esc(data.updated.split('-').reverse().join('.'))}</footer>
+<footer class="pfoot"><a href="/">Karte</a> · <a href="/orte/">Alle Orte</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><br>Daten: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0), <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), offene Daten über <a href="https://www.govdata.de">GovData</a>, Ortsnamen: <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0) · Stand ${esc(data.updated.split('-').reverse().join('.'))}</footer>
 </body>
 </html>
 `;
@@ -147,7 +147,7 @@ const contact = name && addr && mail
 await write('impressum/index.html', shell({ title: 'Impressum – Lesefund', desc: 'Impressum von Lesefund.', path: '/impressum/', robots: 'noindex', body: `<h1>Impressum</h1>
 <h2>Angaben gemäß § 5 DDG</h2>${contact}
 <h2>Verantwortlich für den Inhalt</h2><p>${esc(name || 'siehe oben')}</p>
-<h2>Daten und Haftung</h2><p>Lesefund zeigt Bücherschränke aus offenen Quellen: den Wikipedia-Listen öffentlicher Bücherschränke (CC BY-SA 4.0), OpenStreetMap (ODbL) und offenen Daten von Städten und Ländern (Lizenz jeweils beim Schrank). Die Angaben werden regelmäßig abgeglichen, können aber unvollständig oder veraltet sein. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
+<h2>Daten und Haftung</h2><p>Lesefund zeigt Bücherschränke aus offenen Quellen: den Wikipedia-Listen öffentlicher Bücherschränke (CC BY-SA 4.0), OpenStreetMap (ODbL) und offenen Daten von Städten und Ländern (Lizenz jeweils beim Schrank). Ortsnamen für Schränke ohne Adresse stammen aus OpenStreetMap und <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0). Die Angaben werden regelmäßig abgeglichen, können aber unvollständig oder veraltet sein. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
 <p>Die Karte stammt von <a href="https://openfreemap.org">OpenFreeMap</a> auf Basis von OpenStreetMap, ersatzweise von <a href="https://basemap.de">basemap.de</a> (© BKG).</p>` }));
 
 await write('datenschutz/index.html', shell({ title: 'Datenschutz – Lesefund', desc: 'Datenschutzerklärung von Lesefund.', path: '/datenschutz/', robots: 'noindex', body: `<h1>Datenschutz</h1>
