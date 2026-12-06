@@ -1,0 +1,332 @@
+{
+ "updated": "2026-12-06",
+ "fetchedAt": "2026-12-06T14:09:51.103Z",
+ "datasets": [
+  {
+   "name": "offentliche-bucherschranke",
+   "title": "Öffentliche Bücherschränke",
+   "org": "Land Rheinland-Pfalz",
+   "license": "CC0",
+   "url": "https://www.govdata.de/suche/daten/offentliche-bucherschranke",
+   "count": 20
+  },
+  {
+   "name": "standorte-der-give-boxen-und-offentlichen-bucherregale",
+   "title": "Standorte der Give-Boxen und öffentlichen Bücherregale",
+   "org": "Open.NRW",
+   "license": "dl-de/by-2.0",
+   "url": "https://www.govdata.de/suche/daten/standorte-der-give-boxen-und-offentlichen-bucherregale",
+   "count": 8
+  }
+ ],
+ "items": [
+  {
+   "lat": 49.69471,
+   "lon": 6.62726,
+   "name": "Niedermennig (Bücherschrank Westenergie)",
+   "addr": "Am Herrenberg 3, 54329 Konz",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.69629,
+   "lon": 6.57421,
+   "name": "Bücherschrank Konz",
+   "addr": "Brückenstraße 31, 54329 Konz",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.70437,
+   "lon": 6.59678,
+   "name": "Bücherschrank Roscheid",
+   "addr": "Roscheiderhof 3, 54329 Konz",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.72386,
+   "lon": 6.63646,
+   "name": "Bücherschrank Simone-de-Beauvoir-Straße",
+   "addr": "Simone-de-Beauvoir-Straße 45, 54294 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "in gelber Telefonzelle ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.73616,
+   "lon": 6.63364,
+   "name": "Bücherschrank Im Schammat",
+   "addr": "Im Schammat 13a, 54294 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "in roter Telefonzelle ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.74148,
+   "lon": 6.64192,
+   "name": "Bücherschrank Rotbachstraße",
+   "addr": "Rotbachstraße 21, 54295 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.74317,
+   "lon": 6.68787,
+   "name": "Bücherecke Im Treff",
+   "addr": "Im Treff, 54296 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "Typ: Büchertisch und -regal ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.74738,
+   "lon": 6.68319,
+   "name": "Bücherschrank am Studentenwohnheim",
+   "addr": "Ober Kleeburg 2, 54296 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "Typ: Bücherschrank in roter Telefonzelle ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.74738,
+   "lon": 6.63322,
+   "name": "Bücherschrank Eberhardstraße/Weidegasse",
+   "addr": "Eberhardstraße 48, 54290 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.75137,
+   "lon": 6.64031,
+   "name": "Bücherzelle Tufa",
+   "addr": "Wechselstraße 2, 54290 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "in hellblauer Telefonzelle ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.75378,
+   "lon": 6.67515,
+   "name": "Bücherregal Petris-Buch",
+   "addr": "Klaus-Kordel-Straße 4, 54296 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "Typ: Offener Bücherregal im Zwo65 ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.75919,
+   "lon": 6.66171,
+   "name": "Bücherschrank Schloßpark Kürenz",
+   "addr": "Zum Schlosspark 56, 54295 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.76121,
+   "lon": 6.64257,
+   "name": "Bücherregal Nordallee",
+   "addr": "Nordallee 7, 54292 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "Typ: Bücherregal im Dietrich Bonhoeffer Haus. ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.76202,
+   "lon": 6.73345,
+   "name": "Bücherschrank (Jugendring Kasel e.V.)",
+   "addr": "Schulstraße 8-9, 54317 Kasel",
+   "hours": "",
+   "operator": "",
+   "note": ", Telefonzelle ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.76387,
+   "lon": 6.59521,
+   "name": "Sirzenich (Westenergie Bücherschrank)",
+   "addr": "Hauptstraße 20, 54311 Trierweiler",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "www.westenergie.de/de/fuer-kommunen/regionales-engagement/kultur-und-soziales/buecherschraenke.html",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.77023,
+   "lon": 6.65442,
+   "name": "Bücherschrank auf dem Hauptfriedhof",
+   "addr": "An der Hospitalsmühle 18, 54292 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.81044,
+   "lon": 6.68675,
+   "name": "Bücherzelle Ehrang",
+   "addr": "Niederstraße 140, 54293 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "Standort: Öffentlicher Platz neben Haus Nr. 140 · Typ: rote ehemalige Telefonzelle ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.82323,
+   "lon": 6.75316,
+   "name": "Schweich (Westenergie Bücherschrank)",
+   "addr": "Richtstraße 42, 54338 Schweich",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "website": "www.westenergie.de/de/fuer-kommunen/regionales-engagement/kultur-und-soziales/buecherschraenke.html",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.82394,
+   "lon": 6.70441,
+   "name": "Bücherzelle Quint",
+   "addr": "Von-Pidoll-Straße, 54293 Trier",
+   "hours": "",
+   "operator": "",
+   "note": "Standort: Ecke Koblenzer Straße ·",
+   "website": "",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 49.83883,
+   "lon": 6.63428,
+   "name": "Kordel (Westenergie Bücherschrank)",
+   "addr": "Bahnhofstraße, 54306 Kordel",
+   "hours": "",
+   "operator": "",
+   "note": "Standort: im Park am Altbach ·",
+   "website": "www.westenergie.de/de/fuer-kommunen/regionales-engagement/kultur-und-soziales/buecherschraenke.html",
+   "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 51.90274,
+   "lon": 7.62657,
+   "name": "Hiltrup Meesenstiege",
+   "addr": "Hiltrup am E-Center, Meesenstiege 54, 48165 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Nordrhein-Westfalen",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.90332,
+   "lon": 7.64295,
+   "name": "Hiltrup Marktallee",
+   "addr": "Hiltrup Ecke Marktallee/Hohe Geest, Hohe Geest 1, 48165 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Nordrhein-Westfalen",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.90597,
+   "lon": 7.66384,
+   "name": "Hiltrup Osttor",
+   "addr": "Hiltrup neben \"Das andere Restaurant\", Osttor 60, 48165 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Nordrhein-Westfalen",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.92621,
+   "lon": 7.62007,
+   "name": "Alte Post",
+   "addr": "Bürger- und Beratungszentrum Alte Post in Berg Fidel, Rincklakeweg 21, 48153 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.94056,
+   "lon": 7.60388,
+   "name": "Blau-Weiß Aasee",
+   "addr": "Multifunktionshaus von Blau-Weiß Aasee, Bonhoefferstraße 54, 48151 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.96531,
+   "lon": 7.62154,
+   "name": "Rosenplatz",
+   "addr": "Rosenplatz im Kuhviertel",
+   "hours": "immer",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.97013,
+   "lon": 7.55701,
+   "name": "Haus Mariengrund x 2",
+   "addr": "Haus Mariengrund, Nünningweg 133, 48161 Münster",
+   "hours": "immer",
+   "operator": "Ludgerusgemeinschaft e.V.",
+   "note": "Dort gibt es zwei Giveboxen: 1. Der Schrank bei den Wurzelkindern ist für Kinderkleidung, Kinderbücher und Spielzeug. 2. Der Schrank am Holzhaus bei den Eseln ist für Bücher und Alles aus dem Haushalt.",
+   "website": "https://www.haus-mariengrund.de/",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.97123,
+   "lon": 7.61173,
+   "name": "Schloßtheater",
+   "addr": "Im Café im Schloßtheater (Kreuzviertel), Melchersstraße 81, 48149 Münster",
+   "hours": "13:30-23:00",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  }
+ ]
+}
