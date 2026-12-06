@@ -1,0 +1,24 @@
+{
+  "name": "Lesefund – Bücherschränke finden",
+  "short_name": "Lesefund",
+  "description": "Fast 8.000 öffentliche Bücherschränke in Deutschland auf einer Karte – mit Route, Merkliste und offline nutzbar.",
+  "id": "/",
+  "start_url": "/?quelle=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#1B2236",
+  "theme_color": "#1B2236",
+  "lang": "de",
+  "categories": ["books", "travel", "navigation"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "In meiner Nähe", "short_name": "Nähe", "url": "/?aktion=naehe", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meine Merkliste", "short_name": "Gemerkt", "url": "/?aktion=gemerkt", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
