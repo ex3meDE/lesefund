@@ -42,6 +42,8 @@
     share: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     locate: '<circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    check: '<path d="M4.5 12.5l5 5 10-11"/>',
     spark: '<path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2z"/>'
   };
   const ic = (name) => { const s = document.createElement('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`; return s.firstChild; };
@@ -136,7 +138,12 @@
   const FAV = new Set((() => { try { return JSON.parse(localStorage.getItem('lesefund-fav') || '[]'); } catch (e) { return []; } })());
   const isFav = (it) => FAV.has(it.id);
   const saveFav = () => { try { localStorage.setItem('lesefund-fav', JSON.stringify([...FAV])); } catch (e) {} };
-  const shown = (it) => mode === 'all' || (mode === 'new' ? isNew(it) : isFav(it));
+  const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
+  const GONE = new Set(store('lesefund-weg', '[]'));               // „für mich ausblenden“
+  const REPORTED = store('lesefund-gemeldet', '{}');                // id -> { date, note }
+  const saveGone = () => { try { localStorage.setItem('lesefund-weg', JSON.stringify([...GONE])); } catch (e) {} };
+  const saveReported = () => { try { localStorage.setItem('lesefund-gemeldet', JSON.stringify(REPORTED)); } catch (e) {} };
+  const shown = (it) => mode === 'fav' ? isFav(it) : !GONE.has(it.id) && (mode === 'all' || isNew(it));
 
   const geo = () => ({
     type: 'FeatureCollection',
@@ -282,10 +289,106 @@
     if (t.f) src.append(` · neu seit ${fmtDate(t.f)}`);
     inner.append(src);
     const fix = link(mapcomplete(it.lat, it.lon, t.osm), 'fix'); fix.append(ic('note'), t.osm ? 'Angaben korrigieren' : 'Fehlt in OpenStreetMap – dort eintragen');
-    inner.append(fix);
+    inner.append(fix, goneBox(it));
     box.append(inner);
     return box;
   }
+
+  /* ---------- „Gibt es nicht mehr“ melden: als öffentlicher Hinweis in OpenStreetMap ---------- */
+  // Freiwillige prüfen solche Hinweise vor Ort und entfernen den Schrank aus OSM – dann verschwindet er auch hier.
+  const OSM_API = 'https://api.openstreetmap.org/api/0.6/notes';
+  const REASONS = [['weg', 'Der Schrank ist weg'], ['woanders', 'Er steht jetzt woanders'], ['zu', 'Er ist dauerhaft geschlossen oder leer']];
+  function goneBox(it) {
+    const box = el('section', 'gone');
+    const known = el('p', 'gone-known'); known.hidden = true; box.append(known);
+    loadNotes(it, known);
+    const mine = REPORTED[it.id];
+    if (mine) {
+      const p = el('p', 'gone-done'); p.append(ic('check'), `Du hast diesen Schrank am ${fmtDate(mine.date)} gemeldet. `);
+      if (mine.note) p.append(link('https://www.openstreetmap.org/note/' + mine.note, null, 'Meldung ansehen'));
+      box.append(p, hideButton(it));
+      return box;
+    }
+    const open = el('button', 'gone-open'); open.type = 'button'; open.append(ic('flag'), 'Gibt es nicht mehr? Melden');
+    const form = el('form', 'gone-form'); form.hidden = true;
+    const fs = el('fieldset'); fs.append(el('legend', null, 'Was ist los?'));
+    REASONS.forEach(([v, label], i) => {
+      const l = el('label', 'radio'); const r = el('input'); r.type = 'radio'; r.name = 'grund-' + it.i; r.value = v; r.checked = i === 0;
+      l.append(r, el('span', null, label)); fs.append(l);
+    });
+    const ta = el('textarea'); ta.rows = 2; ta.maxLength = 500; ta.placeholder = 'Was hast du gesehen? (freiwillig, z. B. neuer Standort)';
+    const lab = el('label', 'sr', 'Hinweis'); 
+    const info = el('p', 'gone-info', 'Die Meldung geht als öffentlicher Hinweis an OpenStreetMap – ohne deinen Namen. Freiwillige prüfen sie vor Ort.');
+    const acts = el('div', 'gone-acts');
+    const send = el('button', 'btn go'); send.type = 'submit'; send.textContent = 'Meldung senden';
+    const cancel = el('button', 'btn ghost'); cancel.type = 'button'; cancel.textContent = 'Abbrechen';
+    const msg = el('p', 'gone-msg'); msg.setAttribute('role', 'status');
+    acts.append(send, cancel);
+    form.append(fs, lab, ta, info, acts, msg);
+    open.addEventListener('click', () => { open.hidden = true; form.hidden = false; form.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (mobile() && sheet !== 'full') setSheet('full'); });
+    cancel.addEventListener('click', () => { form.hidden = true; open.hidden = false; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!navigator.onLine) { msg.textContent = 'Du bist offline. Bitte später noch einmal senden.'; return; }
+      const reason = REASONS.find(([v]) => v === form.querySelector('input:checked').value)[1];
+      const t = it.t, lines = [
+        `Lesefund-Meldung: ${reason}.`,
+        `Öffentlicher Bücherschrank: ${title(it)}${t.a ? ', ' + t.a : ''}`,
+        t.osm ? `OSM: https://www.openstreetmap.org/${t.osm}` : 'Dieser Schrank fehlt in OSM, steht aber in einer anderen Quelle:',
+        t.wp != null && pages[t.wp] ? `Wikipedia-Liste: ${wpUrl(t.wp)}` : '',
+        t.od != null && datasets[t.od] ? `Offene Daten: ${datasets[t.od].url}` : '',
+        ta.value.trim() ? `Hinweis: ${ta.value.trim()}` : '',
+        '#lesefund #bücherschrank'
+      ].filter(Boolean);
+      send.disabled = true; send.textContent = 'Wird gesendet …'; msg.textContent = '';
+      try {
+        const r = await fetch(OSM_API + '.json', { method: 'POST', body: new URLSearchParams({ lat: it.lat.toFixed(6), lon: it.lon.toFixed(6), text: lines.join('\n') }) });
+        if (r.status === 403) throw new Error('In diesem Gebiet nimmt OpenStreetMap gerade keine anonymen Hinweise an.');
+        if (!r.ok) throw new Error('OpenStreetMap hat die Meldung nicht angenommen (Fehler ' + r.status + ').');
+        const j = await r.json().catch(() => ({}));
+        REPORTED[it.id] = { date: localDate(), note: j?.properties?.id || '' }; saveReported();
+        const done = el('p', 'gone-done'); done.append(ic('check'), 'Danke! Deine Meldung ist bei OpenStreetMap angekommen. ');
+        if (REPORTED[it.id].note) done.append(link('https://www.openstreetmap.org/note/' + REPORTED[it.id].note, null, 'Meldung ansehen'));
+        form.replaceWith(done); done.after(hideButton(it));
+        navigator.vibrate?.(20);
+      } catch (err) {
+        send.disabled = false; send.textContent = 'Meldung senden';
+        msg.textContent = err.message || 'Senden hat nicht geklappt. Bitte später noch einmal versuchen.';
+      }
+    });
+    box.append(open, form);
+    return box;
+  }
+  function hideButton(it) {
+    const b = el('button', 'btn ghost gone-hide'); b.type = 'button';
+    const paint = () => { b.textContent = GONE.has(it.id) ? 'Wieder auf der Karte zeigen' : 'Für mich ausblenden'; };
+    paint();
+    b.addEventListener('click', () => {
+      if (GONE.has(it.id)) GONE.delete(it.id); else GONE.add(it.id);
+      saveGone(); paint(); refresh(); updateHidden();
+      toast(GONE.has(it.id) ? 'Ausgeblendet – nur auf diesem Gerät' : 'Wieder sichtbar');
+    });
+    return b;
+  }
+  // Offene Hinweise in der Nähe anzeigen (z. B. „Schrank ist weg“ von anderen)
+  async function loadNotes(it, target) {
+    if (!navigator.onLine) return;
+    const d = 0.0007, bbox = [it.lon - d, it.lat - d / 1.6, it.lon + d, it.lat + d / 1.6].map((x) => x.toFixed(6)).join(',');
+    try {
+      const j = await fetch(`${OSM_API}.json?bbox=${bbox}&closed=0&limit=5`).then((r) => r.ok ? r.json() : null);
+      const n = (j?.features || []).find((f) => /b[üu]cher|bookcase|lesefund/i.test(f.properties?.comments?.[0]?.text || ''));
+      if (!n) return;
+      const c = n.properties.comments[0];
+      target.replaceChildren(ic('flag'), el('span', null, `Offene Meldung vom ${fmtDate(String(c.date).slice(0, 10))}: „${String(c.text).split('\n')[0].slice(0, 140)}“ `), link('https://www.openstreetmap.org/note/' + n.properties.id, null, 'ansehen'));
+      target.hidden = false;
+    } catch (e) {}
+  }
+  function updateHidden() {
+    const b = $('unhide'); b.hidden = !GONE.size;
+    b.textContent = `${GONE.size} ausgeblendete${GONE.size === 1 ? 'n Schrank' : ' Schränke'} wieder zeigen`;
+  }
+  $('unhide').addEventListener('click', () => { GONE.clear(); saveGone(); refresh(); updateHidden(); if (me) renderNear(); toast('Alle wieder sichtbar'); });
+  updateHidden();
 
   /* ---------- Sichtbarer Kartenteil (ohne Liste) ---------- */
   // Am Rechner verdeckt das Panel links einen Streifen, am Handy das Bottom-Sheet unten.
@@ -367,7 +470,7 @@
 
   function renderNear() {
     if (mode !== 'all') return renderMode();
-    const l = [...items.values()].map((it) => ({ it, d: dist(me, it) })).sort((a, b) => a.d - b.d).slice(0, 20);
+    const l = [...items.values()].filter((it) => !GONE.has(it.id)).map((it) => ({ it, d: dist(me, it) })).sort((a, b) => a.d - b.d).slice(0, 20);
     nearEl.replaceChildren(...l.map(({ it, d }) => listItem(it, fmtKm(d))));
   }
   function renderMode() {
