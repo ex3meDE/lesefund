@@ -212,6 +212,23 @@
     return box;
   }
 
+  /* ---------- Sichtbarer Kartenteil (ohne Liste) ---------- */
+  // Am Rechner verdeckt das Panel links einen Streifen, am Handy das Bottom-Sheet unten.
+  function covered() {
+    const p = $('panel'), r = p.getBoundingClientRect(), m = $('map').getBoundingClientRect();
+    if (matchMedia('(max-width: 760px)').matches) return { left: 0, bottom: Math.max(0, m.bottom - r.top) };
+    return { left: Math.max(0, r.right - m.left), bottom: 0 };
+  }
+  function showPoint(latlng, zoom) {
+    const c = covered();
+    map.setView(latlng, zoom, { animate: false });
+    map.panBy([-c.left / 2, c.bottom / 2], { animate: false });
+  }
+  function showBounds(bounds, maxZoom) {
+    const c = covered();
+    map.fitBounds(bounds, { maxZoom, paddingTopLeft: [c.left + 16, 16], paddingBottomRight: [16, c.bottom + 16] });
+  }
+
   /* ---------- Entfernung & Nähe ---------- */
   function dist(a, b) {
     const R = 6371e3, r = Math.PI / 180;
@@ -274,7 +291,7 @@
       btn.disabled = false;
       setMe({ lat: pos.coords.latitude, lon: pos.coords.longitude }, 'Die nächsten Bücherschränke bei dir:');
       const fifth = [...items.values()].map((it) => dist(me, it)).sort((a, b) => a - b)[4];
-      map.setView([me.lat, me.lon], fifth && fifth < 3000 ? 15 : fifth && fifth < 15000 ? 13 : 12);
+      showPoint([me.lat, me.lon], fifth && fifth < 3000 ? 15 : fifth && fifth < 15000 ? 13 : 12);
     }, (err) => {
       btn.disabled = false;
       setStatus(err.code === 1 ? 'Standort nicht freigegeben. Erlaube den Zugriff oder such einen Ort.' : 'Standort konnte nicht ermittelt werden. Such stattdessen einen Ort.', true);
@@ -291,7 +308,7 @@
       const [hit] = await res.json();
       if (!hit) { setStatus(`„${q}“ wurde nicht gefunden.`, true); return; }
       const bb = hit.boundingbox.map(Number);
-      map.fitBounds([[bb[0], bb[2]], [bb[1], bb[3]]], { maxZoom: 15 });
+      showBounds([[bb[0], bb[2]], [bb[1], bb[3]]], 15);
       setMe({ lat: Number(hit.lat), lon: Number(hit.lon) }, `Nächste Bücherschränke bei ${hit.display_name.split(',').slice(0, 2).join(',')}:`);
       $('q').blur();
     } catch (e) { setStatus('Die Suche ist gerade nicht erreichbar.', true); }
