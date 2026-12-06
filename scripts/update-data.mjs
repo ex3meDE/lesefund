@@ -1,6 +1,7 @@
 // 📚 Datenabgleich alle 3 Stunden: Wikipedia-Listen + OpenStreetMap + offene Daten (GovData) → public/data/bookcases.json
 // Läuft per GitHub Action (Node 22, ohne Abhängigkeiten). Lokal: node scripts/update-data.mjs
 import fs from 'node:fs/promises';
+import { merge, index, MATCH_M } from './merge.mjs';
 
 const UA = 'Lesefund/1.0 (https://lesefund.kowalski.dev; Abgleich alle 3 Stunden, nur bei Aenderungen)';
 const WP_START = 'Liste öffentlicher Bücherschränke in Deutschland';
@@ -11,7 +12,6 @@ const OVERPASS = [
   'https://overpass.private.coffee/api/interpreter'
 ];
 const Q_DE = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;nwr["amenity"="public_bookcase"](area.a);out center tags qt;';
-const MATCH_M = 60;          // so nah = derselbe Schrank
 const TODAY = new Date().toISOString().slice(0, 10);
 const F = { places: 'data/orte.json', wp: 'data/wikipedia.json', osm: 'data/osm.json', od: 'data/offene-daten.json', out: 'public/data/bookcases.json', chg: 'public/data/changes.json' };
 
@@ -153,14 +153,14 @@ async function loadOsm() {
 }
 
 // Städte und Orte (für die Stadtseiten): einmal pro Woche
-const Q_PLACES = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(city|town)$"]["name"](area.a);out tags qt;';
+const Q_PLACES = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(city|town|village|suburb|quarter)$"]["name"](area.a);out tags qt;';
 async function loadPlaces() {
   for (let round = 0; round < 2; round++) for (const url of OVERPASS) {
     try {
       const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(Q_PLACES.replace('out tags qt', 'out qt')), signal: AbortSignal.timeout(260000) });
       const tx = await r.text();
       if (!r.ok || !tx.trimStart().startsWith('{')) throw new Error(url + ' ' + r.status);
-      return JSON.parse(tx).elements.filter((e) => e.lat && e.tags?.name).map((e) => [e.tags.name, Math.round(e.lat * 1e4) / 1e4, Math.round(e.lon * 1e4) / 1e4, e.tags.place === 'city' ? 1 : 0]).sort((a, b) => a[0].localeCompare(b[0]));
+      return JSON.parse(tx).elements.filter((e) => e.lat && e.tags?.name).map((e) => [e.tags.name, Math.round(e.lat * 1e4) / 1e4, Math.round(e.lon * 1e4) / 1e4, { city: 1, town: 0, village: 'v' }[e.tags.place] ?? 's']).sort((a, b) => a[0].localeCompare(b[0]));
     } catch (e) { log('  Orte:', e.message); await sleep(10000); }
   }
   throw new Error('Overpass nicht erreichbar');
@@ -224,47 +224,11 @@ async function loadOpenData() {
   return { datasets, items };
 }
 
-/* ---------------- Zusammenführen ---------------- */
-function dist(a, b) {
-  const R = 6371e3, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
-  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(x));
-}
+/* ---------------- Zusammenführen: siehe scripts/merge.mjs ---------------- */
+// Nächster Schrank im Umkreis (für „neu“ und „entfernt“)
 function grid(list) {
-  const g = new Map(), key = (la, lo) => Math.floor(la * 1000) + ':' + Math.floor(lo * 1000);
-  for (const it of list) { const k = key(it.lat, it.lon); if (!g.has(k)) g.set(k, []); g.get(k).push(it); }
-  return (p, m = MATCH_M) => {
-    let best = null, bd = m;
-    const la = Math.floor(p.lat * 1000), lo = Math.floor(p.lon * 1000);
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const it of g.get((la + i) + ':' + (lo + j)) || []) { const d = dist(p, it); if (d < bd) { bd = d; best = it; } }
-    return best;
-  };
-}
-
-function merge(osm, wp, od, pages, dsNames) {
-  const near = grid(osm), used = new Set(), out = [];
-  const byOsm = new Map(osm.map((o) => [o.osm, { k: o.osm, lat: o.lat, lon: o.lon, o }]));
-  for (const w of wp) {
-    const o = near(w);
-    if (o && !used.has(o.osm)) { used.add(o.osm); byOsm.get(o.osm).w = w; }
-    else out.push({ k: 'w:' + w.lat.toFixed(4) + ',' + w.lon.toFixed(4), lat: w.lat, lon: w.lon, w });
-  }
-  out.push(...byOsm.values());
-  // Offene Daten: ergänzen fehlende Angaben oder kommen als neue Schränke dazu
-  const nearAll = grid(out), usedOd = new Set();
-  for (const d of od) {
-    const m = nearAll(d);
-    if (m && !usedOd.has(m)) { usedOd.add(m); m.d = d; }
-    else out.push({ k: 'o:' + d.lat.toFixed(4) + ',' + d.lon.toFixed(4), lat: d.lat, lon: d.lon, d });
-  }
-  return out.map(({ k, lat, lon, o = {}, w = {}, d = {} }) => {
-    const t = {};
-    const set = (key, v) => { if (v) t[key] = v; };
-    set('n', o.name || w.name || d.name); set('a', o.addr || w.addr || d.addr); set('pl', w.place); set('ty', w.type); set('s', w.since);
-    set('o', o.hours || d.hours); set('b', o.operator || d.operator); set('d', o.note || w.note || d.note); set('wc', o.wheelchair); set('bk', o.books); set('web', o.website || d.website);
-    set('img', w.img); if (w.page) t.wp = pages.indexOf(w.page); if (o.osm) t.osm = o.osm; if (d.ds) t.od = dsNames.indexOf(d.ds);
-    return { k, lat, lon, t };
-  });
+  const around = index(list);
+  return (p, m = MATCH_M) => { const r = around(p, m); return r.length ? r[0][1] : null; };
 }
 
 /* ---------------- Ablauf ---------------- */
@@ -305,7 +269,7 @@ else try {
 const prevPlaces = await readJson(F.places, null);
 if (FORCE || HOURS(prevPlaces?.fetchedAt) > 24 * 7) try {
   log('🏙️  Städte und Orte …'); const list = await loadPlaces();
-  if (list.length > 1000) await writeJson(F.places, { fetchedAt: NOW, items: list }, false);   // höchstens ein Commit pro Woche
+  if (list.length > 5000) await writeJson(F.places, { fetchedAt: NOW, items: list }, false);   // höchstens ein Commit pro Woche
   log(`   ${list.length} Städte und Orte`);
 } catch (e) { log('⚠️  Orte:', e.message); }
 
@@ -314,7 +278,8 @@ wp ||= { updated: null, items: [] }; osm ||= { updated: null, items: [] }; od ||
 
 const pages = [...new Set(wp.items.map((x) => x.page))].sort();
 const dsNames = od.datasets.map((d) => d.name);
-const items = merge(osm.items, wp.items, od.items, pages, dsNames);
+const places = (await readJson(F.places, null))?.items || [];
+const items = merge(osm.items, wp.items, od.items, pages, dsNames, places);
 
 // Seit wann bekannt? Neu = nicht im alten Stand und auch nichts in der Nähe
 const firstRun = !prevOut;
@@ -331,7 +296,7 @@ for (const it of items) {
   if (!firstRun && !fromNewSource(it)) { it.t.f = TODAY; added.push(it); }
 }
 const nowNear = grid(items), nowKeys = new Set(items.map((i) => i.k));
-const removed = (prevOut?.items || []).filter((x) => !nowKeys.has(x[0]) && !nowNear({ lat: x[1], lon: x[2] }));
+const removed = (prevOut?.items || []).filter((x) => !nowKeys.has(x[0]) && !nowNear({ lat: x[1], lon: x[2] }, 300));   // zusammengelegte Doppelte zählen nicht als entfernt
 
 // Rohdaten nur schreiben, wenn sich Inhalte geändert haben (Zeitstempel allein lösen keinen Commit aus)
 const sameRaw = (a, b) => JSON.stringify({ ...a, fetchedAt: 0, updated: 0 }) === JSON.stringify({ ...b, fetchedAt: 0, updated: 0 });
