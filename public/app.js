@@ -23,13 +23,23 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  /* ---------- Moin-Blase ---------- */
-  const moin = $('moin');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setTimeout(() => moin.classList.add('show'), 2500);
-    setTimeout(() => moin.classList.add('said'), 3300);
-    setTimeout(() => moin.classList.remove('show', 'said'), 6100);
-  }
+  /* ---------- Symbole (eigene, Strich-Stil) ---------- */
+  const BOOKMARK = '<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M5 2.5h22a2.5 2.5 0 0 1 2.5 2.5v32.2L16 28.6 2.5 37.2V5A2.5 2.5 0 0 1 5 2.5z"/><circle cx="16" cy="14" r="4.6"/></svg>';
+  const ICONS = {
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    tag: '<path d="M3 12.5V4h8.5l9 9-8.5 8.5z"/><circle cx="7.6" cy="8" r="1.4"/>',
+    access: '<circle cx="12" cy="4.2" r="1.8"/><path d="M10 8.5v5.5h5.5l2.5 6M10 11h5.5"/><path d="M8 11.8a5.2 5.2 0 1 0 7.6 6"/>',
+    note: '<path d="M4 5h16v11H9l-5 4z"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    shelf: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 9.5h14M5 15.5h14M9 6.5v0M9 12.5v0"/>',
+    book: '<path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5 1.5 1.5 0 0 0 5.5 22H20"/>',
+    route: '<path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5z"/>',
+    walk: '<circle cx="13.5" cy="4" r="1.9"/><path d="m9 21 2.6-6.4 3 2.6V22M11.6 14.6l-.8-5.1 4 1.6 2.7 2.4M10.8 9.5 7.5 12"/>',
+    pin: '<path d="M12 21s-7-6.1-7-11.2a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
+    link: '<path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/>',
+    spark: '<path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2z"/>'
+  };
+  const ic = (name) => { const s = document.createElement('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`; return s.firstChild; };
 
   /* ---------- Helfer ---------- */
   const setStatus = (t, err) => { statusEl.textContent = t; statusEl.classList.toggle('err', !!err); };
@@ -53,14 +63,14 @@
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende · Listen: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0)'
   }).addTo(map);
 
-  const mkIcon = (isNew) => L.divIcon({ className: 'pin' + (isNew ? ' new' : ''), html: '<span><em aria-hidden="true">📚</em></span>', iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
+  const mkIcon = (isNew) => L.divIcon({ className: 'pin' + (isNew ? ' new' : ''), html: BOOKMARK, iconSize: [26, 33], iconAnchor: [13, 32], popupAnchor: [0, -30] });
   const pinIcon = mkIcon(false), newIcon = mkIcon(true);
   const meIcon = L.divIcon({ className: 'me', html: '<span></span>', iconSize: [18, 18] });
   const cluster = L.markerClusterGroup({
     chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 55, spiderfyOnMaxZoom: true,
     iconCreateFunction: (c) => {
       const n = c.getChildCount();
-      return L.divIcon({ className: 'cl' + (n >= 100 ? ' big' : ''), html: `<span>${n >= 1000 ? Math.round(n / 100) / 10 + 'k' : n}</span>`, iconSize: [48, 48] });
+      return L.divIcon({ className: 'cl' + (n >= 100 ? ' big' : ''), html: `<span>${n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + ' T' : n}</span>`, iconSize: [50, 50] });
     }
   });
   map.addLayer(cluster);
@@ -88,18 +98,18 @@
     return fresh.length;
   }
   function updateCount() {
-    countEl.textContent = '📚 ' + nf.format(items.size);
-    countEl.title = nf.format(items.size) + ' Bücherschränke';
+    countEl.textContent = nf.format(items.size) + ' Schränke';
+    countEl.title = nf.format(items.size) + ' Bücherschränke auf der Karte';
     const n = [...items.values()].filter(isNew).length;
     $('newChip').hidden = !n;
-    $('newChip').textContent = `✨ ${n} neu`;
+    $('newChip').replaceChildren(ic('spark'), `${n} neu`);
   }
 
   /* ---------- Daten ---------- */
   async function loadData() {
     setProgress(.1);
     try {
-      const res = await fetch('/data/bookcases.json', { cache: 'no-cache' });
+      const res = await fetch('data/bookcases.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const j = await res.json();
       pages = j.pages || [];
@@ -163,38 +173,42 @@
     const t = it.t, box = el('div', 'pp');
     if (t.img) {
       const fig = link('https://de.wikipedia.org/wiki/Datei:' + encodeURIComponent(t.img.replace(/ /g, '_')), 'ph');
-      const im = el('img'); im.src = imgUrl(t.img, 480); im.alt = 'Foto: ' + title(it); im.loading = 'lazy'; im.width = 264; im.height = 150;
+      const im = el('img'); im.src = imgUrl(t.img, 600); im.alt = 'Foto: ' + title(it); im.loading = 'lazy'; im.width = 290; im.height = 181;
       im.addEventListener('error', () => fig.remove());
       fig.append(im, el('span', null, 'Foto: Wikimedia Commons'));
       box.append(fig);
     }
+    const inner = el('div', 'in');
     const h = el('h2', null, title(it));
     if (isNew(it)) h.append(el('span', 'badge', 'Neu'));
-    box.append(h);
+    inner.append(h);
     const sub = [t.a, t.a && t.pl && !t.a.includes(t.pl) ? t.pl : (!t.a ? t.pl : '')].filter(Boolean).join(' · ');
-    if (sub) box.append(el('p', null, sub));
-    if (me) box.append(el('p', null, '📍 ' + fmtKm(dist(me, it)) + ' entfernt'));
+    if (sub) inner.append(el('p', 'adr', sub));
+    if (me) { const km = el('p', 'km'); km.append(el('span', 'dist', fmtKm(dist(me, it)) + ' entfernt')); inner.append(km); }
     const meta = el('ul', 'meta');
-    const row = (ico, txt) => { if (!txt) return; const li = el('li'); li.append(el('span', null, ico), el('span', null, txt)); meta.append(li); };
-    row('🗄️', t.ty && t.n ? t.ty : '');
-    row('🕒', hours(t.o));
-    row('📖', t.bk && 'Bücher: ' + t.bk.replace(/;/g, ', ').replace('children', 'Kinder').replace('adults', 'Erwachsene'));
-    row('🏷️', t.b && 'Betreut von ' + t.b);
-    row('♿', { yes: 'Barrierefrei erreichbar', limited: 'Eingeschränkt barrierefrei', no: 'Nicht barrierefrei' }[t.wc]);
-    row('💬', t.d);
-    row('📅', t.s && 'Seit ' + t.s);
-    if (meta.childElementCount) box.append(meta);
+    const row = (icon, txt) => { if (!txt) return; const li = el('li'); li.append(ic(icon), el('span', null, txt)); meta.append(li); };
+    row('shelf', t.ty && t.n ? t.ty : '');
+    row('clock', hours(t.o));
+    row('book', t.bk && 'Bücher: ' + t.bk.replace(/;/g, ', ').replace('children', 'Kinder').replace('adults', 'Erwachsene'));
+    row('tag', t.b && 'Betreut von ' + t.b);
+    row('access', { yes: 'Barrierefrei erreichbar', limited: 'Eingeschränkt barrierefrei', no: 'Nicht barrierefrei' }[t.wc]);
+    row('note', t.d);
+    row('cal', t.s && 'Seit ' + t.s);
+    if (meta.childElementCount) inner.append(meta); else inner.append(el('div', 'meta'));
     const acts = el('div', 'acts');
-    acts.append(link(gmaps(it), 'btn primary', '🧭 Route mit Google Maps'), link(gmaps(it, 'walking'), 'btn ghost', '🚶 Zu Fuß hin'));
-    box.append(acts);
+    const go = link(gmaps(it), 'btn go'); go.append(ic('route'), 'Route planen');
+    const walk = link(gmaps(it, 'walking'), 'btn ghost'); walk.append(ic('walk')); walk.title = 'Zu Fuß hin'; walk.setAttribute('aria-label', 'Zu Fuß hin');
+    acts.append(go, walk);
+    inner.append(acts);
     const web = safeUrl(t.web || '');
-    if (web) box.append(link(web, 'small', '🔗 Website'));
+    if (web) { const w = link(web, 'web'); w.append(ic('link'), 'Website'); inner.append(w); }
     const src = el('p', 'src'); src.append('Quelle: ');
     if (t.wp != null && pages[t.wp]) src.append(link(wpUrl(t.wp), null, 'Wikipedia'));
     if (t.wp != null && t.osm) src.append(' · ');
     if (t.osm) src.append(link('https://www.openstreetmap.org/' + t.osm, null, 'OpenStreetMap'));
-    if (t.f) src.append(` · bei uns seit ${fmtDate(t.f)}`);
-    box.append(src);
+    if (t.f) src.append(` · neu seit ${fmtDate(t.f)}`);
+    inner.append(src);
+    box.append(inner);
     return box;
   }
 
@@ -208,11 +222,13 @@
 
   function listItem(it, right) {
     const li = el('li');
-    const nm = el('button', 'nm'); nm.type = 'button';
+    const nm = el('button', 'nm' + (isNew(it) ? ' new' : '')); nm.type = 'button';
+    const tx = el('span');
     const b = el('b', null, title(it)); if (isNew(it)) b.append(el('span', 'badge', 'Neu'));
-    nm.append(b, el('small', null, subline(it)));
+    tx.append(b, el('small', null, subline(it)));
+    nm.innerHTML = BOOKMARK; nm.append(tx);
     nm.addEventListener('click', () => focusItem(it));
-    const go = link(gmaps(it), 'go', '🧭'); go.setAttribute('aria-label', 'Route zu ' + title(it) + ' mit Google Maps'); go.title = 'Route mit Google Maps';
+    const go = link(gmaps(it), 'go-sm'); go.append(ic('route')); go.setAttribute('aria-label', 'Route zu ' + title(it)); go.title = 'Route planen';
     li.append(nm, el('span', 'dist', right), go);
     return li;
   }
@@ -226,7 +242,7 @@
   function renderNew() {
     const list = [...items.values()].filter(isNew).sort((a, b) => b.t.f.localeCompare(a.t.f) || (me ? dist(me, a) - dist(me, b) : 0)).slice(0, 50);
     nearEl.replaceChildren(...list.map((it) => listItem(it, me ? fmtKm(dist(me, it)) : fmtDate(it.t.f))));
-    setStatus(list.length ? `✨ Neu in den letzten ${NEW_DAYS} Tagen:` : 'Keine neuen Bücherschränke in den letzten Wochen.');
+    setStatus(list.length ? `Neu in den letzten ${NEW_DAYS} Tagen:` : 'Keine neuen Bücherschränke in den letzten Wochen.');
   }
 
   $('newChip').addEventListener('click', () => {

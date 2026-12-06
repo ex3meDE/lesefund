@@ -3,64 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lesefund | kowalski.dev</title>
-<meta name="description" content="Lesefund: alle öffentlichen Bücherschränke in Deutschland auf einer Karte – mit Route über Google Maps. Täglich aktualisiert.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="preload" href="/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<title>Lesefund – Bücherschränke in deiner Nähe</title>
+<meta name="description" content="Lesefund zeigt fast 8.000 öffentliche Bücherschränke in Deutschland auf einer Karte – mit Route dorthin. Täglich aktualisiert aus Wikipedia und OpenStreetMap.">
+<meta name="theme-color" content="#1B2236">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="/site.css">
-<script src="/theme.js"></script>
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#panel">Zum Inhalt springen</a>
 
-<header class="top">
-  <div class="top-in">
-    <a class="logo" href="/" aria-label="kowalski.dev – Lesefund">
-      <span class="logo-txt">kowalski<span class="dot-dev">.dev</span></span>
-      <span class="moin" id="moin" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span><span class="moin-txt">Moin!</span></span>
-    </a>
-    <span class="app-name">📚 Lesefund</span>
-    <div class="top-r">
-      <span class="pill" id="count" title="Geladene Bücherschränke">📚 –</span>
-      <button class="icon-btn" id="theme" type="button" aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel">🌓</button>
-    </div>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Lesefund – Startseite">
+    <svg class="mark" viewBox="0 0 32 40" aria-hidden="true"><path d="M5 2.5h22a2.5 2.5 0 0 1 2.5 2.5v32.2L16 28.6 2.5 37.2V5A2.5 2.5 0 0 1 5 2.5z"/><circle cx="16" cy="14" r="4.6"/></svg>
+    <span class="word">lese<i>fund</i></span>
+  </a>
+  <span class="tag">Bücherschränke finden</span>
+  <div class="bar-r">
+    <span class="count" id="count" title="Bücherschränke auf der Karte">–</span>
+    <button class="round" id="theme" type="button" aria-label="Hell oder dunkel" title="Hell / Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </div>
-  <div class="read-progress" id="progress"></div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <main class="app">
   <div id="map" class="map" role="region" aria-label="Karte der Bücherschränke">
-    <noscript><p class="nojs">Die Karte braucht JavaScript. Alle Bücherschränke findest du auch auf <a href="https://www.openstreetmap.org">openstreetmap.org</a>.</p></noscript>
+    <noscript><p class="nojs">Die Karte braucht JavaScript. Bücherschränke findest du auch auf <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a>.</p></noscript>
   </div>
-
-  <button class="area-btn" id="loadArea" type="button" hidden>🔄 Diesen Ausschnitt laden</button>
 
   <section class="panel" id="panel" aria-labelledby="ptitle">
     <button class="grip" id="grip" type="button" aria-expanded="true" aria-controls="pbody"><span></span><span class="sr">Liste ein- oder ausklappen</span></button>
-    <div class="p-head">
-      <p class="eyebrow">Tauschen statt kaufen</p>
-      <h1 id="ptitle">Offene Bücherschränke</h1>
+    <div class="hero">
+      <h1 id="ptitle">Finde dein nächstes Buch.</h1>
+      <p class="lede">Offene Bücherschränke in ganz Deutschland. Nimm ein Buch mit, stell eins rein – kostenlos, ohne Anmeldung.</p>
     </div>
-    <div class="p-body" id="pbody">
+    <div class="body" id="pbody">
       <form class="search" id="search" role="search">
         <label class="sr" for="q">Ort oder Adresse suchen</label>
-        <input id="q" type="search" placeholder="Ort oder Adresse, z. B. Hamburg" autocomplete="off" enterkeyhint="search">
+        <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Ort, Straße oder Stadtteil" autocomplete="off" enterkeyhint="search">
         <button class="btn ghost" type="submit">Suchen</button>
       </form>
-      <button class="btn primary wide" id="locate" type="button"><span aria-hidden="true">📍</span> Bücherschränke in meiner Nähe</button>
-      <button class="chip" id="newChip" type="button" aria-pressed="false" hidden>✨ neu</button>
+      <div class="row">
+        <button class="btn primary" id="locate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.2" class="fill"/></svg>In meiner Nähe</button>
+        <button class="chip" id="newChip" type="button" aria-pressed="false" hidden>Neu</button>
+      </div>
       <p class="status" id="status" role="status">Lade Bücherschränke …</p>
-      <ol class="near" id="near" aria-label="Nächste Bücherschränke"></ol>
-      <p class="foot">Daten täglich aktualisiert aus <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) und den <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Bücherschrank-Listen der Wikipedia</a> (CC BY-SA 4.0). Fehlt ein Schrank? Trag ihn in der Wikipedia-Liste deines Bundeslands oder auf <a href="https://www.openstreetmap.org">openstreetmap.org</a> ein – er erscheint dann am nächsten Tag hier.</p>
+      <ol class="list" id="near" aria-label="Bücherschränke in der Nähe"></ol>
+      <p class="foot">Täglich aktualisiert aus den <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia-Listen</a> (CC BY-SA 4.0) und <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Fehlt ein Schrank? Trag ihn dort ein – am nächsten Morgen ist er hier.</p>
     </div>
   </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="/app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

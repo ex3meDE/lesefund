@@ -40,5 +40,7 @@ jobs:
             echo "::error::CLOUDFLARE_ACCOUNT_ID hat nicht das Format einer Konto-ID (32 Zeichen, 0-9 und a-f)."; exit 1
           fi
           env -u CLOUDFLARE_ACCOUNT_ID npx --no-install wrangler whoami >/dev/null 2>&1 || { echo "::error::Cloudflare akzeptiert das API-Token nicht."; exit 1; }
+      - name: Schriften bereitstellen
+        run: node scripts/fonts.mjs
       - name: Seite deployen
         run: npx --no-install wrangler deploy
