@@ -1,16 +1,44 @@
+# Deploy bei jeder Änderung auf main.
+#
+# Benötigte Secrets (Repo → Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   Token mit „Edit Cloudflare Workers“ (dasselbe wie bei kowalski.dev geht)
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare-Konto-ID
 name: 🚀 Deploy
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: cloudflare/wrangler-action@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Secrets vorhanden?
+        run: |
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v fehlt (Repo → Settings → Secrets and variables → Actions)"; exit 1; fi
+          done
+      - name: Cloudflare-Zugang prüfen
+        run: |
+          if ! printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | grep -qE '^[0-9a-f]{32}$'; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID hat nicht das Format einer Konto-ID (32 Zeichen, 0-9 und a-f)."; exit 1
+          fi
+          env -u CLOUDFLARE_ACCOUNT_ID npx --no-install wrangler whoami >/dev/null 2>&1 || { echo "::error::Cloudflare akzeptiert das API-Token nicht."; exit 1; }
+      - name: Seite deployen
+        run: npx --no-install wrangler deploy
