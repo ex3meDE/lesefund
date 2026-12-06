@@ -37,7 +37,7 @@ jobs:
           URL=$(printf '%s' "$OUT" | grep -oE 'https://pr-[0-9]+-[a-z0-9.-]+\.workers\.dev' | head -1)
           [ -z "$URL" ] && URL=$(printf '%s' "$OUT" | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | tail -1)
           echo "url=$URL" >> "$GITHUB_OUTPUT"
-          [ -n "$URL" ] && echo "👀 Vorschau: $URL" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$URL" ]; then echo "👀 Vorschau: $URL" >> "$GITHUB_STEP_SUMMARY"; else echo "::warning::Kein Vorschau-Link erhalten. workers.dev wird erst nach dem nächsten Deploy von main aktiv."; fi
       - name: Link in den PR schreiben
         if: steps.up.outputs.url != ''
         uses: actions/github-script@v7
