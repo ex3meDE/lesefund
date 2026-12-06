@@ -1,0 +1,288 @@
+// Bücherschränke – Karte aller öffentlichen Bücherschränke
+// Daten: /data/bookcases.json (täglich aus Wikipedia + OpenStreetMap, siehe scripts/update-data.mjs)
+// Fallback ohne Datei: live aus OpenStreetMap (Overpass)
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const statusEl = $('status'), countEl = $('count'), nearEl = $('near'), progress = $('progress');
+  const NEW_DAYS = 30;
+
+  const ENDPOINTS = [
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.private.coffee/api/interpreter'
+  ];
+  const qBox = (b) => `[out:json][timeout:60];nwr["amenity"="public_bookcase"](${b});out center tags qt;`;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* ---------- Theme ---------- */
+  const root = document.documentElement;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  $('theme').addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* ---------- Moin-Blase ---------- */
+  const moin = $('moin');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setTimeout(() => moin.classList.add('show'), 2500);
+    setTimeout(() => moin.classList.add('said'), 3300);
+    setTimeout(() => moin.classList.remove('show', 'said'), 6100);
+  }
+
+  /* ---------- Helfer ---------- */
+  const setStatus = (t, err) => { statusEl.textContent = t; statusEl.classList.toggle('err', !!err); };
+  const setProgress = (p) => { progress.classList.toggle('done', p >= 1); progress.style.transform = `scaleX(${Math.min(1, p)})`; };
+  const fmtKm = (m) => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0).replace('.', ',')} km`;
+  const nf = new Intl.NumberFormat('de-DE');
+  const localDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const fmtDate = (s) => { const [y, m, d] = s.split('-'); return `${+d}.${+m}.${y}`; };
+  const newSince = (() => { const d = new Date(); d.setDate(d.getDate() - NEW_DAYS); return localDate(d); })();
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
+  const safeUrl = (u) => /^https?:\/\//i.test(u) ? u : (/^www\./i.test(u) ? 'https://' + u : '');
+
+  if (!window.L) { setStatus('Die Karte konnte nicht geladen werden. Bitte Seite neu laden.', true); return; }
+
+  /* ---------- Karte ---------- */
+  const map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([51.16, 10.45], 6);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende · Listen: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0)'
+  }).addTo(map);
+
+  const mkIcon = (isNew) => L.divIcon({ className: 'pin' + (isNew ? ' new' : ''), html: '<span><em aria-hidden="true">📚</em></span>', iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
+  const pinIcon = mkIcon(false), newIcon = mkIcon(true);
+  const meIcon = L.divIcon({ className: 'me', html: '<span></span>', iconSize: [18, 18] });
+  const cluster = L.markerClusterGroup({
+    chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 55, spiderfyOnMaxZoom: true,
+    iconCreateFunction: (c) => {
+      const n = c.getChildCount();
+      return L.divIcon({ className: 'cl' + (n >= 100 ? ' big' : ''), html: `<span>${n >= 1000 ? Math.round(n / 100) / 10 + 'k' : n}</span>`, iconSize: [48, 48] });
+    }
+  });
+  map.addLayer(cluster);
+
+  // Einheitliches Format: { id, lat, lon, t: { n, a, pl, ty, s, o, b, d, wc, bk, web, img, wp, osm, f } }
+  const items = new Map();
+  let pages = [], me = null, meMarker = null, onlyNew = false;
+  const isNew = (it) => !!it.t.f && it.t.f >= newSince;
+
+  function addItems(list) {
+    const fresh = [];
+    for (const it of list) {
+      if (items.has(it.id)) continue;
+      it.marker = L.marker([it.lat, it.lon], { icon: isNew(it) ? newIcon : pinIcon, title: title(it) }).bindPopup(() => popup(it), { maxWidth: 300 });
+      items.set(it.id, it); fresh.push(it.marker);
+    }
+    cluster.addLayers(fresh);
+    updateCount();
+    return fresh.length;
+  }
+  function updateCount() {
+    countEl.textContent = '📚 ' + nf.format(items.size);
+    countEl.title = nf.format(items.size) + ' Bücherschränke';
+    const n = [...items.values()].filter(isNew).length;
+    $('newChip').hidden = !n;
+    $('newChip').textContent = `✨ ${n} neu`;
+  }
+
+  /* ---------- Daten ---------- */
+  async function loadData() {
+    setProgress(.1);
+    try {
+      const res = await fetch('/data/bookcases.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      pages = j.pages || [];
+      addItems(j.items.map(([id, lat, lon, t]) => ({ id, lat, lon, t })));
+      setProgress(1);
+      setStatus(`${nf.format(items.size)} Bücherschränke · Stand ${fmtDate(j.updated)}. Zoom hinein oder such einen Ort.`);
+    } catch (e) {
+      // Ohne Datendatei (z. B. lokal): sichtbaren Ausschnitt live aus OpenStreetMap laden
+      setProgress(1);
+      live = true;
+      setStatus('Such einen Ort oder zoom hinein – ich lade die Bücherschränke im sichtbaren Ausschnitt.');
+    }
+  }
+
+  async function overpass(query) {
+    let lastErr;
+    for (let round = 0; round < 2; round++) for (const url of ENDPOINTS) {
+      try {
+        const res = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(30000), body: 'data=' + encodeURIComponent(query), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+        const tx = await res.text();
+        if (!res.ok || !tx.trimStart().startsWith('{')) throw new Error('Server ausgelastet');
+        return JSON.parse(tx).elements || [];
+      } catch (e) { lastErr = e; await sleep(1500 * (round + 1)); }
+    }
+    throw lastErr;
+  }
+  const fromOsm = (els) => els.map((e) => {
+    const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, g = e.tags || {};
+    if (lat == null) return null;
+    const a = [[g['addr:street'], g['addr:housenumber']].filter(Boolean).join(' '), [g['addr:postcode'], g['addr:city']].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    const t = { n: g.name, a, o: g.opening_hours, b: g.operator, d: g.description || g.note, wc: g.wheelchair, bk: g.books, web: g.website || g['contact:website'], osm: e.type + '/' + e.id };
+    for (const k in t) if (!t[k]) delete t[k];
+    return { id: e.type + '/' + e.id, lat, lon, t };
+  }).filter(Boolean);
+
+  let live = false, autoTimer = null;
+  const loadedBoxes = [];
+  async function loadView() {
+    if (!live || map.getZoom() < 11 || loadedBoxes.some((x) => x.contains(map.getBounds()))) return;
+    const b = map.getBounds().pad(0.2);
+    setStatus('Lade Bücherschränke in diesem Ausschnitt …'); setProgress(.1);
+    try {
+      const n = addItems(fromOsm(await overpass(qBox([b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map((v) => v.toFixed(5)).join(',')))));
+      loadedBoxes.push(b);
+      setStatus(n ? `${n} Bücherschränke in diesem Ausschnitt geladen.` : 'Hier sind keine Bücherschränke eingetragen.');
+      if (me) renderNear();
+    } catch (e) { setStatus('Ausschnitt gerade nicht abrufbar (Server ausgelastet). Verschieb die Karte, um es erneut zu versuchen.', true); }
+    setProgress(1);
+  }
+  map.on('moveend', () => { clearTimeout(autoTimer); autoTimer = setTimeout(loadView, 600); });
+
+  /* ---------- Texte ---------- */
+  function title(it) { return it.t.n || (it.t.ty && it.t.pl ? `${it.t.ty} ${it.t.pl}` : 'Öffentlicher Bücherschrank'); }
+  function subline(it) { return it.t.a || it.t.pl || 'Ohne Adressangabe'; }
+  const gmaps = (it, mode) => `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lon}${mode ? '&travelmode=' + mode : ''}`;
+  const wpUrl = (i) => 'https://de.wikipedia.org/wiki/' + encodeURIComponent((pages[i] || '').replace(/ /g, '_'));
+  const imgUrl = (f, w) => 'https://de.wikipedia.org/wiki/Spezial:Dateipfad/' + encodeURIComponent(f) + '?width=' + w;
+  const hours = (o) => !o ? '' : o === '24/7' ? 'Rund um die Uhr geöffnet' : 'Geöffnet: ' + o.replace(/\bSu\b/g, 'So').replace(/\bTu\b/g, 'Di').replace(/\bWe\b/g, 'Mi').replace(/\bTh\b/g, 'Do');
+
+  function popup(it) {
+    const t = it.t, box = el('div', 'pp');
+    if (t.img) {
+      const fig = link('https://de.wikipedia.org/wiki/Datei:' + encodeURIComponent(t.img.replace(/ /g, '_')), 'ph');
+      const im = el('img'); im.src = imgUrl(t.img, 480); im.alt = 'Foto: ' + title(it); im.loading = 'lazy'; im.width = 264; im.height = 150;
+      im.addEventListener('error', () => fig.remove());
+      fig.append(im, el('span', null, 'Foto: Wikimedia Commons'));
+      box.append(fig);
+    }
+    const h = el('h2', null, title(it));
+    if (isNew(it)) h.append(el('span', 'badge', 'Neu'));
+    box.append(h);
+    const sub = [t.a, t.a && t.pl && !t.a.includes(t.pl) ? t.pl : (!t.a ? t.pl : '')].filter(Boolean).join(' · ');
+    if (sub) box.append(el('p', null, sub));
+    if (me) box.append(el('p', null, '📍 ' + fmtKm(dist(me, it)) + ' entfernt'));
+    const meta = el('ul', 'meta');
+    const row = (ico, txt) => { if (!txt) return; const li = el('li'); li.append(el('span', null, ico), el('span', null, txt)); meta.append(li); };
+    row('🗄️', t.ty && t.n ? t.ty : '');
+    row('🕒', hours(t.o));
+    row('📖', t.bk && 'Bücher: ' + t.bk.replace(/;/g, ', ').replace('children', 'Kinder').replace('adults', 'Erwachsene'));
+    row('🏷️', t.b && 'Betreut von ' + t.b);
+    row('♿', { yes: 'Barrierefrei erreichbar', limited: 'Eingeschränkt barrierefrei', no: 'Nicht barrierefrei' }[t.wc]);
+    row('💬', t.d);
+    row('📅', t.s && 'Seit ' + t.s);
+    if (meta.childElementCount) box.append(meta);
+    const acts = el('div', 'acts');
+    acts.append(link(gmaps(it), 'btn primary', '🧭 Route mit Google Maps'), link(gmaps(it, 'walking'), 'btn ghost', '🚶 Zu Fuß hin'));
+    box.append(acts);
+    const web = safeUrl(t.web || '');
+    if (web) box.append(link(web, 'small', '🔗 Website'));
+    const src = el('p', 'src'); src.append('Quelle: ');
+    if (t.wp != null && pages[t.wp]) src.append(link(wpUrl(t.wp), null, 'Wikipedia'));
+    if (t.wp != null && t.osm) src.append(' · ');
+    if (t.osm) src.append(link('https://www.openstreetmap.org/' + t.osm, null, 'OpenStreetMap'));
+    if (t.f) src.append(` · bei uns seit ${fmtDate(t.f)}`);
+    box.append(src);
+    return box;
+  }
+
+  /* ---------- Entfernung & Nähe ---------- */
+  function dist(a, b) {
+    const R = 6371e3, r = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+
+  function listItem(it, right) {
+    const li = el('li');
+    const nm = el('button', 'nm'); nm.type = 'button';
+    const b = el('b', null, title(it)); if (isNew(it)) b.append(el('span', 'badge', 'Neu'));
+    nm.append(b, el('small', null, subline(it)));
+    nm.addEventListener('click', () => focusItem(it));
+    const go = link(gmaps(it), 'go', '🧭'); go.setAttribute('aria-label', 'Route zu ' + title(it) + ' mit Google Maps'); go.title = 'Route mit Google Maps';
+    li.append(nm, el('span', 'dist', right), go);
+    return li;
+  }
+
+  function renderNear() {
+    if (onlyNew) return renderNew();
+    const list = [...items.values()].map((it) => ({ it, d: dist(me, it) })).sort((a, b) => a.d - b.d).slice(0, 15);
+    nearEl.replaceChildren(...list.map(({ it, d }) => listItem(it, fmtKm(d))));
+  }
+
+  function renderNew() {
+    const list = [...items.values()].filter(isNew).sort((a, b) => b.t.f.localeCompare(a.t.f) || (me ? dist(me, a) - dist(me, b) : 0)).slice(0, 50);
+    nearEl.replaceChildren(...list.map((it) => listItem(it, me ? fmtKm(dist(me, it)) : fmtDate(it.t.f))));
+    setStatus(list.length ? `✨ Neu in den letzten ${NEW_DAYS} Tagen:` : 'Keine neuen Bücherschränke in den letzten Wochen.');
+  }
+
+  $('newChip').addEventListener('click', () => {
+    onlyNew = !onlyNew;
+    $('newChip').setAttribute('aria-pressed', String(onlyNew));
+    cluster.clearLayers();
+    cluster.addLayers([...items.values()].filter((it) => !onlyNew || isNew(it)).map((it) => it.marker));
+    if (onlyNew) renderNew(); else if (me) { renderNear(); setStatus('Die nächsten Bücherschränke:'); } else { nearEl.replaceChildren(); setStatus(`${nf.format(items.size)} Bücherschränke.`); }
+  });
+
+  function focusItem(it) {
+    if (matchMedia('(max-width: 760px)').matches) togglePanel(true);
+    cluster.zoomToShowLayer(it.marker, () => it.marker.openPopup());
+  }
+
+  function setMe(p, label) {
+    me = p;
+    if (meMarker) meMarker.setLatLng([me.lat, me.lon]);
+    else meMarker = L.marker([me.lat, me.lon], { icon: meIcon, title: 'Du bist hier', zIndexOffset: 1000, keyboard: false, interactive: false }).addTo(map);
+    renderNear();
+    if (!onlyNew) setStatus(label);
+  }
+
+  $('locate').addEventListener('click', () => {
+    const btn = $('locate');
+    if (!navigator.geolocation) { setStatus('Dein Browser kann den Standort nicht ermitteln. Such stattdessen einen Ort.', true); return; }
+    btn.disabled = true; setStatus('Ermittle deinen Standort …');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      btn.disabled = false;
+      setMe({ lat: pos.coords.latitude, lon: pos.coords.longitude }, 'Die nächsten Bücherschränke bei dir:');
+      const fifth = [...items.values()].map((it) => dist(me, it)).sort((a, b) => a - b)[4];
+      map.setView([me.lat, me.lon], fifth && fifth < 3000 ? 15 : fifth && fifth < 15000 ? 13 : 12);
+    }, (err) => {
+      btn.disabled = false;
+      setStatus(err.code === 1 ? 'Standort nicht freigegeben. Erlaube den Zugriff oder such einen Ort.' : 'Standort konnte nicht ermittelt werden. Such stattdessen einen Ort.', true);
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+
+  /* ---------- Ortssuche (Nominatim) ---------- */
+  $('search').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const q = $('q').value.trim(); if (!q) return;
+    setStatus(`Suche „${q}“ …`);
+    try {
+      const res = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=de,at,ch&accept-language=de&q=' + encodeURIComponent(q));
+      const [hit] = await res.json();
+      if (!hit) { setStatus(`„${q}“ wurde nicht gefunden.`, true); return; }
+      const bb = hit.boundingbox.map(Number);
+      map.fitBounds([[bb[0], bb[2]], [bb[1], bb[3]]], { maxZoom: 15 });
+      setMe({ lat: Number(hit.lat), lon: Number(hit.lon) }, `Nächste Bücherschränke bei ${hit.display_name.split(',').slice(0, 2).join(',')}:`);
+      $('q').blur();
+    } catch (e) { setStatus('Die Suche ist gerade nicht erreichbar.', true); }
+  });
+
+  /* ---------- Bottom-Sheet am Handy ---------- */
+  const panel = $('panel'), grip = $('grip');
+  function togglePanel(collapse) {
+    const c = collapse ?? !panel.classList.contains('collapsed');
+    panel.classList.toggle('collapsed', c); grip.setAttribute('aria-expanded', String(!c));
+  }
+  grip.addEventListener('click', () => togglePanel());
+  map.on('popupopen', () => { if (matchMedia('(max-width: 760px)').matches) togglePanel(true); });
+
+  loadData();
+})();
