@@ -6,5 +6,8 @@
     { "pattern": "lesefund.kowalski.dev", "custom_domain": true }
     // später: ,{ "pattern": "lesefund.app", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Vorschau-Links für PRs (pr-<nr>-lesefund.<konto>.workers.dev), siehe .github/workflows/preview.yml
+  "workers_dev": true,
+  "preview_urls": true
 }

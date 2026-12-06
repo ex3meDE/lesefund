@@ -28,6 +28,9 @@ Die Rohdaten liegen lesbar in `data/wikipedia.json` und `data/osm.json` – die 
 3. Domain: `lesefund.kowalski.dev` ist in `wrangler.jsonc` als Custom Domain eingetragen. Für `lesefund.app` später die zweite Zeile dort einkommentieren.
 4. Actions → „📚 Daten aktualisieren“ → **Run workflow** für den ersten Lauf (legt den Ausgangsstand an; danach wird ab dem zweiten Tag „neu“ erkannt).
 
+## 👀 Vorschau für PRs
+Jeder PR bekommt automatisch einen Vorschau-Link (`pr-<nummer>-lesefund.<konto>.workers.dev`), der als Kommentar im PR erscheint. Die Live-Seite ändert sich erst beim Mergen.
+
 ## Lizenzen
 - OpenStreetMap: © OpenStreetMap-Mitwirkende, ODbL.
 - Wikipedia-Listen: CC BY-SA 4.0, Quelle wird je Schrank verlinkt. Fotos von Wikimedia Commons mit Link zur Dateiseite (dort Urheber und Lizenz).
