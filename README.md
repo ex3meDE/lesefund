@@ -12,7 +12,10 @@ Statische Seite auf Cloudflare Workers (Static Assets), Daten täglich per GitHu
 - „📍 In meiner Nähe“, Ortssuche (Nominatim), Hell/Dunkel, Bottom-Sheet am Handy.
 - **✨ Neu**: Schränke, die in den letzten 30 Tagen dazugekommen sind, haben einen orangen Ring und einen eigenen Filter.
 
-## Täglicher Abgleich (`.github/workflows/update-data.yml`)
+## Abgleich alle 3 Stunden (`.github/workflows/update-data.yml`)
+Wikipedia wird bei jedem Lauf auf geänderte Listen geprüft (nur dann neu eingelesen), OpenStreetMap höchstens alle 6 Stunden, offene Daten (GovData: z. B. Münster, Rheinland-Pfalz) einmal am Tag. „Run workflow“ mit *force* ruft alles sofort ab.
+
+### Bisheriger Ablauf
 Jeden Tag um 04:17 Uhr (Winterzeit) läuft `scripts/update-data.mjs`:
 1. Findet alle Unterlisten ab „Liste öffentlicher Bücherschränke in Deutschland“ (auch neue Kreislisten) und liest die Tabellen samt `{{Coordinate}}`.
 2. Lädt alle `amenity=public_bookcase` aus OpenStreetMap (mehrere Overpass-Server, Wiederholungen).

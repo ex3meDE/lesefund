@@ -130,7 +130,7 @@
 
   // Einheitliches Format: { id, lat, lon, t: { n, a, pl, ty, s, o, b, d, wc, bk, web, img, wp, osm, f } }
   const items = new Map();
-  let list = [], pages = [], me = null, meMarker = null, mode = 'all', current = null;
+  let datasets = [], list = [], pages = [], me = null, meMarker = null, mode = 'all', current = null;
   const isNew = (it) => !!it.t.f && it.t.f >= newSince;
   // Merkliste (nur auf diesem Gerät)
   const FAV = new Set((() => { try { return JSON.parse(localStorage.getItem('lesefund-fav') || '[]'); } catch (e) { return []; } })());
@@ -182,7 +182,7 @@
       const res = await fetch('data/bookcases.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const j = await res.json();
-      pages = j.pages || [];
+      pages = j.pages || []; datasets = j.datasets || [];
       addItems(j.items.map(([id, lat, lon, t]) => ({ id, lat, lon, t })));
       setProgress(1);
       setStatus(`${nf.format(items.size)} Bücherschränke · Stand ${fmtDate(j.updated)}. Zoom hinein oder such einen Ort.`);
@@ -234,6 +234,7 @@
   /* ---------- Texte ---------- */
   function title(it) { return it.t.n || (it.t.ty && it.t.pl ? `${it.t.ty} ${it.t.pl}` : 'Öffentlicher Bücherschrank'); }
   function subline(it) { return it.t.a || it.t.pl || 'Ohne Adressangabe'; }
+  const mapcomplete = (lat, lon, osmId) => `https://mapcomplete.org/bookcases?z=19&lat=${(+lat).toFixed(6)}&lon=${(+lon).toFixed(6)}&language=de${osmId ? '#' + osmId : ''}`;
   const gmaps = (it, mode) => `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lon}${mode ? '&travelmode=' + mode : ''}`;
   const wpUrl = (i) => 'https://de.wikipedia.org/wiki/' + encodeURIComponent((pages[i] || '').replace(/ /g, '_'));
   const imgUrl = (f, w) => 'https://de.wikipedia.org/wiki/Spezial:Dateipfad/' + encodeURIComponent(f) + '?width=' + w;
@@ -273,11 +274,15 @@
     const web = safeUrl(t.web || '');
     if (web) { const w = link(web, 'web'); w.append(ic('link'), 'Website'); inner.append(w); }
     const src = el('p', 'src'); src.append('Quelle: ');
-    if (t.wp != null && pages[t.wp]) src.append(link(wpUrl(t.wp), null, 'Wikipedia'));
-    if (t.wp != null && t.osm) src.append(' · ');
-    if (t.osm) src.append(link('https://www.openstreetmap.org/' + t.osm, null, 'OpenStreetMap'));
+    const parts = [];
+    if (t.wp != null && pages[t.wp]) parts.push(link(wpUrl(t.wp), null, 'Wikipedia'));
+    if (t.osm) parts.push(link('https://www.openstreetmap.org/' + t.osm, null, 'OpenStreetMap'));
+    if (t.od != null && datasets[t.od]) { const d = datasets[t.od]; const a = link(d.url, null, 'Offene Daten ' + (d.org || '')); a.title = d.title + ' (' + d.license + ')'; parts.push(a); }
+    parts.forEach((p, i) => { if (i) src.append(' · '); src.append(p); });
     if (t.f) src.append(` · neu seit ${fmtDate(t.f)}`);
     inner.append(src);
+    const fix = link(mapcomplete(it.lat, it.lon, t.osm), 'fix'); fix.append(ic('note'), t.osm ? 'Angaben korrigieren' : 'Fehlt in OpenStreetMap – dort eintragen');
+    inner.append(fix);
     box.append(inner);
     return box;
   }
@@ -380,6 +385,9 @@
     if (mobile() && sheet === 'peek') setSheet('half');
   }
   $('newChip').addEventListener('click', () => setMode('new'));
+  const report = $('report');
+  const setReport = () => { const c = map ? map.getCenter() : me ? { lat: me.lat, lng: me.lon } : { lat: 51.16, lng: 10.45 }; report.href = mapcomplete(c.lat, c.lng); };
+  report.addEventListener('pointerdown', setReport); report.addEventListener('focus', setReport); report.addEventListener('click', setReport);
   $('favChip').addEventListener('click', () => setMode('fav'));
 
   function focusItem(it) { openItem(it, true); }

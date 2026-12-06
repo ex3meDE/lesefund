@@ -1,8 +1,8 @@
-// 📚 Täglicher Datenabgleich: Wikipedia-Listen + OpenStreetMap → public/data/bookcases.json
+// 📚 Datenabgleich alle 3 Stunden: Wikipedia-Listen + OpenStreetMap + offene Daten (GovData) → public/data/bookcases.json
 // Läuft per GitHub Action (Node 22, ohne Abhängigkeiten). Lokal: node scripts/update-data.mjs
 import fs from 'node:fs/promises';
 
-const UA = 'Lesefund/1.0 (https://lesefund.kowalski.dev; taeglicher Abgleich, 1x pro Tag)';
+const UA = 'Lesefund/1.0 (https://lesefund.kowalski.dev; Abgleich alle 3 Stunden, nur bei Aenderungen)';
 const WP_START = 'Liste öffentlicher Bücherschränke in Deutschland';
 const WP_SKIP = /Schweiz|Österreich|Frankreich|Burgenland|Salzburg|Kärnten|Niederösterreich|Oberösterreich|Tirol|Vorarlberg|Wien|Steiermark|^Liste öffentlicher Bücherschränke$/;
 const OVERPASS = [
@@ -13,7 +13,7 @@ const OVERPASS = [
 const Q_DE = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;nwr["amenity"="public_bookcase"](area.a);out center tags qt;';
 const MATCH_M = 60;          // so nah = derselbe Schrank
 const TODAY = new Date().toISOString().slice(0, 10);
-const F = { wp: 'data/wikipedia.json', osm: 'data/osm.json', out: 'public/data/bookcases.json', chg: 'public/data/changes.json' };
+const F = { wp: 'data/wikipedia.json', osm: 'data/osm.json', od: 'data/offene-daten.json', out: 'public/data/bookcases.json', chg: 'public/data/changes.json' };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (p, d) => { try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return d; } };
@@ -112,8 +112,16 @@ export function parseWikitext(text, page) {
   return out;
 }
 
-async function loadWikipedia() {
-  const pages = await wpPages();
+// Änderungsstand aller Listen (lastrevid) – billig, damit wir nur bei Änderungen neu einlesen
+async function wpRevs(pages) {
+  const revs = {};
+  for (let i = 0; i < pages.length; i += 50) {
+    const r = await wpApi('action=query&prop=info&titles=' + encodeURIComponent(pages.slice(i, i + 50).join('|')));
+    for (const pg of r.query.pages) if (pg.lastrevid) revs[pg.title] = pg.lastrevid;
+  }
+  return revs;
+}
+async function loadWikipedia(pages) {
   const items = [];
   for (let i = 0; i < pages.length; i += 50) {
     const r = await wpApi('action=query&prop=revisions&rvprop=content&rvslots=main&titles=' + encodeURIComponent(pages.slice(i, i + 50).join('|')));
@@ -122,7 +130,7 @@ async function loadWikipedia() {
   }
   // Doppelte (z. B. Landesliste + Kreisliste) entfernen
   const seen = new Set();
-  return { pages: pages.length, items: items.filter((x) => { const k = x.lat.toFixed(4) + ',' + x.lon.toFixed(4); if (seen.has(k)) return false; seen.add(k); return true; }) };
+  return items.filter((x) => { const k = x.lat.toFixed(4) + ',' + x.lon.toFixed(4); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
 /* ---------------- OpenStreetMap ---------------- */
@@ -144,6 +152,64 @@ async function loadOsm() {
   throw new Error('Overpass nicht erreichbar');
 }
 
+/* ---------------- Offene Daten der Städte und Länder (GovData) ---------------- */
+// Findet Datensätze über die GovData-Suche, nimmt nur offene Lizenzen und keine Kopien von OpenStreetMap.
+const OD_QUERIES = ['Bücherschrank', 'Bücherschränke', 'Bücherregal', 'Bücherregale', 'Bücherbox', 'Bücherzelle', 'Give-Box'];
+const OD_TITLE = /b[üu]cherschr|b[üu]cherregal|b[üu]cherbox|b[üu]cherzelle|give-?box|b[üu]chertausch/i;
+const OD_OPEN = /cc-zero|cc-by|dl-by-de|dl-zero-de|odbl|dl-de\/by|dl-de\/zero/i;
+const LIC_NAME = (u) => /cc-zero/.test(u) ? 'CC0' : /cc-by/.test(u) ? 'CC BY' : /odbl/.test(u) ? 'ODbL' : /zero/.test(u) ? 'dl-de/zero-2.0' : 'dl-de/by-2.0';
+const stripHtml = (s) => String(s ?? '').replace(/<br\s*\/?>/gi, ' · ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&uuml;/g, 'ü').replace(/&ouml;/g, 'ö').replace(/&auml;/g, 'ä').replace(/&Uuml;/g, 'Ü').replace(/&Ouml;/g, 'Ö').replace(/&Auml;/g, 'Ä').replace(/&szlig;/g, 'ß').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/^[\s·]+|[\s·]+$/g, '').trim();
+function pick(p, re) { for (const [k, v] of Object.entries(p)) if (re.test(k) && v != null && String(v).trim()) return stripHtml(v); return ''; }
+
+function odFeature(f, ds) {
+  const g = f.geometry; if (!g) return null;
+  let [lon, lat] = g.type === 'Point' ? g.coordinates : g.type === 'MultiPoint' ? g.coordinates[0] : [];
+  if (!(lat > 47 && lat < 55.2 && lon > 5.5 && lon < 15.5)) return null;          // nur WGS84 in Deutschland
+  const p = f.properties || {};
+  const text = Object.values(p).map(stripHtml).join(' ');
+  if (/give-?box/i.test(ds.title) && !/b[üu]cher|book/i.test(text)) return null;   // Give-Boxen ohne Bücher weglassen
+  const street = pick(p, /^(str_hsnr|strasse|straße|adresse|anschrift|address)/i), ort = pick(p, /^(plz_ort|ort|stadt|gemeinde|city)$/i);
+  return {
+    lat: Math.round(lat * 1e5) / 1e5, lon: Math.round(lon * 1e5) / 1e5,
+    name: pick(p, /^(bezeichnung|bez|name|titel|title)$/i),
+    addr: [street, ort && !street.includes(ort) ? ort : ''].filter(Boolean).join(', ').replace(/\s*\(ungefähr\)/, ''),
+    hours: pick(p, /öffnung|oeffnung|opening/i), operator: pick(p, /betreiber|träger|operator/i),
+    note: pick(p, /bemerk|beschr|hinweis|description/i).replace(/Typ:\s*Offener Bücherschrank\s*·?\s*/i, '').replace(/Öffnungszeiten:\s*[^·]*·?\s*/i, '').trim(),
+    website: pick(p, /internet|url|web|link/i), ds: ds.name
+  };
+}
+async function getJson(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/geo+json, application/json' }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function loadOpenData() {
+  const found = new Map();
+  for (const q of OD_QUERIES) {
+    const j = await getJson('https://www.govdata.de/ckan/api/3/action/package_search?rows=100&q=' + encodeURIComponent(q));
+    for (const d of j.result.results) if (OD_TITLE.test(d.title) && !/osm/i.test(d.title + ' ' + d.resources.map((r) => r.url).join(' '))) found.set(d.id, d);
+    await sleep(300);
+  }
+  const datasets = [], items = [];
+  for (const d of found.values()) {
+    const lic = [d.license_id, ...d.resources.map((r) => r.license)].filter(Boolean).join(' ');
+    if (!OD_OPEN.test(lic)) { log(`  – ${d.title}: keine offene Lizenz, übersprungen`); continue; }
+    // Lesbare Quelle wählen: GeoJSON-Datei oder OGC-API-Features-Sammlung
+    const urls = d.resources.map((r) => ({ fmt: String(r.format || '').split('/').pop().toUpperCase(), url: r.url }));
+    const cand = [...urls.filter((u) => u.fmt === 'GEOJSON' || /\.geojson(\?|$)/i.test(u.url)).map((u) => u.url),
+      ...urls.filter((u) => /\/collections\/[^/?]+\/?$/.test(u.url)).map((u) => u.url.replace(/\/?$/, '/items?f=json&limit=1000'))];
+    if (!cand.length) { log(`  – ${d.title}: kein GeoJSON/OGC-API, übersprungen (${urls.map((u) => u.fmt).join(',')})`); continue; }
+    const ds = { name: d.name, title: d.title, org: d.organization?.title || '', license: LIC_NAME(lic), url: 'https://www.govdata.de/suche/daten/' + d.name };
+    try {
+      const j = await getJson(cand[0]);
+      const pts = (j.features || []).map((f) => odFeature(f, ds)).filter(Boolean);
+      log(`  ✔ ${d.title} (${ds.org}): ${pts.length} Schränke`);
+      if (pts.length) { datasets.push({ ...ds, count: pts.length }); items.push(...pts); }
+    } catch (e) { log(`  ⚠️ ${d.title}: ${e.message}`); }
+  }
+  return { datasets, items };
+}
+
 /* ---------------- Zusammenführen ---------------- */
 function dist(a, b) {
   const R = 6371e3, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
@@ -161,7 +227,7 @@ function grid(list) {
   };
 }
 
-function merge(osm, wp, pages) {
+function merge(osm, wp, od, pages, dsNames) {
   const near = grid(osm), used = new Set(), out = [];
   const byOsm = new Map(osm.map((o) => [o.osm, { k: o.osm, lat: o.lat, lon: o.lon, o }]));
   for (const w of wp) {
@@ -170,38 +236,64 @@ function merge(osm, wp, pages) {
     else out.push({ k: 'w:' + w.lat.toFixed(4) + ',' + w.lon.toFixed(4), lat: w.lat, lon: w.lon, w });
   }
   out.push(...byOsm.values());
-  return out.map(({ k, lat, lon, o = {}, w = {} }) => {
+  // Offene Daten: ergänzen fehlende Angaben oder kommen als neue Schränke dazu
+  const nearAll = grid(out), usedOd = new Set();
+  for (const d of od) {
+    const m = nearAll(d);
+    if (m && !usedOd.has(m)) { usedOd.add(m); m.d = d; }
+    else out.push({ k: 'o:' + d.lat.toFixed(4) + ',' + d.lon.toFixed(4), lat: d.lat, lon: d.lon, d });
+  }
+  return out.map(({ k, lat, lon, o = {}, w = {}, d = {} }) => {
     const t = {};
     const set = (key, v) => { if (v) t[key] = v; };
-    set('n', o.name || w.name); set('a', o.addr || w.addr); set('pl', w.place); set('ty', w.type); set('s', w.since);
-    set('o', o.hours); set('b', o.operator); set('d', o.note || w.note); set('wc', o.wheelchair); set('bk', o.books); set('web', o.website);
-    set('img', w.img); if (w.page) t.wp = pages.indexOf(w.page); if (o.osm) t.osm = o.osm;
+    set('n', o.name || w.name || d.name); set('a', o.addr || w.addr || d.addr); set('pl', w.place); set('ty', w.type); set('s', w.since);
+    set('o', o.hours || d.hours); set('b', o.operator || d.operator); set('d', o.note || w.note || d.note); set('wc', o.wheelchair); set('bk', o.books); set('web', o.website || d.website);
+    set('img', w.img); if (w.page) t.wp = pages.indexOf(w.page); if (o.osm) t.osm = o.osm; if (d.ds) t.od = dsNames.indexOf(d.ds);
     return { k, lat, lon, t };
   });
 }
 
 /* ---------------- Ablauf ---------------- */
-const prevWp = await readJson(F.wp, null), prevOsm = await readJson(F.osm, null), prevOut = await readJson(F.out, null);
+// Läuft alle 3 Stunden. Wikipedia: jedes Mal prüfen, ob sich eine Liste geändert hat (günstig).
+// OpenStreetMap höchstens alle 6 Stunden (schont die öffentlichen Server), offene Daten einmal am Tag.
+const HOURS = (iso) => iso ? (Date.now() - Date.parse(iso)) / 3600e3 : Infinity;
+const NOW = new Date().toISOString();
+const FORCE = process.env.FORCE === '1';
+const prevWp = await readJson(F.wp, null), prevOsm = await readJson(F.osm, null), prevOd = await readJson(F.od, null), prevOut = await readJson(F.out, null);
 
-let wp = prevWp, osm = prevOsm, wpOk = false, osmOk = false;
+let wp = prevWp, osm = prevOsm, od = prevOd, wpState = 'alter Stand', osmState = 'alter Stand', odState = 'alter Stand';
 try {
-  log('📖 Wikipedia …'); const r = await loadWikipedia();
-  if (prevWp && r.items.length < prevWp.items.length * 0.8) throw new Error(`nur ${r.items.length} statt ${prevWp.items.length} Einträge – vermutlich kaputte Seite, behalte alten Stand`);
-  wp = { updated: TODAY, pages: r.pages, items: r.items.sort((a, b) => a.page.localeCompare(b.page) || a.lat - b.lat) }; wpOk = true;
-  log(`   ${wp.items.length} Schränke aus ${r.pages} Listen`);
+  log('📖 Wikipedia …');
+  const pageList = await wpPages();
+  const revs = await wpRevs(pageList);
+  const changed = !prevWp?.revs || FORCE || Object.keys(revs).length !== Object.keys(prevWp.revs).length || Object.entries(revs).some(([t, r]) => prevWp.revs[t] !== r);
+  if (!changed) { wpState = 'unverändert'; log('   keine Liste geändert'); }
+  else {
+    const list = await loadWikipedia(pageList);
+    if (prevWp && list.length < prevWp.items.length * 0.8) throw new Error(`nur ${list.length} statt ${prevWp.items.length} Einträge – vermutlich kaputte Seite, behalte alten Stand`);
+    wp = { updated: TODAY, fetchedAt: NOW, pages: pageList.length, revs, items: list.sort((a, b) => a.page.localeCompare(b.page) || a.lat - b.lat) };
+    wpState = '✅ aktualisiert'; log(`   ${wp.items.length} Schränke aus ${pageList.length} Listen`);
+  }
 } catch (e) { log('⚠️  Wikipedia:', e.message); }
-try {
-  log('🗺️  OpenStreetMap …'); const items = await loadOsm();
-  if (prevOsm && items.length < prevOsm.items.length * 0.8) throw new Error(`nur ${items.length} statt ${prevOsm.items.length} – behalte alten Stand`);
-  osm = { updated: TODAY, items: items.sort((a, b) => a.osm.localeCompare(b.osm)) }; osmOk = true;
+if (!FORCE && HOURS(prevOsm?.fetchedAt) < 5.5) { osmState = 'unverändert (vor < 6 h geprüft)'; }
+else try {
+  log('🗺️  OpenStreetMap …'); const list = await loadOsm();
+  if (prevOsm && list.length < prevOsm.items.length * 0.8) throw new Error(`nur ${list.length} statt ${prevOsm.items.length} – behalte alten Stand`);
+  osm = { updated: TODAY, fetchedAt: NOW, items: list.sort((a, b) => a.osm.localeCompare(b.osm)) }; osmState = '✅ aktualisiert';
   log(`   ${osm.items.length} Schränke`);
 } catch (e) { log('⚠️  OSM:', e.message); }
+if (!FORCE && HOURS(prevOd?.fetchedAt) < 20) { odState = 'unverändert (heute schon geprüft)'; }
+else try {
+  log('🏛️  Offene Daten (GovData) …'); const r = await loadOpenData();
+  od = { updated: TODAY, fetchedAt: NOW, datasets: r.datasets, items: r.items.sort((a, b) => a.ds.localeCompare(b.ds) || a.lat - b.lat) }; odState = '✅ aktualisiert';
+} catch (e) { log('⚠️  Offene Daten:', e.message); }
 
 if (!wp && !osm) { log('❌ Keine Daten – Abbruch'); process.exit(1); }
-wp ||= { updated: null, items: [] }; osm ||= { updated: null, items: [] };
+wp ||= { updated: null, items: [] }; osm ||= { updated: null, items: [] }; od ||= { updated: null, datasets: [], items: [] };
 
 const pages = [...new Set(wp.items.map((x) => x.page))].sort();
-const items = merge(osm.items, wp.items, pages);
+const dsNames = od.datasets.map((d) => d.name);
+const items = merge(osm.items, wp.items, od.items, pages, dsNames);
 
 // Seit wann bekannt? Neu = nicht im alten Stand und auch nichts in der Nähe
 const firstRun = !prevOut;
@@ -217,16 +309,21 @@ for (const it of items) {
 const nowNear = grid(items), nowKeys = new Set(items.map((i) => i.k));
 const removed = (prevOut?.items || []).filter((x) => !nowKeys.has(x[0]) && !nowNear({ lat: x[1], lon: x[2] }));
 
-await writeJson(F.wp, wp, true);
-await writeJson(F.osm, osm, true);
+// Rohdaten nur schreiben, wenn sich Inhalte geändert haben (Zeitstempel allein lösen keinen Commit aus)
+const sameRaw = (a, b) => JSON.stringify({ ...a, fetchedAt: 0, updated: 0 }) === JSON.stringify({ ...b, fetchedAt: 0, updated: 0 });
+const keepTime = (now, prev) => prev && sameRaw(now, prev) ? prev : now;
+await writeJson(F.wp, keepTime(wp, prevWp), true);
+await writeJson(F.osm, keepTime(osm, prevOsm), true);
+await writeJson(F.od, keepTime(od, prevOd), true);
 const out = {
   updated: TODAY,
-  sources: { osm: { updated: osm.updated, count: osm.items.length }, wikipedia: { updated: wp.updated, count: wp.items.length } },
+  sources: { osm: { updated: osm.updated, count: osm.items.length }, wikipedia: { updated: wp.updated, count: wp.items.length }, offeneDaten: { updated: od.updated, count: od.items.length } },
   pages,
+  datasets: od.datasets.map(({ name, title, org, license, url }) => ({ name, title, org, license, url })),
   items: items.sort((a, b) => a.k.localeCompare(b.k)).map((i) => [i.k, i.lat, i.lon, i.t])
 };
 // Nur schreiben, wenn sich inhaltlich etwas geändert hat (sonst kein Commit)
-const same = prevOut && JSON.stringify({ ...prevOut, updated: 0 }) === JSON.stringify({ ...out, updated: 0 });
+const same = prevOut && JSON.stringify({ ...prevOut, updated: 0, sources: 0 }) === JSON.stringify({ ...out, updated: 0, sources: 0 });
 if (!same) await writeJson(F.out, out);
 
 if (added.length || removed.length) {
@@ -236,13 +333,15 @@ if (added.length || removed.length) {
 }
 
 const summary = [
-  `## 📚 Datenabgleich ${TODAY}`, '',
+  `## 📚 Datenabgleich ${NOW.slice(0, 16).replace('T', ' ')} UTC`, '',
   `| Quelle | Stand | Schränke |`, `|---|---|---:|`,
-  `| Wikipedia | ${wpOk ? '✅ aktualisiert' : '⚠️ alter Stand'} | ${wp.items.length} |`,
-  `| OpenStreetMap | ${osmOk ? '✅ aktualisiert' : '⚠️ alter Stand'} | ${osm.items.length} |`,
+  `| Wikipedia | ${wpState} | ${wp.items.length} |`,
+  `| OpenStreetMap | ${osmState} | ${osm.items.length} |`,
+  `| Offene Daten (${od.datasets.length} Datensätze) | ${odState} | ${od.items.length} |`,
   `| **Zusammen (ohne Doppelte)** | | **${items.length}** |`, '',
   firstRun ? 'Erster Lauf: Ausgangsstand gespeichert.' : `✨ Neu: **${added.length}** · entfernt: **${removed.length}**`,
-  ...added.slice(0, 50).map((i) => `- ${i.t.n || i.t.ty || 'Bücherschrank'}${i.t.pl ? ' – ' + i.t.pl : ''} ([Karte](https://www.openstreetmap.org/?mlat=${i.lat}&mlon=${i.lon}#map=18/${i.lat}/${i.lon}))`)
+  ...added.slice(0, 50).map((i) => `- ${i.t.n || i.t.ty || 'Bücherschrank'}${i.t.pl ? ' – ' + i.t.pl : ''} ([Karte](https://www.openstreetmap.org/?mlat=${i.lat}&mlon=${i.lon}#map=18/${i.lat}/${i.lon}))`),
+  ...od.datasets.map((d) => `- 🏛️ ${d.title} (${d.org}, ${d.license}): ${d.count}`)
 ].join('\n');
 log('\n' + summary);
 if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary + '\n');

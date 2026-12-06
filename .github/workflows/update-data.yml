@@ -2,8 +2,13 @@ name: 📚 Daten aktualisieren
 
 on:
   schedule:
-    - cron: "17 3 * * *"   # täglich 04:17 Uhr (Winterzeit)
+    - cron: "17 */3 * * *"   # alle 3 Stunden; Wikipedia jedes Mal, OSM alle 6 h, offene Daten täglich
   workflow_dispatch:
+    inputs:
+      force:
+        description: Alle Quellen sofort neu abrufen
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +29,8 @@ jobs:
       - name: Wikipedia + OpenStreetMap abgleichen
         id: data
         run: node scripts/update-data.mjs
+        env:
+          FORCE: ${{ inputs.force && '1' || '0' }}
       - name: Änderungen committen
         id: commit
         run: |
