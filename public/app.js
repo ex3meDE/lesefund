@@ -25,7 +25,7 @@
   });
 
   /* ---------- Symbole (eigene, Strich-Stil) ---------- */
-  const BOOKMARK = '<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M5 2.5h22a2.5 2.5 0 0 1 2.5 2.5v32.2L16 28.6 2.5 37.2V5A2.5 2.5 0 0 1 5 2.5z"/><circle cx="16" cy="14" r="4.6"/></svg>';
+  const HEART = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M30.5 52C19 42.5 3 33 3 18.5 3 9.5 10 3 18.5 3 24.5 3 28.5 6.5 30.5 11.5z"/><path d="M33.5 52C45 42.5 61 33 61 18.5 61 9.5 54 3 45.5 3 39.5 3 35.5 6.5 33.5 11.5z"/></svg>';
   const ICONS = {
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
     tag: '<path d="M3 12.5V4h8.5l9 9-8.5 8.5z"/><circle cx="7.6" cy="8" r="1.4"/>',
@@ -104,15 +104,18 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
   /* ---------- Pins als Bild (Lesezeichen) ---------- */
+  // Buchherz: zwei Seiten bilden ein Herz, die Spitze zeigt auf den Schrank
   function pinImage(isNewPin) {
-    const W = 60, H = 70, c = document.createElement('canvas'); c.width = W; c.height = H;
-    const x = c.getContext('2d'); x.translate(4, 2); x.scale(1.625, 1.625);
-    const p = new Path2D('M5 2.5h22a2.5 2.5 0 0 1 2.5 2.5v32.2L16 28.6 2.5 37.2V5A2.5 2.5 0 0 1 5 2.5z');
-    x.shadowColor = 'rgba(27,34,54,.35)'; x.shadowBlur = 4; x.shadowOffsetY = 1.5;
-    x.fillStyle = '#F5C518'; x.fill(p);
+    const W = 64, H = 60, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.translate(4, 2); x.scale(0.875, 0.875);
+    const pages = [new Path2D('M30.5 52C19 42.5 3 33 3 18.5 3 9.5 10 3 18.5 3 24.5 3 28.5 6.5 30.5 11.5z'), new Path2D('M33.5 52C45 42.5 61 33 61 18.5 61 9.5 54 3 45.5 3 39.5 3 35.5 6.5 33.5 11.5z')];
+    const ink = isNewPin ? '#E4572E' : '#1B2236';
+    x.shadowColor = 'rgba(27,34,54,.35)'; x.shadowBlur = 5; x.shadowOffsetY = 2;
+    x.fillStyle = '#F5C518'; for (const p of pages) x.fill(p);
     x.shadowColor = 'transparent';
-    x.lineJoin = 'round'; x.lineWidth = isNewPin ? 2.6 : 2.2; x.strokeStyle = isNewPin ? '#E4572E' : '#1B2236'; x.stroke(p);
-    x.beginPath(); x.arc(16, 14, 4.6, 0, Math.PI * 2); x.fillStyle = isNewPin ? '#E4572E' : '#1B2236'; x.fill();
+    x.lineJoin = 'round'; x.lineWidth = isNewPin ? 5.5 : 4.5; x.strokeStyle = ink; for (const p of pages) x.stroke(p);
+    x.lineCap = 'round'; x.lineWidth = 3.2;
+    x.stroke(new Path2D('M12 20q8-3 15 0M11 28q8.5-3 16 0M37 20q7-3 15 0M37 28q7.5-3 16 0'));
     return x.getImageData(0, 0, W, H);
   }
   function labelFont() {
@@ -284,7 +287,7 @@
     const top = Math.round(Math.min(380, Math.max(0, (h - c.bottom) * 0.62)));
     map.easeTo({ center: [it.lon, it.lat], zoom: zoomIn ? Math.max(map.getZoom(), 15) : map.getZoom(), padding: { left: c.left, bottom: c.bottom, top, right: 0 }, duration: zoomIn ? 900 : 450 });
     if (pop) pop.remove();
-    pop = new maplibregl.Popup({ maxWidth: '310px', offset: [0, -34], focusAfterOpen: false, closeButton: true })
+    pop = new maplibregl.Popup({ maxWidth: '310px', offset: [0, -30], focusAfterOpen: false, closeButton: true })
       .setLngLat([it.lon, it.lat]).setDOMContent(popup(it)).addTo(map);
   }
 
@@ -302,7 +305,7 @@
     const tx = el('span');
     const b = el('b', null, title(it)); if (isNew(it)) b.append(el('span', 'badge', 'Neu'));
     tx.append(b, el('small', null, subline(it)));
-    nm.innerHTML = BOOKMARK; nm.append(tx);
+    nm.innerHTML = HEART; nm.append(tx);
     nm.addEventListener('click', () => focusItem(it));
     const go = link(gmaps(it), 'go-sm'); go.append(ic('route')); go.setAttribute('aria-label', 'Route zu ' + title(it)); go.title = 'Route planen';
     li.append(nm, el('span', 'dist', right), go);
