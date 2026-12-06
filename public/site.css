@@ -152,6 +152,12 @@ h1 { margin: 0 0 6px; padding-right: 40px; font: 700 27px/1.08 var(--serif); let
 :root[data-theme="dark"] .go-sm { background: var(--yellow); color: #1B2236; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .go-sm { background: var(--yellow); color: #1B2236; } }
 .badge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px; background: var(--poppy); color: #fff; font: 700 11px/1.2 var(--sans); vertical-align: 3px; }
+.report { display: flex; gap: 12px; align-items: center; margin-top: 4px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed var(--line); text-decoration: none; color: var(--muted); font-size: 13.5px; line-height: 1.4; transition: border-color .2s, background .2s; }
+.report:hover { border-color: var(--yellow-2); background: var(--yellow-soft); }
+.report svg { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--yellow); color: #1B2236; stroke-width: 2.4; }
+.report b { color: var(--text); }
+.pp .fix { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.pp .fix svg { width: 14px; height: 14px; }
 .foot { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line-2); font-size: 12.5px; color: var(--faint); }
 
 /* ---------- Infobox ---------- */
