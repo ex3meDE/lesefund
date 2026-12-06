@@ -299,9 +299,9 @@
     current = it;
     const v = $('detail');
     v.replaceChildren(detailHead(it), popup(it));
-    $('list').hidden = true; v.hidden = false; v.scrollTop = 0; $('pbody').scrollTop = 0;
+    $('list').hidden = true; v.hidden = false; panel.classList.add('is-detail'); v.scrollTop = 0; $('pbody').scrollTop = 0;
     if (mobile()) setSheet('half');
-    if (!fromHistory) { try { history.pushState({ s: it.id }, '', '?s=' + encodeURIComponent(it.id)); } catch (e) {} }
+    if (!fromHistory) { try { history.pushState({ s: it.id }, '', location.pathname + '?s=' + encodeURIComponent(it.id)); } catch (e) {} }
     if (!map) return;
     if (map.getLayer('bs-sel')) map.setFilter('bs-sel', ['==', ['get', 'i'], it.i]);
     const c = covered();
@@ -310,7 +310,7 @@
   function closeItem(fromHistory) {
     if (!current) return;
     current = null;
-    $('detail').hidden = true; $('list').hidden = false;
+    $('detail').hidden = true; $('list').hidden = false; panel.classList.remove('is-detail');
     if (map && map.getLayer('bs-sel')) map.setFilter('bs-sel', ['==', ['get', 'i'], -1]);
     if (!fromHistory) { try { history.pushState({}, '', location.pathname); } catch (e) {} }
   }
@@ -463,7 +463,7 @@
       if (v > 0.6) best = sheet === 'peek' ? 'half' : 'full'; else if (v < -0.6) best = sheet === 'full' ? 'half' : 'peek';
       setSheet(best);
     };
-    for (const t of [grip, panel.querySelector('.hero')]) t.addEventListener('pointerdown', start);
+    panel.addEventListener('pointerdown', (e) => { if (e.target.closest('.grip,.hero,.dbar')) start(e); });
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
     grip.addEventListener('click', (e) => { if (moved) e.stopImmediatePropagation(); }, true);
