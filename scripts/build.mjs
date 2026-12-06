@@ -30,11 +30,12 @@ function nearestPlace(it) {
     const d = dist(it, p), max = p[3] ? 12000 : 5000;   // Großstadt 12 km, Stadt 5 km
     if (d < max && d < bd) { bd = d; best = p; }
   }
-  return best && best[0];
+  return best;
 }
 for (const it of items) {
-  const m = (it.t.a || '').match(/\b\d{5}\s+([A-ZÄÖÜ][^,()/]+?)(?:\s*[-–(,]|$)/);
-  it.city = nearestPlace(it) || (m && m[1].trim()) || '';
+  const p = nearestPlace(it), m = (it.t.a || '').match(/\b\d{5}\s+([A-ZÄÖÜ][^,()/]+?)(?:\s*[-–(,]|$)/);
+  it.city = p ? p[0] : (m && m[1].trim()) || '';
+  it.cityKey = p ? `${p[0]}|${p[1]},${p[2]}` : it.city;
 }
 
 /* ---------- Seitengerüst ---------- */
@@ -82,9 +83,21 @@ const listPage = (where, list, path) => shell({
 });
 
 /* ---------- Stadtseiten (ab 3 Schränken) ---------- */
-const byCity = new Map();
-for (const it of items) if (it.city) { if (!byCity.has(it.city)) byCity.set(it.city, []); byCity.get(it.city).push(it); }
-const cities = [...byCity].filter(([, l]) => l.length >= 3).sort((a, b) => a[0].localeCompare(b[0], 'de'));
+// Gleichnamige Orte (Fürth, Hamm, Brühl …) getrennt halten und mit Region unterscheiden
+const byKey = new Map();
+for (const it of items) if (it.city) { if (!byKey.has(it.cityKey)) byKey.set(it.cityKey, []); byKey.get(it.cityKey).push(it); }
+const big = [...byKey.values()].filter((l) => l.length >= 3);
+const nameCount = {}; for (const l of big) nameCount[l[0].city] = (nameCount[l[0].city] || 0) + 1;
+const regionOf = (l) => { const c = {}; for (const it of l) if (it.t.wp != null) c[it.t.wp] = (c[it.t.wp] || 0) + 1; const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return top ? data.pages[top[0]].replace(/^Liste öffentlicher Bücherschränke (in |im )?(der |dem )?/, '').replace(/^Landkreis /, 'Kreis ') : ''; };
+const used = new Set();
+const cities = big.map((l) => {
+  let name = l[0].city;
+  if (nameCount[name] > 1) { const r = regionOf(l); name = r && r !== name ? `${name} (${r})` : name; }
+  while (used.has(slug(name))) name += ' ·';
+  used.add(slug(name));
+  for (const it of l) it.city = name;
+  return [name, l];
+}).sort((a, b) => a[0].localeCompare(b[0], 'de'));
 for (const [name, list] of cities) await write(`stadt/${slug(name)}/index.html`, listPage('in ' + name, list, `/stadt/${slug(name)}/`));
 
 /* ---------- Regionsseiten (je Wikipedia-Liste) ---------- */
@@ -106,7 +119,7 @@ await write('orte/index.html', shell({
 
 /* ---------- Teilen-Seiten je Schrank: Vorschau in WhatsApp & Co., öffnen die App ---------- */
 for (const it of items) {
-  const t = it.t, tt = `${title(t)} – Bücherschrank${it.city ? ' in ' + it.city : ''}`;
+  const t = it.t, tt = `${title(t)}${/b[üu]cher/i.test(title(t)) ? '' : ' – Bücherschrank'}${it.city ? ' in ' + it.city : ''}`;
   const desc = [t.a, t.o === '24/7' ? 'Rund um die Uhr geöffnet' : t.o ? 'Geöffnet: ' + t.o : '', 'Bücher kostenlos tauschen – mit Route und Karte auf Lesefund.'].filter(Boolean).join(' · ');
   const img = t.img ? imgUrl(t.img, 1200) : SITE + '/og.png', app = '/?s=' + encodeURIComponent(it.k);
   // Schlanke Seite: Vorschau für WhatsApp & Co., Menschen landen sofort in der App
@@ -120,6 +133,11 @@ for (const it of items) {
 </head><body><a href="${esc(app)}">${esc(title(t))} in Lesefund öffnen</a></body></html>
 `);
 }
+
+/* ---------- 404 ---------- */
+await write('404.html', shell({ title: 'Seite nicht gefunden – Lesefund', desc: 'Diese Seite gibt es nicht.', path: '/404.html', robots: 'noindex', body: `<h1>Hier steht kein Buch.</h1>
+<p class="lede">Diese Seite gibt es nicht (mehr). Vielleicht wurde der Schrank umbenannt oder die Adresse ist falsch.</p>
+<p><a class="btn primary" href="/">Zur Karte</a> oder <a href="/orte/">alle Orte ansehen</a></p>` }));
 
 /* ---------- Impressum und Datenschutz ---------- */
 const name = process.env.IMPRESSUM_NAME?.trim(), addr = process.env.IMPRESSUM_ANSCHRIFT?.trim(), mail = process.env.IMPRESSUM_EMAIL?.trim();

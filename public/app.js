@@ -176,7 +176,7 @@
       layout: { 'icon-image': ['case', ['==', ['get', 'v'], 1], 'pin-been', ['==', ['get', 'n'], 1], 'pin-new', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.75, 14, 1] } });
     // ausgewählter Schrank: größer und obenauf
     map.addLayer({ id: 'bs-sel', type: 'symbol', source: 'bs', filter: ['==', ['get', 'i'], current ? current.i : -1],
-      layout: { 'icon-image': 'pin', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 1.35 } });
+      layout: { 'icon-image': ['case', ['==', ['get', 'v'], 1], 'pin-been', ['==', ['get', 'n'], 1], 'pin-new', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 1.35 } });
   }
   const refresh = () => { const s = map && map.getSource('bs'); if (s) s.setData(geo()); };
 
@@ -449,7 +449,7 @@
     const fav = el('button', 'dicon'); fav.type = 'button';
     const paintFav = () => { fav.replaceChildren(ic('heart')); fav.classList.toggle('on', isFav(it)); fav.setAttribute('aria-label', isFav(it) ? 'Von der Merkliste nehmen' : 'Merken'); fav.title = fav.getAttribute('aria-label'); };
     paintFav();
-    fav.addEventListener('click', () => { if (isFav(it)) FAV.delete(it.id); else FAV.add(it.id); saveFav(); paintFav(); updateCount(); if (mode === 'fav') { refresh(); } navigator.vibrate?.(12); });
+    fav.addEventListener('click', () => { if (isFav(it)) FAV.delete(it.id); else FAV.add(it.id); saveFav(); paintFav(); updateCount(); refresh(); if (mode === 'fav') renderMode(); navigator.vibrate?.(12); });
     const share = el('button', 'dicon'); share.type = 'button'; share.append(ic('share')); share.setAttribute('aria-label', 'Teilen'); share.title = 'Teilen';
     share.addEventListener('click', async () => {
       const url = location.origin + '/s/' + slugId(it.id) + '/';   // Teilen-Seite mit Vorschaubild
@@ -461,7 +461,7 @@
     paintBeen();
     been.addEventListener('click', () => {
       if (BEEN[it.id]) { delete BEEN[it.id]; saveBeen(); paintBeen(); refresh(); updateCount(); if (mode === 'been') renderMode(); return; }
-      BEEN[it.id] = new Date().toISOString().slice(0, 10); saveBeen(); paintBeen(); refresh(); updateCount();
+      BEEN[it.id] = localDate(); saveBeen(); paintBeen(); refresh(); updateCount();
       const n = Object.keys(BEEN).length, b = BADGES.find((x) => x[0] === n);
       toast(b ? `Neues Abzeichen: ${b[1]} – ${n} ${n === 1 ? 'Schrank' : 'Schränke'} gestempelt!` : `Stempel Nr. ${n} im Stempelheft`);
       navigator.vibrate?.([14, 40, 14]);
@@ -555,6 +555,10 @@
   }
   $('push').addEventListener('click', togglePush);
   paintPush();
+  // Erlaubnis entzogen oder Abo abgelaufen? Dann Schalter wieder auf „aus“
+  if (PUSHCFG && pushOk) navigator.serviceWorker.ready.then((reg) => reg.pushManager.getSubscription()).then(async (sub) => {
+    if (!sub || Notification.permission !== 'granted') { await savePushCfg(null); paintPush(); }
+  }).catch(() => {});
 
   const BADGES = [[1, 'Erster Fund'], [5, 'Bücherwurm'], [10, 'Leseratte'], [25, 'Schrankkenner'], [50, 'Regalprofi'], [100, 'Lesefund-Legende']];
   function renderStamps() {
@@ -726,7 +730,7 @@
       map = null;
       const n = el('div', 'nomap'); n.append(el('b', null, 'Die Karte kann hier nicht angezeigt werden.'), el('span', null, 'Dein Browser hat die Grafikbeschleunigung (WebGL) abgeschaltet. Suche und Liste funktionieren trotzdem.'));
       $('map').append(n);
-      await loadData(); openFromUrl();
+      await loadData(); net(); openFromUrl();
       return;
     }
     map.touchZoomRotate.disableRotation();
