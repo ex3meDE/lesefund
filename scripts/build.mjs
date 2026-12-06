@@ -106,7 +106,7 @@ await write('orte/index.html', shell({
 
 /* ---------- Teilen-Seiten je Schrank: Vorschau in WhatsApp & Co., öffnen die App ---------- */
 for (const it of items) {
-  const t = it.t, tt = `${title(t)} – Bücherschrank${it.city ? ' in ' + it.city : ''}`;
+  const t = it.t, tt = `${title(t)}${/b[üu]cher/i.test(title(t)) ? '' : ' – Bücherschrank'}${it.city ? ' in ' + it.city : ''}`;
   const desc = [t.a, t.o === '24/7' ? 'Rund um die Uhr geöffnet' : t.o ? 'Geöffnet: ' + t.o : '', 'Bücher kostenlos tauschen – mit Route und Karte auf Lesefund.'].filter(Boolean).join(' · ');
   const img = t.img ? imgUrl(t.img, 1200) : SITE + '/og.png', app = '/?s=' + encodeURIComponent(it.k);
   // Schlanke Seite: Vorschau für WhatsApp & Co., Menschen landen sofort in der App
@@ -120,6 +120,11 @@ for (const it of items) {
 </head><body><a href="${esc(app)}">${esc(title(t))} in Lesefund öffnen</a></body></html>
 `);
 }
+
+/* ---------- 404 ---------- */
+await write('404.html', shell({ title: 'Seite nicht gefunden – Lesefund', desc: 'Diese Seite gibt es nicht.', path: '/404.html', robots: 'noindex', body: `<h1>Hier steht kein Buch.</h1>
+<p class="lede">Diese Seite gibt es nicht (mehr). Vielleicht wurde der Schrank umbenannt oder die Adresse ist falsch.</p>
+<p><a class="btn primary" href="/">Zur Karte</a> oder <a href="/orte/">alle Orte ansehen</a></p>` }));
 
 /* ---------- Impressum und Datenschutz ---------- */
 const name = process.env.IMPRESSUM_NAME?.trim(), addr = process.env.IMPRESSUM_ANSCHRIFT?.trim(), mail = process.env.IMPRESSUM_EMAIL?.trim();

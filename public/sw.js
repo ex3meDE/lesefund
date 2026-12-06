@@ -1,5 +1,5 @@
 // Lesefund Service Worker: App offline nutzbar, Daten und besuchte Kartenteile werden gespeichert.
-const VERSION = 'lesefund-2026-12-06c';
+const VERSION = 'lesefund-2026-12-06d';
 const SHELL = ['/', '/site.css', '/app.js', '/theme.js', '/fonts.css', '/vendor/maplibre-gl.js', '/vendor/maplibre-gl.css', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
 const TILES = 'lesefund-karte', IMGS = 'lesefund-fotos', PUSH = 'lesefund-push';
 const LIMITS = { [TILES]: 3000, [IMGS]: 300 };
@@ -36,7 +36,10 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (req.mode === 'navigate') {
-      e.respondWith(fetch(req).then((r) => { caches.open(VERSION).then((c) => c.put('/', r.clone())); return r; }).catch(() => caches.match('/')));
+      // Startseite (auch /?s=…) unter „/“ merken, andere Seiten (Orte, Impressum …) unter ihrer eigenen Adresse
+      const key = url.pathname === '/' ? '/' : url.pathname;
+      e.respondWith(fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); } return r; })
+        .catch(async () => (await caches.match(key)) || caches.match('/')));
       return;
     }
     if (url.pathname === '/sw.js' || url.pathname.startsWith('/api/')) return;
@@ -68,7 +71,7 @@ async function pushNote() {
   const fmt = (a) => (a.n || 'Bücherschrank') + (a.pl ? ' – ' + a.pl : '') + (cfg ? ` (${km(cfg, a).toFixed(1).replace('.', ',')} km)` : '');
   const first = found[0];
   const id = first && first.k;
-  return self.registration.showNotification(found.length > 1 ? `${found.length} neue Bücherschränke in deiner Nähe` : 'Neuer Bücherschrank in deiner Nähe', {
+  return self.registration.showNotification(!cfg ? 'Neue Bücherschränke bei Lesefund' : found.length > 1 ? `${found.length} neue Bücherschränke in deiner Nähe` : 'Neuer Bücherschrank in deiner Nähe', {
     body: found.length ? found.slice(0, 3).map(fmt).join('\n') : 'Schau mal in Lesefund vorbei.',
     icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: 'lesefund-neu',
     data: { url: id ? '/?s=' + encodeURIComponent(id) : '/?aktion=neu' }
@@ -80,6 +83,6 @@ self.addEventListener('notificationclick', (e) => {
   const url = (e.notification.data && e.notification.data.url) || '/';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
     const w = list.find((c) => new URL(c.url).origin === location.origin);
-    return w ? w.navigate(url).then((c) => (c || w).focus()) : self.clients.openWindow(url);
+    return w ? w.navigate(url).then((c) => (c || w).focus()).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url);
   }));
 });
