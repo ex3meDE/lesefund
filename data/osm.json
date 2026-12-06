@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-06",
- "fetchedAt": "2026-12-06T14:09:51.103Z",
+ "fetchedAt": "2026-12-06T19:37:54.734Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44119,6 +44119,19 @@
    "addr": "",
    "hours": "",
    "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14457929601",
+   "lat": 52.61743,
+   "lon": 13.48988,
+   "name": "Bücherbox",
+   "addr": "",
+   "hours": "",
+   "operator": "Gesobau",
    "note": "",
    "wheelchair": "",
    "books": "",
