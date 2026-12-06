@@ -409,7 +409,7 @@
     v.replaceChildren(detailHead(it), popup(it));
     $('list').hidden = true; v.hidden = false; panel.classList.add('is-detail'); v.scrollTop = 0; $('pbody').scrollTop = 0;
     if (mobile()) setSheet('half');
-    if (!fromHistory) { try { history.pushState({ s: it.id }, '', location.pathname + '?s=' + encodeURIComponent(it.id)); } catch (e) {} }
+    if (!fromHistory) { try { history.pushState({ s: it.id }, '', '/?s=' + encodeURIComponent(it.id)); } catch (e) {} }
     if (!map) return;
     if (map.getLayer('bs-sel')) map.setFilter('bs-sel', ['==', ['get', 'i'], it.i]);
     const c = covered();
@@ -420,7 +420,7 @@
     current = null;
     $('detail').hidden = true; $('list').hidden = false; panel.classList.remove('is-detail');
     if (map && map.getLayer('bs-sel')) map.setFilter('bs-sel', ['==', ['get', 'i'], -1]);
-    if (!fromHistory) { try { history.pushState({}, '', location.pathname); } catch (e) {} }
+    if (!fromHistory) { try { history.pushState({}, '', '/'); } catch (e) {} }
   }
   window.addEventListener('popstate', () => {
     const id = new URLSearchParams(location.search).get('s');
@@ -437,7 +437,7 @@
     fav.addEventListener('click', () => { if (isFav(it)) FAV.delete(it.id); else FAV.add(it.id); saveFav(); paintFav(); updateCount(); if (mode === 'fav') { refresh(); } navigator.vibrate?.(12); });
     const share = el('button', 'dicon'); share.type = 'button'; share.append(ic('share')); share.setAttribute('aria-label', 'Teilen'); share.title = 'Teilen';
     share.addEventListener('click', async () => {
-      const url = location.origin + '/?s=' + encodeURIComponent(it.id);
+      const url = location.origin + '/s/' + slugId(it.id) + '/';   // Teilen-Seite mit Vorschaubild
       const data = { title: title(it) + ' – Lesefund', text: 'Bücherschrank: ' + title(it) + (it.t.a ? ', ' + it.t.a : ''), url };
       try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link kopiert'); } } catch (e) {}
     });
@@ -644,8 +644,12 @@
     await loadData(); net();
     map.once('idle', openFromUrl);
   }
+  const slugId = (k) => k.replace('/', '-').replace(':', '-').replace(',', '_');
   function openFromUrl() {
-    const q = new URLSearchParams(location.search), id = q.get('s'), it = id && items.get(id);
+    const q = new URLSearchParams(location.search), m = location.pathname.match(/^\/s\/([^/]+)\/?$/);
+    const id = q.get('s'), it = (id && items.get(id)) || (m && list.find((x) => slugId(x.id) === decodeURIComponent(m[1])));
+    const bb = (q.get('bbox') || '').split(',').map(Number);
+    if (!it && bb.length === 4 && bb.every(isFinite)) showBounds([[bb[1], bb[0]], [bb[3], bb[2]]], 15);
     if (it) openItem(it, true, true);
     else if (q.get('aktion') === 'naehe') locate();
     else if (q.get('aktion') === 'gemerkt') setMode('fav');

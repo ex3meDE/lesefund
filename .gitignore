@@ -4,3 +4,12 @@ node_modules/
 public/fonts/
 public/fonts.css
 public/vendor/
+public/s/
+public/stadt/
+public/region/
+public/orte/
+public/impressum/
+public/datenschutz/
+public/sitemap.xml
+public/robots.txt
+public/status.json

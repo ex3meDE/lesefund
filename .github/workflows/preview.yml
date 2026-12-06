@@ -29,6 +29,11 @@ jobs:
       - run: node scripts/assets.mjs
       - name: Aktuelle Daten von main holen
         run: git fetch --depth=1 origin main && git checkout FETCH_HEAD -- public/data || true
+      - run: node scripts/build.mjs
+        env:
+          IMPRESSUM_NAME: ${{ vars.IMPRESSUM_NAME }}
+          IMPRESSUM_ANSCHRIFT: ${{ vars.IMPRESSUM_ANSCHRIFT }}
+          IMPRESSUM_EMAIL: ${{ vars.IMPRESSUM_EMAIL }}
       - name: Vorschau hochladen
         id: up
         run: |

@@ -13,7 +13,7 @@ const OVERPASS = [
 const Q_DE = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;nwr["amenity"="public_bookcase"](area.a);out center tags qt;';
 const MATCH_M = 60;          // so nah = derselbe Schrank
 const TODAY = new Date().toISOString().slice(0, 10);
-const F = { wp: 'data/wikipedia.json', osm: 'data/osm.json', od: 'data/offene-daten.json', out: 'public/data/bookcases.json', chg: 'public/data/changes.json' };
+const F = { places: 'data/orte.json', wp: 'data/wikipedia.json', osm: 'data/osm.json', od: 'data/offene-daten.json', out: 'public/data/bookcases.json', chg: 'public/data/changes.json' };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (p, d) => { try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return d; } };
@@ -53,7 +53,7 @@ async function wpPages() {
 export function parseWikitext(text, page) {
   const out = [];
   const strip = (s) => (s || '')
-    .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<!--[\s\S]*$/, '').replace(/\s*<!?\s*$/, '')
     .replace(/\{\{\s*DatumZelle\s*\|([^|}]*)[^}]*\}\}/gi, '$1').replace(/\{\{\s*(?:SortKey|SortDate|nts|Nts)\s*\|[^|}]*\|([^}]*)\}\}/g, '$1')
     .replace(/\{\{[^{}]*\}\}/g, '').replace(/\{\{[^{}]*\}\}/g, '')
     .replace(/\[\[(?:Datei|File|Bild):[^\]]*\]\]/gi, '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1')
@@ -148,6 +148,20 @@ async function loadOsm() {
         return { osm: e.type + '/' + e.id, lat: Math.round(lat * 1e5) / 1e5, lon: Math.round(lon * 1e5) / 1e5, name: g.name || '', addr, hours: g.opening_hours || '', operator: g.operator || '', note: g.description || g.note || '', wheelchair: g.wheelchair || '', books: g.books || '', website: g.website || g['contact:website'] || '' };
       }).filter(Boolean);
     } catch (e) { log('  Overpass:', e.message); await sleep(10000 * (round + 1)); }
+  }
+  throw new Error('Overpass nicht erreichbar');
+}
+
+// Städte und Orte (für die Stadtseiten): einmal pro Woche
+const Q_PLACES = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(city|town)$"]["name"](area.a);out tags qt;';
+async function loadPlaces() {
+  for (let round = 0; round < 2; round++) for (const url of OVERPASS) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(Q_PLACES.replace('out tags qt', 'out qt')), signal: AbortSignal.timeout(260000) });
+      const tx = await r.text();
+      if (!r.ok || !tx.trimStart().startsWith('{')) throw new Error(url + ' ' + r.status);
+      return JSON.parse(tx).elements.filter((e) => e.lat && e.tags?.name).map((e) => [e.tags.name, Math.round(e.lat * 1e4) / 1e4, Math.round(e.lon * 1e4) / 1e4, e.tags.place === 'city' ? 1 : 0]).sort((a, b) => a[0].localeCompare(b[0]));
+    } catch (e) { log('  Orte:', e.message); await sleep(10000); }
   }
   throw new Error('Overpass nicht erreichbar');
 }
@@ -287,6 +301,13 @@ else try {
   log('🏛️  Offene Daten (GovData) …'); const r = await loadOpenData();
   od = { updated: TODAY, fetchedAt: NOW, datasets: r.datasets, items: r.items.sort((a, b) => a.ds.localeCompare(b.ds) || a.lat - b.lat) }; odState = '✅ aktualisiert';
 } catch (e) { log('⚠️  Offene Daten:', e.message); }
+
+const prevPlaces = await readJson(F.places, null);
+if (FORCE || HOURS(prevPlaces?.fetchedAt) > 24 * 7) try {
+  log('🏙️  Städte und Orte …'); const list = await loadPlaces();
+  if (list.length > 1000) await writeJson(F.places, { fetchedAt: NOW, items: list }, false);   // höchstens ein Commit pro Woche
+  log(`   ${list.length} Städte und Orte`);
+} catch (e) { log('⚠️  Orte:', e.message); }
 
 if (!wp && !osm) { log('❌ Keine Daten – Abbruch'); process.exit(1); }
 wp ||= { updated: null, items: [] }; osm ||= { updated: null, items: [] }; od ||= { updated: null, datasets: [], items: [] };

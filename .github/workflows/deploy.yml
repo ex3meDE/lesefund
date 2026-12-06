@@ -42,5 +42,11 @@ jobs:
           env -u CLOUDFLARE_ACCOUNT_ID npx --no-install wrangler whoami >/dev/null 2>&1 || { echo "::error::Cloudflare akzeptiert das API-Token nicht."; exit 1; }
       - name: Schriften + Karte bereitstellen
         run: node scripts/assets.mjs
+      - name: Seiten erzeugen (Orte, Teilen, Impressum, Datenschutz, Sitemap)
+        run: node scripts/build.mjs
+        env:
+          IMPRESSUM_NAME: ${{ vars.IMPRESSUM_NAME }}
+          IMPRESSUM_ANSCHRIFT: ${{ vars.IMPRESSUM_ANSCHRIFT }}
+          IMPRESSUM_EMAIL: ${{ vars.IMPRESSUM_EMAIL }}
       - name: Seite deployen
         run: npx --no-install wrangler deploy
