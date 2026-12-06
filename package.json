@@ -6,13 +6,14 @@
     "data": "node scripts/update-data.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "fonts": "node scripts/fonts.mjs",
-    "predeploy": "node scripts/fonts.mjs"
+    "predeploy": "node scripts/assets.mjs",
+    "assets": "node scripts/assets.mjs"
   },
   "devDependencies": {
     "wrangler": "4.169.0",
     "@fontsource-variable/fraunces": "^5.2.0",
-    "@fontsource-variable/figtree": "^5.2.0"
+    "@fontsource-variable/figtree": "^5.2.0",
+    "maplibre-gl": "5.24.1"
   },
   "engines": {
     "node": ">=22"

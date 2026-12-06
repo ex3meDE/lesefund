@@ -1,5 +1,5 @@
-// Kopiert die Schriften (Fraunces + Figtree, latin) aus npm nach public/fonts und schreibt public/fonts.css.
-// Läuft vor jedem Deploy: so liegen die Schriften auf der eigenen Domain, ohne Google-Server.
+// Kopiert Schriften (Fraunces + Figtree) und MapLibre aus npm nach public/ und schreibt public/fonts.css.
+// Läuft vor jedem Deploy: alles liegt auf der eigenen Domain, ohne Google-Server oder CDN.
 import fs from 'node:fs/promises';
 
 const FONTS = [
@@ -21,3 +21,10 @@ for (const f of FONTS) {
   }
 }
 await fs.writeFile('public/fonts.css', css);
+
+// MapLibre (Karte)
+await fs.mkdir('public/vendor', { recursive: true });
+for (const f of ['maplibre-gl.js', 'maplibre-gl.css']) {
+  await fs.copyFile(`node_modules/maplibre-gl/dist/${f}`, `public/vendor/${f}`);
+  console.log(`✔ ${f}`);
+}
