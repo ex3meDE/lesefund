@@ -1,5 +1,5 @@
 // Lesefund Service Worker: App offline nutzbar, Daten und besuchte Kartenteile werden gespeichert.
-const VERSION = 'lesefund-2026-12-06';
+const VERSION = 'lesefund-2026-12-06b';
 const SHELL = ['/', '/site.css', '/app.js', '/theme.js', '/fonts.css', '/vendor/maplibre-gl.js', '/vendor/maplibre-gl.css', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
 const TILES = 'lesefund-karte', IMGS = 'lesefund-fotos';
 const LIMITS = { [TILES]: 3000, [IMGS]: 300 };

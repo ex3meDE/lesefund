@@ -44,6 +44,7 @@
     locate: '<circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     check: '<path d="M4.5 12.5l5 5 10-11"/>',
+    stamp: '<path d="M9 3.5h6l-1 6.5h-4zM5 13.5h14v3.5H5zM4 20.5h16"/><path d="M8 10h8l1 3.5H7z"/>',
     spark: '<path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2z"/>'
   };
   const ic = (name) => { const s = document.createElement('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`; return s.firstChild; };
@@ -111,12 +112,12 @@
 
   /* ---------- Pins als Bild ---------- */
   // Pin: offenes Buch, das Lesebändchen-Herz zeigt auf den Schrank
-  function pinImage(isNewPin) {
+  function pinImage(kind) {
     const W = 64, H = 70, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'); x.translate(4, 2); x.scale(0.875, 0.875);
     x.lineJoin = 'round'; x.lineCap = 'round';
     x.shadowColor = 'rgba(27,34,54,.35)'; x.shadowBlur = 5; x.shadowOffsetY = 2;
-    x.fillStyle = isNewPin ? '#E4572E' : '#1B2236'; x.fill(new Path2D('M1 13V47.5C12 45.5 24 46.5 32 51.5 40 46.5 52 45.5 63 47.5V13C52 9 41 9.5 32 13.5 23 9.5 12 9 1 13z'));
+    x.fillStyle = kind === 'new' ? '#E4572E' : kind === 'been' ? '#2F7D5B' : '#1B2236'; x.fill(new Path2D('M1 13V47.5C12 45.5 24 46.5 32 51.5 40 46.5 52 45.5 63 47.5V13C52 9 41 9.5 32 13.5 23 9.5 12 9 1 13z'));
     x.shadowColor = 'transparent';
     x.strokeStyle = '#E3B10A'; x.lineWidth = 2.2; x.stroke(new Path2D('M31 49C23 44 11 43 2.5 45M33 49C41 44 53 43 61.5 45'));
     x.fillStyle = '#F5C518'; x.fill(new Path2D('M31 46C23 41 12 40 4 42V11C12 9 23 10 31 15z')); x.fill(new Path2D('M33 46C41 41 52 40 60 42V11C52 9 41 10 33 15z'));
@@ -143,15 +144,27 @@
   const REPORTED = store('lesefund-gemeldet', '{}');                // id -> { date, note }
   const saveGone = () => { try { localStorage.setItem('lesefund-weg', JSON.stringify([...GONE])); } catch (e) {} };
   const saveReported = () => { try { localStorage.setItem('lesefund-gemeldet', JSON.stringify(REPORTED)); } catch (e) {} };
-  const shown = (it) => mode === 'fav' ? isFav(it) : !GONE.has(it.id) && (mode === 'all' || isNew(it));
+  const BEEN = store('lesefund-besucht', '{}');                     // id -> Datum (Stempelheft)
+  const saveBeen = () => { try { localStorage.setItem('lesefund-besucht', JSON.stringify(BEEN)); } catch (e) {} };
+  const FILTER = new Set(store('lesefund-filter', '[]'));
+  const saveFilter = () => { try { localStorage.setItem('lesefund-filter', JSON.stringify([...FILTER])); } catch (e) {} };
+  const TESTS = {
+    h24: (it) => it.t.o === '24/7',
+    wc: (it) => it.t.wc === 'yes' || it.t.wc === 'limited',
+    kids: (it) => /child|kinder/i.test((it.t.bk || '') + ' ' + (it.t.n || '') + ' ' + (it.t.d || '')),
+    img: (it) => !!it.t.img
+  };
+  const passes = (it) => { for (const f of FILTER) if (TESTS[f] && !TESTS[f](it)) return false; return true; };
+  const shown = (it) => (mode === 'fav' ? isFav(it) : mode === 'been' ? !!BEEN[it.id] : !GONE.has(it.id) && (mode === 'all' || isNew(it))) && passes(it);
 
   const geo = () => ({
     type: 'FeatureCollection',
-    features: list.filter(shown).map((it) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [it.lon, it.lat] }, properties: { i: it.i, n: isNew(it) ? 1 : 0 } }))
+    features: list.filter(shown).map((it) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [it.lon, it.lat] }, properties: { i: it.i, n: isNew(it) ? 1 : 0, v: BEEN[it.id] ? 1 : 0 } }))
   });
   function addOverlay() {
-    if (!map.hasImage('pin')) map.addImage('pin', pinImage(false), { pixelRatio: 2 });
-    if (!map.hasImage('pin-new')) map.addImage('pin-new', pinImage(true), { pixelRatio: 2 });
+    if (!map.hasImage('pin')) map.addImage('pin', pinImage(''), { pixelRatio: 2 });
+    if (!map.hasImage('pin-new')) map.addImage('pin-new', pinImage('new'), { pixelRatio: 2 });
+    if (!map.hasImage('pin-been')) map.addImage('pin-been', pinImage('been'), { pixelRatio: 2 });
     if (!map.getSource('bs')) map.addSource('bs', { type: 'geojson', data: geo(), cluster: true, clusterRadius: 46, clusterMaxZoom: 13 });
     if (map.getLayer('bs-cluster')) return;
     map.addLayer({ id: 'bs-cluster', type: 'circle', source: 'bs', filter: ['has', 'point_count'],
@@ -160,7 +173,7 @@
       layout: { 'text-field': ['to-string', ['get', 'point_count']], 'text-font': labelFont(), 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true },
       paint: { 'text-color': '#F5C518' } });
     map.addLayer({ id: 'bs-pin', type: 'symbol', source: 'bs', filter: ['!', ['has', 'point_count']],
-      layout: { 'icon-image': ['case', ['==', ['get', 'n'], 1], 'pin-new', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.75, 14, 1] } });
+      layout: { 'icon-image': ['case', ['==', ['get', 'v'], 1], 'pin-been', ['==', ['get', 'n'], 1], 'pin-new', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.75, 14, 1] } });
     // ausgewählter Schrank: größer und obenauf
     map.addLayer({ id: 'bs-sel', type: 'symbol', source: 'bs', filter: ['==', ['get', 'i'], current ? current.i : -1],
       layout: { 'icon-image': 'pin', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 1.35 } });
@@ -180,6 +193,8 @@
     $('newChip').hidden = !n;
     $('newChip').replaceChildren(ic('spark'), `${n} neu`);
     $('favChip').replaceChildren(ic('heart'), FAV.size ? `Gemerkt (${FAV.size})` : 'Gemerkt');
+    const nb = Object.keys(BEEN).length;
+    $('beenChip').replaceChildren(ic('stamp'), nb ? `Stempelheft (${nb})` : 'Stempelheft');
   }
 
   /* ---------- Daten ---------- */
@@ -441,7 +456,17 @@
       const data = { title: title(it) + ' – Lesefund', text: 'Bücherschrank: ' + title(it) + (it.t.a ? ', ' + it.t.a : ''), url };
       try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link kopiert'); } } catch (e) {}
     });
-    bar.append(back, el('span', 'grow'), fav, share);
+    const been = el('button', 'dstamp'); been.type = 'button';
+    const paintBeen = () => { const on = !!BEEN[it.id]; been.classList.toggle('on', on); been.replaceChildren(ic(on ? 'check' : 'stamp'), on ? 'Gestempelt' : 'Hier gewesen'); been.setAttribute('aria-pressed', String(on)); };
+    paintBeen();
+    been.addEventListener('click', () => {
+      if (BEEN[it.id]) { delete BEEN[it.id]; saveBeen(); paintBeen(); refresh(); updateCount(); if (mode === 'been') renderMode(); return; }
+      BEEN[it.id] = new Date().toISOString().slice(0, 10); saveBeen(); paintBeen(); refresh(); updateCount();
+      const n = Object.keys(BEEN).length, b = BADGES.find((x) => x[0] === n);
+      toast(b ? `Neues Abzeichen: ${b[1]} – ${n} ${n === 1 ? 'Schrank' : 'Schränke'} gestempelt!` : `Stempel Nr. ${n} im Stempelheft`);
+      navigator.vibrate?.([14, 40, 14]);
+    });
+    bar.append(back, el('span', 'grow'), been, fav, share);
     return bar;
   }
   let toastTimer;
@@ -470,19 +495,54 @@
 
   function renderNear() {
     if (mode !== 'all') return renderMode();
-    const l = [...items.values()].filter((it) => !GONE.has(it.id)).map((it) => ({ it, d: dist(me, it) })).sort((a, b) => a.d - b.d).slice(0, 20);
+    const l = [...items.values()].filter((it) => !GONE.has(it.id) && passes(it)).map((it) => ({ it, d: dist(me, it) })).sort((a, b) => a.d - b.d).slice(0, 20);
     nearEl.replaceChildren(...l.map(({ it, d }) => listItem(it, fmtKm(d))));
+    renderTour(l);
+    $('stamps').hidden = true;
+  }
+  // Bücherschrank-Tour: vom Standort aus immer zum nächsten Schrank, max. 5 Stopps im Umkreis von 3 km, zu Fuß
+  function renderTour(l) {
+    const t = $('tour'), pool = l.filter((x) => x.d <= 3000).map((x) => x.it);
+    if (!me || pool.length < 2) { t.hidden = true; return; }
+    const stops = []; let at = me, len = 0;
+    while (stops.length < 5 && pool.length) {
+      let bi = 0; pool.forEach((it, i) => { if (dist(at, it) < dist(at, pool[bi])) bi = i; });
+      const it = pool.splice(bi, 1)[0]; len += dist(at, it); stops.push(it); at = it;
+    }
+    const ll = (it) => it.lat.toFixed(6) + ',' + it.lon.toFixed(6), last = stops[stops.length - 1];
+    t.href = `https://www.google.com/maps/dir/?api=1&origin=${me.lat.toFixed(6)},${me.lon.toFixed(6)}&destination=${ll(last)}` +
+      (stops.length > 1 ? '&waypoints=' + encodeURIComponent(stops.slice(0, -1).map(ll).join('|')) : '') + '&travelmode=walking';
+    t.replaceChildren(ic('walk'), el('span', null, `Tour zu ${stops.length} Schränken · ${fmtKm(len * 1.25)} zu Fuß`));
+    t.hidden = false;
+  }
+  const BADGES = [[1, 'Erster Fund'], [5, 'Bücherwurm'], [10, 'Leseratte'], [25, 'Schrankkenner'], [50, 'Regalprofi'], [100, 'Lesefund-Legende']];
+  function renderStamps() {
+    const box = $('stamps'), ids = Object.keys(BEEN), n = ids.length;
+    const places = new Set(ids.map((id) => items.get(id)).filter(Boolean).map((it) => it.t.pl || it.t.a || '').filter(Boolean)).size;
+    const next = BADGES.find((b) => b[0] > n);
+    const head = el('div', 'st-head');
+    head.append(el('b', 'st-num', nf.format(n)), el('span', null, n === 1 ? 'Schrank gestempelt' : 'Schränke gestempelt'));
+    if (places) head.append(el('small', null, places === 1 ? 'an 1 Ort' : `an ${places} Orten`));
+    const row = el('ol', 'badges');
+    for (const [k, name] of BADGES) { const li = el('li', n >= k ? 'got' : ''); li.append(ic('stamp'), el('b', null, name), el('small', null, k === 1 ? '1 Schrank' : `${k} Schränke`)); li.title = n >= k ? 'Erreicht' : `Noch ${k - n}`; row.append(li); }
+    box.replaceChildren(head, row, el('p', 'st-next', next ? `Noch ${next[0] - n} bis „${next[1]}“. Tippe bei einem Schrank auf „Hier gewesen“.` : 'Alle Abzeichen gesammelt – Respekt!'));
+    box.hidden = false;
   }
   function renderMode() {
+    $('tour').hidden = true;
+    if (mode === 'been') renderStamps(); else $('stamps').hidden = true;
     const l = [...items.values()].filter(shown).sort((a, b) => me ? dist(me, a) - dist(me, b) : (b.t.f || '').localeCompare(a.t.f || '')).slice(0, 80);
     nearEl.replaceChildren(...l.map((it) => listItem(it, me ? fmtKm(dist(me, it)) : (mode === 'new' ? fmtDate(it.t.f) : ''))));
-    if (mode === 'new') setStatus(l.length ? `Neu in den letzten ${NEW_DAYS} Tagen:` : 'Keine neuen Bücherschränke in den letzten Wochen.');
+    const flt = FILTER.size ? ' (mit Filter)' : '';
+    if (mode === 'been') setStatus(l.length ? 'Deine Stempel' + flt + ':' : FILTER.size ? 'Kein gestempelter Schrank passt zum Filter.' : '');
+    else if (mode === 'new') setStatus(l.length ? `Neu in den letzten ${NEW_DAYS} Tagen${flt}:` : 'Keine neuen Bücherschränke in den letzten Wochen' + flt + '.');
     else setStatus(l.length ? 'Deine gemerkten Bücherschränke:' : 'Noch nichts gemerkt. Tippe bei einem Schrank auf das Herz.');
   }
   function setMode(m) {
     mode = mode === m ? 'all' : m;
     $('newChip').setAttribute('aria-pressed', String(mode === 'new'));
     $('favChip').setAttribute('aria-pressed', String(mode === 'fav'));
+    $('beenChip').setAttribute('aria-pressed', String(mode === 'been'));
     closeItem(); refresh();
     if (mode !== 'all') renderMode(); else if (me) { renderNear(); setStatus('Die nächsten Bücherschränke:'); } else { nearEl.replaceChildren(); setStatus(`${nf.format(items.size)} Bücherschränke. Such einen Ort oder tippe auf „In meiner Nähe“.`); }
     if (mobile() && sheet === 'peek') setSheet('half');
@@ -492,6 +552,16 @@
   const setReport = () => { const c = map ? map.getCenter() : me ? { lat: me.lat, lng: me.lon } : { lat: 51.16, lng: 10.45 }; report.href = mapcomplete(c.lat, c.lng); };
   report.addEventListener('pointerdown', setReport); report.addEventListener('focus', setReport); report.addEventListener('click', setReport);
   $('favChip').addEventListener('click', () => setMode('fav'));
+  $('beenChip').addEventListener('click', () => setMode('been'));
+  const paintFilters = () => document.querySelectorAll('.fchip').forEach((b) => b.setAttribute('aria-pressed', String(FILTER.has(b.dataset.f))));
+  paintFilters();
+  document.querySelectorAll('.fchip').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f; if (FILTER.has(f)) FILTER.delete(f); else FILTER.add(f);
+    saveFilter(); paintFilters(); refresh();
+    const n = list.filter(shown).length;
+    if (mode !== 'all') renderMode(); else if (me) renderNear();
+    toast(FILTER.size ? `${nf.format(n)} Schränke passen` : 'Filter aus – alle Schränke');
+  }));
 
   function focusItem(it) { openItem(it, true); }
 
