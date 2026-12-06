@@ -298,3 +298,7 @@ body.offline .count::after { content: " · offline"; color: #B9BDC9; font-weight
 .btn.tour svg { flex: none; }
 @media (prefers-reduced-motion: reduce) { .badges li.got { transform: none; } }
 .toast { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; }
+.report.push { width: 100%; text-align: left; background: transparent; font: inherit; font-size: 13.5px; cursor: pointer; }
+.report.push svg { color: var(--poppy); }
+.report.push.on { border-style: solid; border-color: #2F7D5B; color: var(--text); }
+.report.push.on svg { color: #2F7D5B; }
