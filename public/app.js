@@ -1,6 +1,7 @@
 // Bücherschränke – Karte aller öffentlichen Bücherschränke
 // Daten: /data/bookcases.json (täglich aus Wikipedia + OpenStreetMap, siehe scripts/update-data.mjs)
 // Fallback ohne Datei: live aus OpenStreetMap (Overpass)
+// Karte: MapLibre + OpenFreeMap (Lesefund-Farben), Ausweich: basemap.de (BKG)
 (() => {
   const $ = (id) => document.getElementById(id);
   const statusEl = $('status'), countEl = $('count'), nearEl = $('near'), progress = $('progress');
@@ -53,54 +54,106 @@
   function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
   const safeUrl = (u) => /^https?:\/\//i.test(u) ? u : (/^www\./i.test(u) ? 'https://' + u : '');
 
-  if (!window.L) { setStatus('Die Karte konnte nicht geladen werden. Bitte Seite neu laden.', true); return; }
-
-  /* ---------- Karte ---------- */
-  const map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([51.16, 10.45], 6);
-  L.control.zoom({ position: 'bottomright' }).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende · Listen: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0)'
-  }).addTo(map);
-
-  const mkIcon = (isNew) => L.divIcon({ className: 'pin' + (isNew ? ' new' : ''), html: BOOKMARK, iconSize: [26, 33], iconAnchor: [13, 32], popupAnchor: [0, -30] });
-  const pinIcon = mkIcon(false), newIcon = mkIcon(true);
-  const meIcon = L.divIcon({ className: 'me', html: '<span></span>', iconSize: [18, 18] });
-  const cluster = L.markerClusterGroup({
-    chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 55, spiderfyOnMaxZoom: true,
-    iconCreateFunction: (c) => {
-      const n = c.getChildCount();
-      return L.divIcon({ className: 'cl' + (n >= 100 ? ' big' : ''), html: `<span>${n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + ' T' : n}</span>`, iconSize: [50, 50] });
-    }
-  });
-  map.addLayer(cluster);
-
-  // Infobox nicht hinter der Liste verstecken: links Platz fürs Panel lassen (am Handy unten fürs Bottom-Sheet)
-  const popupOpts = () => {
-    const wide = !matchMedia('(max-width: 760px)').matches;
-    return { maxWidth: 300, autoPanPaddingTopLeft: [wide ? $('panel').getBoundingClientRect().right + 16 : 12, 16], autoPanPaddingBottomRight: [16, 24] };
+  /* ---------- Kartenstil: OpenFreeMap „Positron“ in Lesefund-Farben; Ausweich: basemap.de ---------- */
+  const OFM_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+  const BKG_STYLE = 'https://sgx.geodatenzentrum.de/gdz_basemapde_vektor/styles/bm_web_gry.json';
+  const PALETTE = {
+    light: { bg: '#F3EEE2', res: '#EDE6D5', park: '#DDE5C9', water: '#BBD3E0', waterLine: '#A3C0D3', waterText: '#5C84A0', building: '#E5DCCA', aero: '#E9E2D3', path: '#D9CFBB', minor: '#FFFDF8', major: '#FFF1C4', majorCase: '#E2CF9C', motorway: '#FADD8B', motorwayCase: '#D4B565', rail: '#C6BDA9', boundary: '#A79D88', text: '#55596A', textStrong: '#1B2236', halo: '#F3EEE2' },
+    dark: { bg: '#141824', res: '#181D2A', park: '#162320', water: '#0E2132', waterLine: '#17354C', waterText: '#5E8DB0', building: '#1E2333', aero: '#1C2130', path: '#262C3D', minor: '#242B3C', major: '#30374A', majorCase: '#1A1F2D', motorway: '#4D4227', motorwayCase: '#2F2A19', rail: '#2C3244', boundary: '#3D445A', text: '#959BAD', textStrong: '#EEEAE0', halo: '#141824' }
   };
+  function colorFor(l, P) {
+    const id = l.id;
+    if (l.type === 'background') return { 'background-color': P.bg };
+    if (l.type === 'fill') {
+      const c = /water/.test(id) ? P.water : /park|wood|glacier|ice/.test(id) ? P.park : /residential/.test(id) ? P.res : /building/.test(id) ? P.building : /aeroway|pier/.test(id) ? P.aero : null;
+      return c && { 'fill-color': c };
+    }
+    if (l.type === 'line') {
+      const c = /waterway/.test(id) ? P.waterLine : /motorway.*casing/.test(id) ? P.motorwayCase : /motorway/.test(id) ? P.motorway
+        : /major.*casing|runway-casing/.test(id) ? P.majorCase : /major|runway|taxiway/.test(id) ? P.major : /minor|pier/.test(id) ? P.minor
+        : /path/.test(id) ? P.path : /rail/.test(id) ? P.rail : /boundary/.test(id) ? P.boundary : null;
+      return c && { 'line-color': c };
+    }
+    if (l.type === 'symbol') return { 'text-color': /water/.test(id) ? P.waterText : /city|town|country|state/.test(id) ? P.textStrong : P.text, 'text-halo-color': P.halo };
+    return null;
+  }
+  const themeName = () => isDark() ? 'dark' : 'light';
+  let map, baseIds = new Set(), usingFallback = false;
+
+  async function baseStyle() {
+    try {
+      const r = await fetch(OFM_STYLE, { signal: AbortSignal.timeout(8000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const st = await r.json();
+      baseIds = new Set(st.layers.map((l) => l.id));
+      const P = PALETTE[themeName()];
+      for (const l of st.layers) { const c = colorFor(l, P); if (c) l.paint = { ...(l.paint || {}), ...c }; }
+      return st;
+    } catch (e) { usingFallback = true; return BKG_STYLE; }
+  }
+  function applyTheme() {
+    if (!map || usingFallback || !map.isStyleLoaded()) return;
+    const P = PALETTE[themeName()];
+    for (const l of map.getStyle().layers) {
+      if (!baseIds.has(l.id)) continue;
+      const c = colorFor(l, P); if (!c) continue;
+      for (const [k, v] of Object.entries(c)) map.setPaintProperty(l.id, k, v);
+    }
+  }
+  $('theme').addEventListener('click', () => setTimeout(applyTheme, 0));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+  /* ---------- Pins als Bild (Lesezeichen) ---------- */
+  function pinImage(isNewPin) {
+    const W = 60, H = 70, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.translate(4, 2); x.scale(1.625, 1.625);
+    const p = new Path2D('M5 2.5h22a2.5 2.5 0 0 1 2.5 2.5v32.2L16 28.6 2.5 37.2V5A2.5 2.5 0 0 1 5 2.5z');
+    x.shadowColor = 'rgba(27,34,54,.35)'; x.shadowBlur = 4; x.shadowOffsetY = 1.5;
+    x.fillStyle = '#F5C518'; x.fill(p);
+    x.shadowColor = 'transparent';
+    x.lineJoin = 'round'; x.lineWidth = isNewPin ? 2.6 : 2.2; x.strokeStyle = isNewPin ? '#E4572E' : '#1B2236'; x.stroke(p);
+    x.beginPath(); x.arc(16, 14, 4.6, 0, Math.PI * 2); x.fillStyle = isNewPin ? '#E4572E' : '#1B2236'; x.fill();
+    return x.getImageData(0, 0, W, H);
+  }
+  function labelFont() {
+    const fonts = [...new Set(map.getStyle().layers.flatMap((l) => (l.layout && Array.isArray(l.layout['text-font']) && l.layout['text-font']) || []))];
+    return [fonts.find((f) => /bold/i.test(f)) || fonts[0] || 'Noto Sans Regular'];
+  }
 
   // Einheitliches Format: { id, lat, lon, t: { n, a, pl, ty, s, o, b, d, wc, bk, web, img, wp, osm, f } }
   const items = new Map();
-  let pages = [], me = null, meMarker = null, onlyNew = false;
+  let list = [], pages = [], me = null, meMarker = null, onlyNew = false, pop = null;
   const isNew = (it) => !!it.t.f && it.t.f >= newSince;
 
-  function addItems(list) {
-    const fresh = [];
-    for (const it of list) {
-      if (items.has(it.id)) continue;
-      it.marker = L.marker([it.lat, it.lon], { icon: isNew(it) ? newIcon : pinIcon, title: title(it) }).bindPopup(() => popup(it), popupOpts());
-      items.set(it.id, it); fresh.push(it.marker);
-    }
-    cluster.addLayers(fresh);
-    updateCount();
-    return fresh.length;
+  const geo = () => ({
+    type: 'FeatureCollection',
+    features: list.filter((it) => !onlyNew || isNew(it)).map((it) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [it.lon, it.lat] }, properties: { i: it.i, n: isNew(it) ? 1 : 0 } }))
+  });
+  function addOverlay() {
+    if (!map.hasImage('pin')) map.addImage('pin', pinImage(false), { pixelRatio: 2 });
+    if (!map.hasImage('pin-new')) map.addImage('pin-new', pinImage(true), { pixelRatio: 2 });
+    if (!map.getSource('bs')) map.addSource('bs', { type: 'geojson', data: geo(), cluster: true, clusterRadius: 46, clusterMaxZoom: 13 });
+    if (map.getLayer('bs-cluster')) return;
+    map.addLayer({ id: 'bs-cluster', type: 'circle', source: 'bs', filter: ['has', 'point_count'],
+      paint: { 'circle-color': '#1B2236', 'circle-radius': ['step', ['get', 'point_count'], 17, 100, 21, 1000, 25], 'circle-stroke-width': 3, 'circle-stroke-color': '#F5C518' } });
+    map.addLayer({ id: 'bs-count', type: 'symbol', source: 'bs', filter: ['has', 'point_count'],
+      layout: { 'text-field': ['to-string', ['get', 'point_count']], 'text-font': labelFont(), 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true },
+      paint: { 'text-color': '#F5C518' } });
+    map.addLayer({ id: 'bs-pin', type: 'symbol', source: 'bs', filter: ['!', ['has', 'point_count']],
+      layout: { 'icon-image': ['case', ['==', ['get', 'n'], 1], 'pin-new', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.75, 14, 1] } });
+  }
+  const refresh = () => { const s = map && map.getSource('bs'); if (s) s.setData(geo()); };
+
+  function addItems(arr) {
+    let n = 0;
+    for (const it of arr) { if (items.has(it.id)) continue; it.i = list.length; items.set(it.id, it); list.push(it); n++; }
+    refresh(); updateCount();
+    return n;
   }
   function updateCount() {
     countEl.textContent = nf.format(items.size) + ' Schränke';
     countEl.title = nf.format(items.size) + ' Bücherschränke auf der Karte';
-    const n = [...items.values()].filter(isNew).length;
+    const n = list.filter(isNew).length;
     $('newChip').hidden = !n;
     $('newChip').replaceChildren(ic('spark'), `${n} neu`);
   }
@@ -117,7 +170,6 @@
       setProgress(1);
       setStatus(`${nf.format(items.size)} Bücherschränke · Stand ${fmtDate(j.updated)}. Zoom hinein oder such einen Ort.`);
     } catch (e) {
-      // Ohne Datendatei (z. B. lokal): sichtbaren Ausschnitt live aus OpenStreetMap laden
       setProgress(1);
       live = true;
       setStatus('Such einen Ort oder zoom hinein – ich lade die Bücherschränke im sichtbaren Ausschnitt.');
@@ -148,18 +200,19 @@
   let live = false, autoTimer = null;
   const loadedBoxes = [];
   async function loadView() {
-    if (!live || map.getZoom() < 11 || loadedBoxes.some((x) => x.contains(map.getBounds()))) return;
-    const b = map.getBounds().pad(0.2);
+    if (!live || !map || map.getZoom() < 10) return;
+    const b = map.getBounds(), v = { s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast() };
+    if (loadedBoxes.some((x) => x.s <= v.s && x.w <= v.w && x.n >= v.n && x.e >= v.e)) return;
+    const dy = (v.n - v.s) * .2, dx = (v.e - v.w) * .2, p = { s: v.s - dy, w: v.w - dx, n: v.n + dy, e: v.e + dx };
     setStatus('Lade Bücherschränke in diesem Ausschnitt …'); setProgress(.1);
     try {
-      const n = addItems(fromOsm(await overpass(qBox([b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map((v) => v.toFixed(5)).join(',')))));
-      loadedBoxes.push(b);
+      const n = addItems(fromOsm(await overpass(qBox([p.s, p.w, p.n, p.e].map((x) => x.toFixed(5)).join(',')))));
+      loadedBoxes.push(p);
       setStatus(n ? `${n} Bücherschränke in diesem Ausschnitt geladen.` : 'Hier sind keine Bücherschränke eingetragen.');
       if (me) renderNear();
     } catch (e) { setStatus('Ausschnitt gerade nicht abrufbar (Server ausgelastet). Verschieb die Karte, um es erneut zu versuchen.', true); }
     setProgress(1);
   }
-  map.on('moveend', () => { clearTimeout(autoTimer); autoTimer = setTimeout(loadView, 600); });
 
   /* ---------- Texte ---------- */
   function title(it) { return it.t.n || (it.t.ty && it.t.pl ? `${it.t.ty} ${it.t.pl}` : 'Öffentlicher Bücherschrank'); }
@@ -214,19 +267,25 @@
 
   /* ---------- Sichtbarer Kartenteil (ohne Liste) ---------- */
   // Am Rechner verdeckt das Panel links einen Streifen, am Handy das Bottom-Sheet unten.
+  const mobile = () => matchMedia('(max-width: 760px)').matches;
   function covered() {
-    const p = $('panel'), r = p.getBoundingClientRect(), m = $('map').getBoundingClientRect();
-    if (matchMedia('(max-width: 760px)').matches) return { left: 0, bottom: Math.max(0, m.bottom - r.top) };
+    const r = $('panel').getBoundingClientRect(), m = $('map').getBoundingClientRect();
+    if (mobile()) return { left: 0, bottom: Math.max(0, m.bottom - r.top) };
     return { left: Math.max(0, r.right - m.left), bottom: 0 };
   }
-  function showPoint(latlng, zoom) {
-    const c = covered();
-    map.setView(latlng, zoom, { animate: false });
-    map.panBy([-c.left / 2, c.bottom / 2], { animate: false });
-  }
-  function showBounds(bounds, maxZoom) {
-    const c = covered();
-    map.fitBounds(bounds, { maxZoom, paddingTopLeft: [c.left + 16, 16], paddingBottomRight: [16, c.bottom + 16] });
+  const pad = (extra = 0, top = extra) => { const c = covered(); return { left: c.left + extra, bottom: c.bottom + extra, top, right: extra }; };
+  function showPoint(latlng, zoom) { if (map) map.easeTo({ center: [latlng[1], latlng[0]], zoom, padding: pad(), duration: 800 }); }
+  function showBounds(bounds, maxZoom) { if (map) map.fitBounds([[bounds[0][1], bounds[0][0]], [bounds[1][1], bounds[1][0]]], { maxZoom, padding: pad(24), duration: 800 }); }
+
+  function openItem(it, zoomIn) {
+    if (!map) { window.open(gmaps(it), '_blank', 'noopener'); return; }
+    if (mobile()) togglePanel(true);
+    const h = map.getContainer().clientHeight, c = covered();
+    const top = Math.round(Math.min(380, Math.max(0, (h - c.bottom) * 0.62)));
+    map.easeTo({ center: [it.lon, it.lat], zoom: zoomIn ? Math.max(map.getZoom(), 15) : map.getZoom(), padding: { left: c.left, bottom: c.bottom, top, right: 0 }, duration: zoomIn ? 900 : 450 });
+    if (pop) pop.remove();
+    pop = new maplibregl.Popup({ maxWidth: '310px', offset: [0, -34], focusAfterOpen: false, closeButton: true })
+      .setLngLat([it.lon, it.lat]).setDOMContent(popup(it)).addTo(map);
   }
 
   /* ---------- Entfernung & Nähe ---------- */
@@ -265,20 +324,16 @@
   $('newChip').addEventListener('click', () => {
     onlyNew = !onlyNew;
     $('newChip').setAttribute('aria-pressed', String(onlyNew));
-    cluster.clearLayers();
-    cluster.addLayers([...items.values()].filter((it) => !onlyNew || isNew(it)).map((it) => it.marker));
+    refresh();
     if (onlyNew) renderNew(); else if (me) { renderNear(); setStatus('Die nächsten Bücherschränke:'); } else { nearEl.replaceChildren(); setStatus(`${nf.format(items.size)} Bücherschränke.`); }
   });
 
-  function focusItem(it) {
-    if (matchMedia('(max-width: 760px)').matches) togglePanel(true);
-    cluster.zoomToShowLayer(it.marker, () => it.marker.openPopup());
-  }
+  function focusItem(it) { openItem(it, true); }
 
   function setMe(p, label) {
     me = p;
-    if (meMarker) meMarker.setLatLng([me.lat, me.lon]);
-    else meMarker = L.marker([me.lat, me.lon], { icon: meIcon, title: 'Du bist hier', zIndexOffset: 1000, keyboard: false, interactive: false }).addTo(map);
+    if (!map) { /* keine Karte */ } else if (meMarker) meMarker.setLngLat([me.lon, me.lat]);
+    else { const d = el('div', 'me'); d.append(el('span')); d.title = 'Du bist hier'; meMarker = new maplibregl.Marker({ element: d }).setLngLat([me.lon, me.lat]).addTo(map); }
     renderNear();
     if (!onlyNew) setStatus(label);
   }
@@ -321,7 +376,46 @@
     panel.classList.toggle('collapsed', c); grip.setAttribute('aria-expanded', String(!c));
   }
   grip.addEventListener('click', () => togglePanel());
-  map.on('popupopen', () => { if (matchMedia('(max-width: 760px)').matches) togglePanel(true); });
 
-  loadData();
+  /* ---------- Start ---------- */
+  async function init() {
+    if (!window.maplibregl) { setStatus('Die Karte konnte nicht geladen werden. Bitte Seite neu laden.', true); return; }
+    const style = await baseStyle();
+    try {
+    map = new maplibregl.Map({
+      container: 'map', style, bounds: [[5.6, 47.2], [15.2, 55.1]], fitBoundsOptions: { padding: pad(20) },
+      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0, cooperativeGestures: false
+    });
+    } catch (e) {
+      // Ohne WebGL keine Karte – Suche und Liste funktionieren trotzdem
+      map = null;
+      const n = el('div', 'nomap'); n.append(el('b', null, 'Die Karte kann hier nicht angezeigt werden.'), el('span', null, 'Dein Browser hat die Grafikbeschleunigung (WebGL) abgeschaltet. Suche und Liste funktionieren trotzdem.'));
+      $('map').append(n);
+      loadData();
+      return;
+    }
+    map.touchZoomRotate.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Listen: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0)' + (usingFallback ? ' · © <a href="https://www.bkg.bund.de">BKG</a> basemap.de' : '') }), 'bottom-right');
+    map.on('style.load', addOverlay);
+    // Fällt OpenFreeMap während der Nutzung aus, auf die amtliche Karte von basemap.de umschalten
+    let tileErrors = 0;
+    map.on('error', (e) => {
+      if (usingFallback || !e.sourceId || e.sourceId === 'bs') return;
+      if (++tileErrors >= 6) { usingFallback = true; map.setStyle(BKG_STYLE); }
+    });
+    map.on('click', 'bs-cluster', async (e) => {
+      const f = e.features[0];
+      const z = await map.getSource('bs').getClusterExpansionZoom(f.properties.cluster_id);
+      map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3, padding: pad(), duration: 600 });
+    });
+    map.on('click', 'bs-pin', (e) => { const it = list[e.features[0].properties.i]; if (it) openItem(it, false); });
+    for (const id of ['bs-cluster', 'bs-pin']) {
+      map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+    }
+    map.on('moveend', () => { clearTimeout(autoTimer); autoTimer = setTimeout(loadView, 600); });
+    loadData();
+  }
+  init();
 })();
