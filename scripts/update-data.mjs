@@ -153,17 +153,31 @@ async function loadOsm() {
 }
 
 // Städte und Orte (für die Stadtseiten): einmal pro Woche
-const Q_PLACES = '[out:json][timeout:240];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(city|town|village|suburb|quarter)$"]["name"](area.a);out tags qt;';
+// Orte in drei Teilabfragen (alles auf einmal ist den öffentlichen Overpass-Servern zu groß)
+const Q_PLACES = (types) => `[out:json][timeout:300][maxsize:1073741824];area["ISO3166-1"="DE"][admin_level=2]->.a;node["place"~"^(${types})$"]["name"](area.a);out qt;`;
+const PLACE_KIND = { city: 1, town: 0, village: 'v' };   // alles andere (suburb, quarter) = 's'
 async function loadPlaces() {
-  for (let round = 0; round < 2; round++) for (const url of OVERPASS) {
-    try {
-      const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(Q_PLACES.replace('out tags qt', 'out qt')), signal: AbortSignal.timeout(260000) });
-      const tx = await r.text();
-      if (!r.ok || !tx.trimStart().startsWith('{')) throw new Error(url + ' ' + r.status);
-      return JSON.parse(tx).elements.filter((e) => e.lat && e.tags?.name).map((e) => [e.tags.name, Math.round(e.lat * 1e4) / 1e4, Math.round(e.lon * 1e4) / 1e4, { city: 1, town: 0, village: 'v' }[e.tags.place] ?? 's']).sort((a, b) => a[0].localeCompare(b[0]));
-    } catch (e) { log('  Orte:', e.message); await sleep(10000); }
+  const all = [], deadline = Date.now() + 12 * 60e3;   // höchstens 12 Minuten, der Lauf hat insgesamt 30
+  for (const types of ['city|town', 'village', 'suburb|quarter']) {
+    let part = null;
+    for (let round = 0; round < 2 && !part; round++) for (const url of OVERPASS) {
+      if (Date.now() > deadline) throw new Error('Zeitlimit – behalte alte Ortsliste');
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(Q_PLACES(types)), signal: AbortSignal.timeout(Math.max(30000, Math.min(320000, deadline - Date.now()))) });
+        const tx = await r.text();
+        if (!r.ok || !tx.trimStart().startsWith('{')) throw new Error(url + ' ' + r.status);
+        const j = JSON.parse(tx);
+        if (j.remark && /error|runtime/i.test(j.remark)) throw new Error(url + ' ' + j.remark.slice(0, 80));
+        part = j.elements.filter((e) => e.lat && e.tags?.name).map((e) => [e.tags.name, Math.round(e.lat * 1e4) / 1e4, Math.round(e.lon * 1e4) / 1e4, PLACE_KIND[e.tags.place] ?? 's']);
+        if (!part.length) { part = null; throw new Error(url + ' leer'); }
+        log(`   ${types}: ${part.length}`);
+        break;
+      } catch (e) { log('  Orte:', e.message); await sleep(10000); }
+    }
+    if (!part) throw new Error('Overpass nicht erreichbar (' + types + ')');
+    all.push(...part);
   }
-  throw new Error('Overpass nicht erreichbar');
+  return all.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
 }
 
 /* ---------------- Offene Daten der Städte und Länder (GovData) ---------------- */
