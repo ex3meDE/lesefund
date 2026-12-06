@@ -200,7 +200,7 @@
   let live = false, autoTimer = null;
   const loadedBoxes = [];
   async function loadView() {
-    if (!live || map.getZoom() < 10) return;
+    if (!live || !map || map.getZoom() < 10) return;
     const b = map.getBounds(), v = { s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast() };
     if (loadedBoxes.some((x) => x.s <= v.s && x.w <= v.w && x.n >= v.n && x.e >= v.e)) return;
     const dy = (v.n - v.s) * .2, dx = (v.e - v.w) * .2, p = { s: v.s - dy, w: v.w - dx, n: v.n + dy, e: v.e + dx };
@@ -274,10 +274,11 @@
     return { left: Math.max(0, r.right - m.left), bottom: 0 };
   }
   const pad = (extra = 0, top = extra) => { const c = covered(); return { left: c.left + extra, bottom: c.bottom + extra, top, right: extra }; };
-  function showPoint(latlng, zoom) { map.easeTo({ center: [latlng[1], latlng[0]], zoom, padding: pad(), duration: 800 }); }
-  function showBounds(bounds, maxZoom) { map.fitBounds([[bounds[0][1], bounds[0][0]], [bounds[1][1], bounds[1][0]]], { maxZoom, padding: pad(24), duration: 800 }); }
+  function showPoint(latlng, zoom) { if (map) map.easeTo({ center: [latlng[1], latlng[0]], zoom, padding: pad(), duration: 800 }); }
+  function showBounds(bounds, maxZoom) { if (map) map.fitBounds([[bounds[0][1], bounds[0][0]], [bounds[1][1], bounds[1][0]]], { maxZoom, padding: pad(24), duration: 800 }); }
 
   function openItem(it, zoomIn) {
+    if (!map) { window.open(gmaps(it), '_blank', 'noopener'); return; }
     if (mobile()) togglePanel(true);
     const h = map.getContainer().clientHeight, c = covered();
     const top = Math.round(Math.min(380, Math.max(0, (h - c.bottom) * 0.62)));
@@ -331,7 +332,7 @@
 
   function setMe(p, label) {
     me = p;
-    if (meMarker) meMarker.setLngLat([me.lon, me.lat]);
+    if (!map) { /* keine Karte */ } else if (meMarker) meMarker.setLngLat([me.lon, me.lat]);
     else { const d = el('div', 'me'); d.append(el('span')); d.title = 'Du bist hier'; meMarker = new maplibregl.Marker({ element: d }).setLngLat([me.lon, me.lat]).addTo(map); }
     renderNear();
     if (!onlyNew) setStatus(label);
@@ -380,10 +381,19 @@
   async function init() {
     if (!window.maplibregl) { setStatus('Die Karte konnte nicht geladen werden. Bitte Seite neu laden.', true); return; }
     const style = await baseStyle();
+    try {
     map = new maplibregl.Map({
       container: 'map', style, bounds: [[5.6, 47.2], [15.2, 55.1]], fitBoundsOptions: { padding: pad(20) },
       attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0, cooperativeGestures: false
     });
+    } catch (e) {
+      // Ohne WebGL keine Karte – Suche und Liste funktionieren trotzdem
+      map = null;
+      const n = el('div', 'nomap'); n.append(el('b', null, 'Die Karte kann hier nicht angezeigt werden.'), el('span', null, 'Dein Browser hat die Grafikbeschleunigung (WebGL) abgeschaltet. Suche und Liste funktionieren trotzdem.'));
+      $('map').append(n);
+      loadData();
+      return;
+    }
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Listen: <a href="https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Deutschland">Wikipedia</a> (CC BY-SA 4.0)' + (usingFallback ? ' · © <a href="https://www.bkg.bund.de">BKG</a> basemap.de' : '') }), 'bottom-right');

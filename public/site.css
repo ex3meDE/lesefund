@@ -73,6 +73,9 @@ svg .fill { fill: currentColor; stroke: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .maplibregl-ctrl-icon { filter: invert(1); } }
 .maplibregl-ctrl-attrib { font-size: 11px; background: color-mix(in srgb, var(--card) 85%, transparent) !important; color: var(--faint); }
 .maplibregl-ctrl-attrib a { color: var(--muted) !important; }
+.nomap { position: absolute; top: 24px; right: 24px; max-width: 340px; display: grid; gap: 4px; padding: 16px 18px; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); color: var(--muted); font-size: 14px; }
+.nomap b { color: var(--text); }
+@media (max-width: 760px) { .nomap { left: 16px; right: 16px; top: 16px; } }
 .nojs { margin: 24px; padding: 16px; background: var(--card); border-radius: 12px; }
 
 /* „Du bist hier“ */
