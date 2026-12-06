@@ -42,6 +42,7 @@ a { color: inherit; text-decoration-color: var(--yellow-2); text-decoration-thic
 svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 svg .fill { fill: currentColor; stroke: none; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 3000; background: var(--yellow); color: var(--ink); padding: 8px 14px; border-radius: 8px; font-weight: 700; }
 .skip:focus { top: 10px; }
@@ -175,7 +176,9 @@ h1 { margin: 0 0 6px; padding-right: 64px; font: 700 27px/1.08 var(--serif); let
   h1 { font-size: 23px; padding-right: 50px; }
   .lede { display: none; }
   .panel.collapsed .body { display: none; }
-  .leaflet-bottom { bottom: 150px; }
+  .leaflet-control-zoom { display: none; }
+  .leaflet-bottom.leaflet-right { top: 0; bottom: auto; }
+  .leaflet-control-attribution { border-radius: 0 0 0 8px; }
   .leaflet-popup-content { width: 270px !important; }
 }
 
