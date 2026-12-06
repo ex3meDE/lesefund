@@ -14,7 +14,7 @@ const slug = (s) => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 
 export const slugId = (k) => k.replace('/', '-').replace(':', '-').replace(',', '_');
 const nf = new Intl.NumberFormat('de-DE');
 const write = async (path, content) => { await fs.mkdir(`${OUT}/${path}`.split('/').slice(0, -1).join('/'), { recursive: true }); await fs.writeFile(`${OUT}/${path}`, content); };
-const title = (t) => t.n || (t.ty && t.pl ? `${t.ty} ${t.pl}` : 'Öffentlicher Bücherschrank');
+const title = (t) => t.n || (t.ty && t.pl ? `${t.ty} ${t.pl}` : t.pl ? `Bücherschrank in ${t.pl}` : 'Öffentlicher Bücherschrank');
 const imgUrl = (f, w) => 'https://de.wikipedia.org/wiki/Spezial:Dateipfad/' + encodeURIComponent(f) + '?width=' + w;
 const items = data.items.map(([k, lat, lon, t]) => ({ k, lat, lon, t, s: slugId(k) }));
 
@@ -23,7 +23,7 @@ for (const d of ['s', 'stadt', 'region', 'orte', 'impressum', 'datenschutz']) aw
 
 /* ---------- Stadt je Schrank ---------- */
 function dist(a, b) { const R = 6371e3, r = Math.PI / 180, dLat = (b[1] - a.lat) * r, dLon = (b[2] - a.lon) * r; const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
-const grid = new Map(); for (const p of places) { const g = Math.floor(p[1] * 10) + ':' + Math.floor(p[2] * 10); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(p); }
+const grid = new Map(); for (const p of places) { if (p[3] !== 1 && p[3] !== 0) continue; /* nur Städte, keine Dörfer/Ortsteile */ const g = Math.floor(p[1] * 10) + ':' + Math.floor(p[2] * 10); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(p); }
 function nearestPlace(it) {
   let best = null, bd = Infinity; const la = Math.floor(it.lat * 10), lo = Math.floor(it.lon * 10);
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of grid.get((la + i) + ':' + (lo + j)) || []) {
@@ -119,7 +119,7 @@ await write('orte/index.html', shell({
 
 /* ---------- Teilen-Seiten je Schrank: Vorschau in WhatsApp & Co., öffnen die App ---------- */
 for (const it of items) {
-  const t = it.t, tt = `${title(t)}${/b[üu]cher/i.test(title(t)) ? '' : ' – Bücherschrank'}${it.city ? ' in ' + it.city : ''}`;
+  const t = it.t, tl = title(t), tt = `${tl}${/b[üu]cher/i.test(tl) ? '' : ' – Bücherschrank'}${it.city && !tl.includes(it.city.replace(/ \(.*$/, '')) ? ' in ' + it.city : ''}`;
   const desc = [t.a, t.o === '24/7' ? 'Rund um die Uhr geöffnet' : t.o ? 'Geöffnet: ' + t.o : '', 'Bücher kostenlos tauschen – mit Route und Karte auf Lesefund.'].filter(Boolean).join(' · ');
   const img = t.img ? imgUrl(t.img, 1200) : SITE + '/og.png', app = '/?s=' + encodeURIComponent(it.k);
   // Schlanke Seite: Vorschau für WhatsApp & Co., Menschen landen sofort in der App

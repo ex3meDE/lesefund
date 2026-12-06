@@ -254,8 +254,9 @@
   }
 
   /* ---------- Texte ---------- */
-  function title(it) { return it.t.n || (it.t.ty && it.t.pl ? `${it.t.ty} ${it.t.pl}` : 'Öffentlicher Bücherschrank'); }
-  function subline(it) { return it.t.a || it.t.pl || 'Ohne Adressangabe'; }
+  function title(it) { return it.t.n || (it.t.ty && it.t.pl ? `${it.t.ty} ${it.t.pl}` : it.t.pl ? `Bücherschrank in ${it.t.pl}` : 'Öffentlicher Bücherschrank'); }
+  // Unterzeile: Adresse; sonst der Ort, falls er nicht schon im Titel steht; sonst was wir wissen
+  function subline(it) { const t = it.t; return t.a || (t.n && t.pl) || (t.o === '24/7' ? 'Rund um die Uhr geöffnet' : '') || (t.b ? 'Betreut von ' + t.b : '') || 'Genaue Adresse unbekannt'; }
   const mapcomplete = (lat, lon, osmId) => `https://mapcomplete.org/bookcases?z=19&lat=${(+lat).toFixed(6)}&lon=${(+lon).toFixed(6)}&language=de${osmId ? '#' + osmId : ''}`;
   const gmaps = (it, mode) => `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lon}${mode ? '&travelmode=' + mode : ''}`;
   const wpUrl = (i) => 'https://de.wikipedia.org/wiki/' + encodeURIComponent((pages[i] || '').replace(/ /g, '_'));
