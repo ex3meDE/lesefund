@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07",
- "fetchedAt": "2026-12-07T13:40:01.356Z",
+ "updated": "2026-12-08",
+ "fetchedAt": "2026-12-08T21:25:38.353Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44132,6 +44132,19 @@
    "addr": "",
    "hours": "",
    "operator": "Gesobau",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14464397946",
+   "lat": 49.477,
+   "lon": 11.03218,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
    "note": "",
    "wheelchair": "",
    "books": "",
