@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "fetchedAt": "2026-12-06T19:37:54.734Z",
+ "updated": "2026-12-09",
+ "fetchedAt": "2026-12-09T11:32:25.373Z",
  "pages": 62,
  "revs": {
   "Liste öffentlicher Bücherschränke in Baden-Württemberg": 261920585,
@@ -11,7 +11,7 @@
   "Liste öffentlicher Bücherschränke in Hamburg": 271592744,
   "Liste öffentlicher Bücherschränke in Hessen": 272715934,
   "Liste öffentlicher Bücherschränke in Mecklenburg-Vorpommern": 272729554,
-  "Liste öffentlicher Bücherschränke in Niedersachsen": 272354232,
+  "Liste öffentlicher Bücherschränke in Niedersachsen": 272890468,
   "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen": 272696754,
   "Liste öffentlicher Bücherschränke in Rheinland-Pfalz": 272374896,
   "Liste öffentlicher Bücherschränke im Saarland": 271829038,
@@ -26804,6 +26804,18 @@
    "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
   },
   {
+   "lat": 52.33172,
+   "lon": 10.27019,
+   "name": "Bücherschrank Peine-Essinghausen",
+   "type": "Telefonzelle",
+   "place": "Peine-Essinghausen",
+   "since": "",
+   "note": "",
+   "addr": "August-Bebel-Straße 39",
+   "img": "",
+   "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
+  },
+  {
    "lat": 52.33249,
    "lon": 9.50104,
    "name": "Bücherschrank Großgoltern",
@@ -26936,6 +26948,18 @@
    "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
   },
   {
+   "lat": 52.34385,
+   "lon": 10.29406,
+   "name": "Bücherschrank Peine-Duttenstedt",
+   "type": "Schrank",
+   "place": "Peine-Duttenstedt",
+   "since": "",
+   "note": "",
+   "addr": "Im Dorfe",
+   "img": "",
+   "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
+  },
+  {
    "lat": 52.34448,
    "lon": 8.22465,
    "name": "Bücherschrank Ostercappeln",
@@ -26969,6 +26993,18 @@
    "note": "",
    "addr": "Hollager Straße 125, bei der Erich-Kästner-Grundschule",
    "img": "Öffentlicher Bücherschrank Wallenhorst.JPG",
+   "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
+  },
+  {
+   "lat": 52.34661,
+   "lon": 10.31689,
+   "name": "Bücherschrank Meerdorf",
+   "type": "Telefonzelle",
+   "place": "Wendeburg-Meerdorf",
+   "since": "",
+   "note": "",
+   "addr": "Am Park",
+   "img": "",
    "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
   },
   {
@@ -27028,6 +27064,18 @@
    "since": "",
    "note": "",
    "addr": "Friedrich-Ebert-Platz",
+   "img": "",
+   "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
+  },
+  {
+   "lat": 52.35377,
+   "lon": 10.43204,
+   "name": "Bücherschrank Groß Schwülper",
+   "type": "Bücherhäuschen",
+   "place": "Schwülper-Groß Schwülper",
+   "since": "",
+   "note": "",
+   "addr": "Schloßplatz",
    "img": "",
    "page": "Liste öffentlicher Bücherschränke in Niedersachsen"
   },

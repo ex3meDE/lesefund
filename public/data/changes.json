@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-09",
+  "added": [
+   {
+    "k": "w:52.3317,10.2702",
+    "n": "Bücherschrank Peine-Essinghausen",
+    "pl": "Peine-Essinghausen",
+    "lat": 52.33172,
+    "lon": 10.27019
+   },
+   {
+    "k": "w:52.3439,10.2941",
+    "n": "Bücherschrank Peine-Duttenstedt",
+    "pl": "Peine-Duttenstedt",
+    "lat": 52.34385,
+    "lon": 10.29406
+   },
+   {
+    "k": "w:52.3466,10.3169",
+    "n": "Bücherschrank Meerdorf",
+    "pl": "Wendeburg-Meerdorf",
+    "lat": 52.34661,
+    "lon": 10.31689
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-06",
   "added": [
    {
