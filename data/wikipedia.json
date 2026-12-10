@@ -1,10 +1,10 @@
 {
  "updated": "2026-12-10",
- "fetchedAt": "2026-12-10T03:11:07.045Z",
+ "fetchedAt": "2026-12-10T18:22:16.115Z",
  "pages": 62,
  "revs": {
   "Liste öffentlicher Bücherschränke in Baden-Württemberg": 261920585,
-  "Liste öffentlicher Bücherschränke in Bayern": 272406516,
+  "Liste öffentlicher Bücherschränke in Bayern": 272941954,
   "Liste öffentlicher Bücherschränke in Berlin": 270935074,
   "Liste öffentlicher Bücherschränke in Brandenburg": 266990964,
   "Liste öffentlicher Bücherschränke in der Freien Hansestadt Bremen": 272698551,
@@ -9332,6 +9332,18 @@
    "page": "Liste öffentlicher Bücherschränke in Bayern"
   },
   {
+   "lat": 47.60264,
+   "lon": 9.8853,
+   "name": "Bücherzelle Lindenberg",
+   "type": "gelbe Telefonzelle",
+   "place": "Lindenberg im Allgäu",
+   "since": "",
+   "note": "vor dem Jugendzentrum, gegenüber der Bushaltestelle „ZOB“",
+   "addr": "Bismarckstraße 12",
+   "img": "",
+   "page": "Liste öffentlicher Bücherschränke in Bayern"
+  },
+  {
    "lat": 47.6223,
    "lon": 10.49878,
    "name": "Bücherschrank Nesselwang",
@@ -9472,7 +9484,7 @@
    "since": "",
    "note": "Öffnungszeiten der Kirche",
    "addr": "Ullrichstraße 18, im Vorraum der Kirche St. Ulrich",
-   "img": "",
+   "img": "St. Ulrich - Bücherschrank - 2026-05-09 - 544b.jpg",
    "page": "Liste öffentlicher Bücherschränke in Bayern"
   },
   {
@@ -11798,7 +11810,7 @@
    "type": "Bücherschrank",
    "place": "Langweid am Lech",
    "since": "",
-   "note": "vor Eingangsbereich des Pfarrheims St. Vitus.",
+   "note": "vor Eingangsbereich des Pfarrheims St. Vitus",
    "addr": "Foretstraße 4",
    "img": "Bücherschrank St.Vitus Langweid.jpg",
    "page": "Liste öffentlicher Bücherschränke in Bayern"
