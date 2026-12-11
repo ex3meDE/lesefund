@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-11",
+  "added": [
+   {
+    "k": "node/14477120932",
+    "n": "Kayher Bücherschrank",
+    "pl": "Herrenberg",
+    "lat": 48.57708,
+    "lon": 8.92262
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-09",
   "added": [
    {

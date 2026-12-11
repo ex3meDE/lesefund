@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09",
- "fetchedAt": "2026-12-09T11:32:25.373Z",
+ "updated": "2026-12-11",
+ "fetchedAt": "2026-12-11T10:56:05.284Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44142,6 +44142,19 @@
    "lat": 49.477,
    "lon": 11.03218,
    "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14477120932",
+   "lat": 48.57708,
+   "lon": 8.92262,
+   "name": "Kayher Bücherschrank",
    "addr": "",
    "hours": "",
    "operator": "",
