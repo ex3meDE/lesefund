@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11",
- "fetchedAt": "2026-12-11T10:56:05.284Z",
+ "updated": "2026-12-12",
+ "fetchedAt": "2026-12-12T22:17:56.534Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44164,6 +44164,32 @@
    "website": ""
   },
   {
+   "osm": "node/14483555902",
+   "lat": 48.14951,
+   "lon": 11.58133,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14484613901",
+   "lat": 54.30623,
+   "lon": 8.63955,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
    "osm": "node/1494281198",
    "lat": 50.83096,
    "lon": 12.92354,
@@ -46986,8 +47012,8 @@
   },
   {
    "osm": "node/3369993467",
-   "lat": 49.3724,
-   "lon": 8.77097,
+   "lat": 49.37242,
+   "lon": 8.77099,
    "name": "Offenes Bücherregal Waldhilsbach",
    "addr": "",
    "hours": "24/7",
@@ -47272,8 +47298,8 @@
   },
   {
    "osm": "node/3379739881",
-   "lat": 51.42151,
-   "lon": 6.7526,
+   "lat": 51.4215,
+   "lon": 6.75259,
    "name": "Öffentlicher Bücherschrank",
    "addr": "",
    "hours": "",
