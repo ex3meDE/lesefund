@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-14",
+  "added": [
+   {
+    "k": "node/14487887110",
+    "n": "Bücherschrank",
+    "pl": "Wendlingen am Neckar",
+    "lat": 48.67467,
+    "lon": 9.38485
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-12",
   "added": [
    {
