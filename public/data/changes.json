@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-15",
+  "added": [
+   {
+    "k": "node/14489740292",
+    "n": "Bücherschrank",
+    "pl": "Dietrichingen",
+    "lat": 49.19081,
+    "lon": 7.4142
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-14",
   "added": [
    {
