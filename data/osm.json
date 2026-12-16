@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15",
- "fetchedAt": "2026-12-15T01:55:43.559Z",
+ "updated": "2026-12-16",
+ "fetchedAt": "2026-12-16T11:46:47.981Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44216,6 +44216,32 @@
    "website": ""
   },
   {
+   "osm": "node/14495002028",
+   "lat": 50.82647,
+   "lon": 6.8877,
+   "name": "",
+   "addr": "",
+   "hours": "24/7",
+   "operator": "",
+   "note": "",
+   "wheelchair": "yes",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14495481328",
+   "lat": 50.71911,
+   "lon": 13.19274,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
    "osm": "node/1494281198",
    "lat": 50.83096,
    "lon": 12.92354,
@@ -46882,8 +46908,8 @@
   },
   {
    "osm": "node/3367678280",
-   "lat": 52.37424,
-   "lon": 9.76125,
+   "lat": 52.37425,
+   "lon": 9.76124,
    "name": "Offener Bücherschrank",
    "addr": "",
    "hours": "",

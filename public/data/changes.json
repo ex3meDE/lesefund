@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-16",
+  "added": [
+   {
+    "k": "node/14495002028",
+    "n": "Bücherschrank",
+    "pl": "Bohle",
+    "lat": 50.82647,
+    "lon": 6.8877
+   },
+   {
+    "k": "node/14495481328",
+    "n": "Bücherschrank",
+    "pl": "Lengefeld",
+    "lat": 50.71911,
+    "lon": 13.19274
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-15",
   "added": [
    {
