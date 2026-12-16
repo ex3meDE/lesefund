@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-16",
- "fetchedAt": "2026-12-16T11:46:47.981Z",
+ "fetchedAt": "2026-12-16T21:07:42.195Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44233,6 +44233,32 @@
    "lat": 50.71911,
    "lon": 13.19274,
    "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14495658064",
+   "lat": 50.75197,
+   "lon": 8.59616,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14497238494",
+   "lat": 49.39994,
+   "lon": 9.13604,
+   "name": "Kruschteltauschhäusle",
    "addr": "",
    "hours": "",
    "operator": "",

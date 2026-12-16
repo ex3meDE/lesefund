@@ -3,6 +3,26 @@
   "date": "2026-12-16",
   "added": [
    {
+    "k": "node/14495658064",
+    "n": "Bücherschrank",
+    "pl": "Mornshausen",
+    "lat": 50.75197,
+    "lon": 8.59616
+   },
+   {
+    "k": "node/14497238494",
+    "n": "Kruschteltauschhäusle",
+    "pl": "Lohrbach",
+    "lat": 49.39994,
+    "lon": 9.13604
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-16",
+  "added": [
+   {
     "k": "node/14495002028",
     "n": "Bücherschrank",
     "pl": "Bohle",
