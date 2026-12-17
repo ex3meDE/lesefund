@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16",
- "fetchedAt": "2026-12-16T21:07:42.195Z",
+ "updated": "2026-12-17",
+ "fetchedAt": "2026-12-17T09:57:03.051Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -46445,19 +46445,6 @@
    "name": "Offener Bücherschrank im Bahnhof Altenbeken",
    "addr": "",
    "hours": "24/7",
-   "operator": "",
-   "note": "",
-   "wheelchair": "",
-   "books": "",
-   "website": ""
-  },
-  {
-   "osm": "node/3331429622",
-   "lat": 53.11825,
-   "lon": 9.78753,
-   "name": "Tauschbücherei",
-   "addr": "Am Markt 2, 29640 Schneverdingen",
-   "hours": "Mo-Fr 09:00-18:00; Sa 09:00-13:00",
    "operator": "",
    "note": "",
    "wheelchair": "",
