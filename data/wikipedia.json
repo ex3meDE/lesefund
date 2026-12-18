@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12",
- "fetchedAt": "2026-12-12T22:17:56.534Z",
+ "updated": "2026-12-18",
+ "fetchedAt": "2026-12-18T05:28:58.982Z",
  "pages": 62,
  "revs": {
   "Liste öffentlicher Bücherschränke in Baden-Württemberg": 261920585,
@@ -9,7 +9,7 @@
   "Liste öffentlicher Bücherschränke in Brandenburg": 266990964,
   "Liste öffentlicher Bücherschränke in der Freien Hansestadt Bremen": 272698551,
   "Liste öffentlicher Bücherschränke in Hamburg": 271592744,
-  "Liste öffentlicher Bücherschränke in Hessen": 272715934,
+  "Liste öffentlicher Bücherschränke in Hessen": 273143061,
   "Liste öffentlicher Bücherschränke in Mecklenburg-Vorpommern": 272729554,
   "Liste öffentlicher Bücherschränke in Niedersachsen": 272986579,
   "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen": 272696754,
@@ -20588,15 +20588,15 @@
    "page": "Liste öffentlicher Bücherschränke in Hessen"
   },
   {
-   "lat": 50.03136,
-   "lon": 8.68576,
+   "lat": 50.03141,
+   "lon": 8.68575,
    "name": "Bücherregal Sprendlingen",
    "type": "Bücherregal",
    "place": "Dreieich-Sprendlingen",
    "since": "2016",
-   "note": "Im Foyer des Stadtteilzentrums Hirschsprung-Breitensee",
+   "note": "Offenes Bücherregal neben dem Stadtteilzentrums Hirschsprung-Breitensee",
    "addr": "Hegelstraße 101",
-   "img": "",
+   "img": "Bücherschrank, 2, Hegelstraße 101, Sprendlingen, Dreieich, Landkreis Offenbach.jpg",
    "page": "Liste öffentlicher Bücherschränke in Hessen"
   },
   {

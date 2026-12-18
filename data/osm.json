@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17",
- "fetchedAt": "2026-12-17T17:56:22.984Z",
+ "updated": "2026-12-18",
+ "fetchedAt": "2026-12-18T05:28:58.982Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -74293,7 +74293,7 @@
    "hours": "",
    "operator": "",
    "note": "",
-   "wheelchair": "",
+   "wheelchair": "limited",
    "books": "",
    "website": ""
   },
