@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-18",
- "fetchedAt": "2026-12-18T05:28:58.982Z",
+ "fetchedAt": "2026-12-18T19:48:00.987Z",
  "pages": 62,
  "revs": {
   "Liste öffentlicher Bücherschränke in Baden-Württemberg": 261920585,
@@ -16,7 +16,7 @@
   "Liste öffentlicher Bücherschränke in Rheinland-Pfalz": 272374896,
   "Liste öffentlicher Bücherschränke im Saarland": 271829038,
   "Liste öffentlicher Bücherschränke in Sachsen": 272157975,
-  "Liste öffentlicher Bücherschränke in Sachsen-Anhalt": 271668515,
+  "Liste öffentlicher Bücherschränke in Sachsen-Anhalt": 273160271,
   "Liste öffentlicher Bücherschränke in Schleswig-Holstein": 272512903,
   "Liste öffentlicher Bücherschränke in Thüringen": 272734442,
   "Liste öffentlicher Bücherschränke im Main-Tauber-Kreis": 268355131,
@@ -49,7 +49,7 @@
   "Liste öffentlicher Bücherschränke im Landkreis Tübingen": 271828220,
   "Liste öffentlicher Bücherschränke im Hohenlohekreis": 272020410,
   "Liste öffentlicher Bücherschränke im Landkreis Reutlingen": 271828290,
-  "Liste öffentlicher Bücherschränke im Bodenseekreis": 260013358,
+  "Liste öffentlicher Bücherschränke im Bodenseekreis": 273168245,
   "Liste öffentlicher Bücherschränke im Landkreis Biberach": 269377812,
   "Liste öffentlicher Bücherschränke im Enzkreis": 266256786,
   "Liste öffentlicher Bücherschränke im Landkreis Calw": 265569776,
@@ -243,7 +243,7 @@
    "place": "Tettnang",
    "since": "",
    "note": "Bücherschrank beim Jugendhaus, Nähe Rathaus",
-   "addr": "Schulstrasse 2 (Kreuzung Küfergasse)",
+   "addr": "Schulstraße 2 (Kreuzung Küfergasse)",
    "img": "",
    "page": "Liste öffentlicher Bücherschränke im Bodenseekreis"
   },
@@ -399,7 +399,7 @@
    "place": "Deggenhausertal",
    "since": "",
    "note": "vor der Kirche in Untersiggingen",
-   "addr": "Wittenhofer Str. 18A",
+   "addr": "Wittenhofer Straße 18A",
    "img": "",
    "page": "Liste öffentlicher Bücherschränke im Bodenseekreis"
   },
@@ -46384,7 +46384,7 @@
    "since": "",
    "note": "24/7",
    "addr": "Gegenüber Teichstraße 7",
-   "img": "",
+   "img": "Bücherzelle Siersleben.JPG",
    "page": "Liste öffentlicher Bücherschränke in Sachsen-Anhalt"
   },
   {
