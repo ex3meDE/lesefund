@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18",
- "fetchedAt": "2026-12-18T19:48:00.987Z",
+ "updated": "2026-12-19",
+ "fetchedAt": "2026-12-19T00:33:54.855Z",
  "pages": 62,
  "revs": {
   "Liste öffentlicher Bücherschränke in Baden-Württemberg": 261920585,
@@ -49,7 +49,7 @@
   "Liste öffentlicher Bücherschränke im Landkreis Tübingen": 271828220,
   "Liste öffentlicher Bücherschränke im Hohenlohekreis": 272020410,
   "Liste öffentlicher Bücherschränke im Landkreis Reutlingen": 271828290,
-  "Liste öffentlicher Bücherschränke im Bodenseekreis": 273168245,
+  "Liste öffentlicher Bücherschränke im Bodenseekreis": 273168299,
   "Liste öffentlicher Bücherschränke im Landkreis Biberach": 269377812,
   "Liste öffentlicher Bücherschränke im Enzkreis": 266256786,
   "Liste öffentlicher Bücherschränke im Landkreis Calw": 265569776,
@@ -252,9 +252,9 @@
    "lon": 9.49153,
    "name": "Bücherschrank Edeka Ailingen",
    "type": "Bücherschrank",
-   "place": "Friedrichshafen",
+   "place": "Friedrichshafen, Ortsteil Ailingen",
    "since": "",
-   "note": "Im Edeka Center in Ailingen.",
+   "note": "Im Edeka Center",
    "addr": "Bodenseestr. 13",
    "img": "",
    "page": "Liste öffentlicher Bücherschränke im Bodenseekreis"
@@ -396,9 +396,9 @@
    "lon": 9.3797,
    "name": "Bücherschrank Kirche Untersiggingen",
    "type": "Bücherschrank",
-   "place": "Deggenhausertal",
+   "place": "Deggenhausertal, Ortsteil Untersiggingen",
    "since": "",
-   "note": "vor der Kirche in Untersiggingen",
+   "note": "vor der Kirche",
    "addr": "Wittenhofer Straße 18A",
    "img": "",
    "page": "Liste öffentlicher Bücherschränke im Bodenseekreis"
