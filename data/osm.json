@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18",
- "fetchedAt": "2026-12-18T05:28:58.982Z",
+ "updated": "2026-12-19",
+ "fetchedAt": "2026-12-19T17:08:49.443Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44271,6 +44271,45 @@
    "osm": "node/14498618209",
    "lat": 52.46617,
    "lon": 7.45947,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14503457056",
+   "lat": 50.40207,
+   "lon": 10.00524,
+   "name": "BüBox",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14503732910",
+   "lat": 48.71717,
+   "lon": 9.22978,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14503775367",
+   "lat": 50.7751,
+   "lon": 6.22456,
    "name": "",
    "addr": "",
    "hours": "",

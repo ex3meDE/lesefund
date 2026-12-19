@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-19",
+  "added": [
+   {
+    "k": "node/14503457056",
+    "n": "BüBox",
+    "pl": "Bischofsheim in der Rhön",
+    "lat": 50.40207,
+    "lon": 10.00524
+   },
+   {
+    "k": "node/14503732910",
+    "n": "Bücherschrank",
+    "pl": "Kemnat",
+    "lat": 48.71717,
+    "lon": 9.22978
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-18",
   "added": [],
   "removed": 2
