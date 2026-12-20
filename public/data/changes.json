@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-20",
+  "added": [
+   {
+    "k": "node/14504648401",
+    "n": "Bücherschrank Düsseldorf-Hellerhof",
+    "pl": "Düsseldorf-Hellerhof",
+    "lat": 51.13015,
+    "lon": 6.90605
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-19",
   "added": [
    {

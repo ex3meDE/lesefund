@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19",
- "fetchedAt": "2026-12-19T17:08:49.443Z",
+ "updated": "2026-12-20",
+ "fetchedAt": "2026-12-20T05:08:52.823Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44310,6 +44310,32 @@
    "osm": "node/14503775367",
    "lat": 50.7751,
    "lon": 6.22456,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14504254745",
+   "lat": 50.88957,
+   "lon": 6.83656,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": "https://brueder-grimm-schule-huerth.de/der-gleueler-buecherschrank/"
+  },
+  {
+   "osm": "node/14504648401",
+   "lat": 51.13015,
+   "lon": 6.90605,
    "name": "",
    "addr": "",
    "hours": "",
