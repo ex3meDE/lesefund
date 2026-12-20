@@ -3,6 +3,411 @@
   "date": "2026-12-20",
   "added": [
    {
+    "k": "w:48.2783,8.8506",
+    "n": "Bücherregal Balingen",
+    "pl": "Balingen",
+    "lat": 48.27833,
+    "lon": 8.85057
+   },
+   {
+    "k": "w:52.4129,13.6603",
+    "n": "Bücherschrank Alt-Müggelheim",
+    "pl": "Müggelheim , Bezirk Treptow-Köpenick",
+    "lat": 52.4129,
+    "lon": 13.6603
+   },
+   {
+    "k": "w:50.0248,8.7799",
+    "n": "Bücherschrank Dietzenbach (02)",
+    "pl": "Dietzenbach",
+    "lat": 50.02479,
+    "lon": 8.77995
+   },
+   {
+    "k": "w:50.4360,8.6705",
+    "n": "Bücherschrank Butzbach",
+    "pl": "Butzbach",
+    "lat": 50.43596,
+    "lon": 8.6705
+   },
+   {
+    "k": "w:52.2000,7.9401",
+    "n": "Bücherschrank Hagen-Gellenbeck",
+    "pl": "Hagen am Teutoburger Wald, Gemeindeteil Gellenbeck",
+    "lat": 52.2,
+    "lon": 7.9401
+   },
+   {
+    "k": "w:52.3986,9.6411",
+    "n": "Bücherschrank Seelze-Letter",
+    "pl": "Seelze-Letter",
+    "lat": 52.3986,
+    "lon": 9.6411
+   },
+   {
+    "k": "w:52.4115,9.7521",
+    "n": "Bücherschrank Vahrenheider Markt",
+    "pl": "Hannover-Vahrenheide",
+    "lat": 52.41155,
+    "lon": 9.75214
+   },
+   {
+    "k": "w:52.5964,8.8325",
+    "n": "Bücherschrank Kirchdorf bei Sulingen",
+    "pl": "Kirchdorf (bei Sulingen)",
+    "lat": 52.59636,
+    "lon": 8.83251
+   },
+   {
+    "k": "w:51.1300,6.9100",
+    "n": "Bücherschrank Düsseldorf-Hellerhof",
+    "pl": "Düsseldorf-Hellerhof",
+    "lat": 51.13,
+    "lon": 6.91
+   },
+   {
+    "k": "w:51.5339,7.6907",
+    "n": "Unna - Bücherschrank",
+    "pl": "Unna",
+    "lat": 51.53385,
+    "lon": 7.69068
+   },
+   {
+    "k": "w:52.0565,7.3617",
+    "n": "Bücherschrank Laer",
+    "pl": "Laer",
+    "lat": 52.0565,
+    "lon": 7.36165
+   },
+   {
+    "k": "w:50.1558,7.5541",
+    "n": "Bücherschrank Emmelshausen",
+    "pl": "Emmelshausen",
+    "lat": 50.15577,
+    "lon": 7.55412
+   },
+   {
+    "k": "w:50.7080,12.7741",
+    "n": "Stollberg, Bücherzelle",
+    "pl": "Stollberg",
+    "lat": 50.708,
+    "lon": 12.77412
+   },
+   {
+    "k": "node/10031362069",
+    "n": "GIVEBOX",
+    "pl": "Schleußig, Leipzig",
+    "lat": 51.32124,
+    "lon": 12.33764
+   },
+   {
+    "k": "node/10648609657",
+    "n": "Öffentlicher Bücherschrank Aalen VIII",
+    "pl": "Aalen",
+    "lat": 48.83935,
+    "lon": 10.09142
+   },
+   {
+    "k": "node/10821671037",
+    "n": "Bücherschrank",
+    "pl": "Ochsenzoll, Norderstedt",
+    "lat": 53.68193,
+    "lon": 9.99517
+   },
+   {
+    "k": "node/10826290331",
+    "n": "Stadtbücherei Bockenem",
+    "pl": "Bockenem",
+    "lat": 52.00886,
+    "lon": 10.12925
+   },
+   {
+    "k": "node/10913941658",
+    "n": "Bücherschrank",
+    "pl": "Sankt Goar",
+    "lat": 50.15108,
+    "lon": 7.71306
+   },
+   {
+    "k": "node/10945862517",
+    "n": "Bücherschrank",
+    "pl": "Mühlenberg",
+    "lat": 52.34336,
+    "lon": 9.68982
+   },
+   {
+    "k": "node/10951497851",
+    "n": "Projekthaus Potsdam",
+    "pl": "Villenviertel Neubabelsberg, Potsdam",
+    "lat": 52.39496,
+    "lon": 13.12003
+   },
+   {
+    "k": "node/10956966206",
+    "n": "Bücherschrank",
+    "pl": "Oberlenningen",
+    "lat": 48.55031,
+    "lon": 9.47162
+   },
+   {
+    "k": "node/11148154606",
+    "n": "Tauschregal St. Georg",
+    "pl": "St. Georg, Hamburg",
+    "lat": 53.5583,
+    "lon": 10.01155
+   },
+   {
+    "k": "node/11477041673",
+    "n": "Bücherschrank",
+    "pl": "Bodman",
+    "lat": 47.8007,
+    "lon": 9.03729
+   },
+   {
+    "k": "node/11768543769",
+    "n": "Bücherschrank",
+    "pl": "Blankenfelde",
+    "lat": 52.33396,
+    "lon": 13.40559
+   },
+   {
+    "k": "node/11951784407",
+    "n": "Bücherschrank",
+    "pl": "Wremertief",
+    "lat": 53.648,
+    "lon": 8.49747
+   },
+   {
+    "k": "node/12043069689",
+    "n": "Bücher-Haisl",
+    "pl": "Bergham",
+    "lat": 49.20185,
+    "lon": 12.27944
+   },
+   {
+    "k": "node/12091481952",
+    "n": "Bücherschrank",
+    "pl": "Waldbronn",
+    "lat": 48.93078,
+    "lon": 8.47175
+   },
+   {
+    "k": "node/12100931438",
+    "n": "Bücherbank der evangelischen öffentlichen Bücherei Bad Reichenhall",
+    "pl": "Bad Reichenhall",
+    "lat": 47.72708,
+    "lon": 12.87863
+   },
+   {
+    "k": "node/12151970773",
+    "n": "Bücherschrank",
+    "pl": "Waldbronn",
+    "lat": 48.92988,
+    "lon": 8.47113
+   },
+   {
+    "k": "node/12848811332",
+    "n": "Bücherschrank Langenhagen",
+    "pl": "Langenhagen",
+    "lat": 52.43996,
+    "lon": 9.74003
+   },
+   {
+    "k": "node/12915152009",
+    "n": "Bücherzelle",
+    "pl": "Fulda-Zentrum",
+    "lat": 50.55213,
+    "lon": 9.67811
+   },
+   {
+    "k": "node/12942582134",
+    "n": "Buchenweg-Bücherei",
+    "pl": "Nürtingen",
+    "lat": 48.62115,
+    "lon": 9.33675
+   },
+   {
+    "k": "node/13188071954",
+    "n": "Bücherschrank",
+    "pl": "Bensheim",
+    "lat": 49.68138,
+    "lon": 8.61817
+   },
+   {
+    "k": "node/13283546713",
+    "n": "Büchertauschregal",
+    "pl": "Langenau",
+    "lat": 48.49958,
+    "lon": 10.12102
+   },
+   {
+    "k": "node/13672973032",
+    "n": "Bücherschrank",
+    "pl": "Dettingen unter Teck",
+    "lat": 48.62018,
+    "lon": 9.45159
+   },
+   {
+    "k": "node/13796379577",
+    "n": "Bücherschrank des Kulturverein Schandelah e. V.",
+    "pl": "Schandelah",
+    "lat": 52.27253,
+    "lon": 10.69323
+   },
+   {
+    "k": "node/2311741646",
+    "n": "Bücherschrank",
+    "pl": "Aachen",
+    "lat": 50.78508,
+    "lon": 6.08234
+   },
+   {
+    "k": "node/2837955336",
+    "n": "Bücherschrank",
+    "pl": "Schapdick",
+    "lat": 51.77475,
+    "lon": 6.45924
+   },
+   {
+    "k": "node/3331429622",
+    "n": "Tauschbücherei",
+    "pl": "Schneverdingen",
+    "lat": 53.11825,
+    "lon": 9.78753
+   },
+   {
+    "k": "node/4364220063",
+    "n": "Bücherkiste",
+    "pl": "Travemünde",
+    "lat": 53.96325,
+    "lon": 10.87204
+   },
+   {
+    "k": "node/4479117642",
+    "n": "Bücherschrank",
+    "pl": "Oststadt, Hannover",
+    "lat": 52.38488,
+    "lon": 9.75258
+   },
+   {
+    "k": "node/4906310934",
+    "n": "Bücherschrank",
+    "pl": "Geradstetten",
+    "lat": 48.81003,
+    "lon": 9.44009
+   },
+   {
+    "k": "node/6079779495",
+    "n": "Öffentlicher Bücherschrank",
+    "pl": "Gärtringen",
+    "lat": 48.64209,
+    "lon": 8.90305
+   },
+   {
+    "k": "node/6238658136",
+    "n": "Bücherschrank",
+    "pl": "Kröpeliner-Tor-Vorstadt, Rostock",
+    "lat": 54.08782,
+    "lon": 12.10966
+   },
+   {
+    "k": "node/6342056895",
+    "n": "Bücherschrank",
+    "pl": "Schönholz",
+    "lat": 52.56393,
+    "lon": 13.37076
+   },
+   {
+    "k": "node/7129489451",
+    "n": "Bücherschrank",
+    "pl": "Hoogenkamp",
+    "lat": 54.96322,
+    "lon": 8.3331
+   },
+   {
+    "k": "node/7258326965",
+    "n": "Buchtausch-Pavillon",
+    "pl": "Weststadt",
+    "lat": 48.39469,
+    "lon": 9.97896
+   },
+   {
+    "k": "node/7416381504",
+    "n": "Bücherschrank",
+    "pl": "Kastel, Mainz",
+    "lat": 50.01523,
+    "lon": 8.29833
+   },
+   {
+    "k": "node/7857000714",
+    "n": "Bücherschrank Göttingen-Weststadt",
+    "pl": "Göttingen-Weststadt",
+    "lat": 51.54727,
+    "lon": 9.91465
+   },
+   {
+    "k": "node/7968686993",
+    "n": "Bücherschrank",
+    "pl": "Moritzburg",
+    "lat": 51.1569,
+    "lon": 13.6782
+   },
+   {
+    "k": "node/8068879010",
+    "n": "Bücherschrank",
+    "pl": "Großheppach",
+    "lat": 48.82586,
+    "lon": 9.38651
+   },
+   {
+    "k": "node/8850871851",
+    "n": "Bücherschrank",
+    "pl": "Sindelfingen",
+    "lat": 48.71476,
+    "lon": 9.00734
+   },
+   {
+    "k": "node/9014986012",
+    "n": "Bücherschrank",
+    "pl": "Lauenau",
+    "lat": 52.27324,
+    "lon": 9.37022
+   },
+   {
+    "k": "node/9027657169",
+    "n": "Bücherschrank",
+    "pl": "Schobüll",
+    "lat": 54.50757,
+    "lon": 9.00635
+   },
+   {
+    "k": "node/9195239581",
+    "n": "Bücherschrank",
+    "pl": "Rußheide, Bielefeld",
+    "lat": 52.02113,
+    "lon": 8.57467
+   },
+   {
+    "k": "node/9214295887",
+    "n": "Bücherschrank Hannover-Hainholz",
+    "pl": "Hannover-Hainholz",
+    "lat": 52.40058,
+    "lon": 9.71621
+   },
+   {
+    "k": "node/9893475411",
+    "n": "Bücherschrank Kitzingen",
+    "pl": "Kitzingen",
+    "lat": 49.73868,
+    "lon": 10.16787
+   }
+  ],
+  "removed": 416
+ },
+ {
+  "date": "2026-12-20",
+  "added": [
+   {
     "k": "node/14504648401",
     "n": "Bücherschrank Düsseldorf-Hellerhof",
     "pl": "Düsseldorf-Hellerhof",
