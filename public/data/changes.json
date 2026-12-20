@@ -3,6 +3,3239 @@
   "date": "2026-12-20",
   "added": [
    {
+    "k": "w:48.8374,10.0939",
+    "n": "Öffentlicher Bücherschrank",
+    "pl": "Aalen",
+    "lat": 48.83741,
+    "lon": 10.09392
+   },
+   {
+    "k": "w:53.5222,8.5807",
+    "n": "Bücherschrank Bremerhaven Hoebelstraße",
+    "pl": "Fischereihafen",
+    "lat": 53.5222,
+    "lon": 8.58067
+   },
+   {
+    "k": "w:51.5484,9.9138",
+    "n": "Bücherschrank Göttingen-Weststadt",
+    "pl": "Göttingen-Weststadt",
+    "lat": 51.54842,
+    "lon": 9.91379
+   },
+   {
+    "k": "w:52.4397,9.7386",
+    "n": "Bücherschrank Langenhagen",
+    "pl": "Langenhagen",
+    "lat": 52.43968,
+    "lon": 9.73862
+   },
+   {
+    "k": "w:48.3947,9.9809",
+    "n": "ehemaliger Buchtauschpavillon Ulm Ehinger Tor",
+    "pl": "Weststadt",
+    "lat": 48.39473,
+    "lon": 9.98089
+   },
+   {
+    "k": "node/11902098752",
+    "n": "Volkacher Bücherbox",
+    "pl": "Volkach",
+    "lat": 49.86543,
+    "lon": 10.22886
+   },
+   {
+    "k": "node/12455889786",
+    "n": "Bücherschrank",
+    "pl": "Kovahl",
+    "lat": 53.18294,
+    "lon": 10.85939
+   },
+   {
+    "k": "node/13902988247",
+    "n": "Bücherschrank",
+    "pl": "Goldbach",
+    "lat": 51.1208,
+    "lon": 14.14268
+   },
+   {
+    "k": "node/13903598782",
+    "n": "Bücherschrank",
+    "pl": "Neckargerach",
+    "lat": 49.39647,
+    "lon": 9.06953
+   },
+   {
+    "k": "node/13905894402",
+    "n": "Bücherschrank",
+    "pl": "Nuremberg",
+    "lat": 49.46015,
+    "lon": 11.06542
+   },
+   {
+    "k": "node/13910607117",
+    "n": "Lesebüdchen",
+    "pl": "Baasem",
+    "lat": 50.3715,
+    "lon": 6.49419
+   },
+   {
+    "k": "node/13912006801",
+    "n": "werk",
+    "pl": "Friedrichswerder",
+    "lat": 52.50923,
+    "lon": 13.39415
+   },
+   {
+    "k": "node/13912161984",
+    "n": "Bücherschrank",
+    "pl": "Honkenswarf",
+    "lat": 54.6411,
+    "lon": 8.61807
+   },
+   {
+    "k": "node/13912905396",
+    "n": "Bücherschrank",
+    "pl": "Warschauer Straße, Berlin",
+    "lat": 52.50689,
+    "lon": 13.45629
+   },
+   {
+    "k": "node/13914389320",
+    "n": "Bücherschrank",
+    "pl": "Eggerode",
+    "lat": 52.06341,
+    "lon": 7.24413
+   },
+   {
+    "k": "node/13914700354",
+    "n": "Bücherschrank",
+    "pl": "Wallhausen",
+    "lat": 47.74684,
+    "lon": 9.13155
+   },
+   {
+    "k": "node/13914878293",
+    "n": "Bücherschrank",
+    "pl": "Georgsdorf",
+    "lat": 52.56948,
+    "lon": 7.07492
+   },
+   {
+    "k": "node/13915233228",
+    "n": "Bücherschrank",
+    "pl": "Ehlscheid",
+    "lat": 50.51004,
+    "lon": 7.48401
+   },
+   {
+    "k": "node/13916682995",
+    "n": "Bücherschrank",
+    "pl": "Wenden",
+    "lat": 52.62816,
+    "lon": 9.38971
+   },
+   {
+    "k": "node/13916968725",
+    "n": "Bücherschrank",
+    "pl": "Heyert-Siedlung",
+    "lat": 52.77183,
+    "lon": 13.46683
+   },
+   {
+    "k": "node/13917145401",
+    "n": "Bücherbox",
+    "pl": "Bissingheim",
+    "lat": 51.39207,
+    "lon": 6.81188
+   },
+   {
+    "k": "node/13917875980",
+    "n": "Bücherschrank",
+    "pl": "Werder",
+    "lat": 53.48742,
+    "lon": 13.09485
+   },
+   {
+    "k": "node/13918318982",
+    "n": "Bücherschrank",
+    "pl": "Axstedt",
+    "lat": 53.35731,
+    "lon": 8.7676
+   },
+   {
+    "k": "node/13919352675",
+    "n": "Bücherschrank",
+    "pl": "Kleve",
+    "lat": 51.79373,
+    "lon": 6.14348
+   },
+   {
+    "k": "node/13920183503",
+    "n": "Bücherschrank",
+    "pl": "Delingsdorf",
+    "lat": 53.70703,
+    "lon": 10.25309
+   },
+   {
+    "k": "node/13920189199",
+    "n": "De Böker-Eck",
+    "pl": "Delingsdorf",
+    "lat": 53.7089,
+    "lon": 10.25472
+   },
+   {
+    "k": "node/13922737328",
+    "n": "Bücherschrank Veitsbronn",
+    "pl": "Veitsbronn",
+    "lat": 49.51172,
+    "lon": 10.88295
+   },
+   {
+    "k": "node/13923544758",
+    "n": "Bücherschrank",
+    "pl": "Troisdorf",
+    "lat": 50.81408,
+    "lon": 7.16172
+   },
+   {
+    "k": "node/13924207623",
+    "n": "Bücherschrank",
+    "pl": "Obersinn",
+    "lat": 50.20929,
+    "lon": 9.61564
+   },
+   {
+    "k": "node/13927169507",
+    "n": "Bücherschrank",
+    "pl": "Schönwalde Eins, Greifswald",
+    "lat": 54.07805,
+    "lon": 13.40612
+   },
+   {
+    "k": "node/13928440889",
+    "n": "Bücherschrank",
+    "pl": "Uiffingen",
+    "lat": 49.5008,
+    "lon": 9.59468
+   },
+   {
+    "k": "node/13928861362",
+    "n": "Bücherschrank",
+    "pl": "Eubigheim",
+    "lat": 49.5015,
+    "lon": 9.53986
+   },
+   {
+    "k": "node/13929110045",
+    "n": "Bücherhäuschen",
+    "pl": "Bannried",
+    "lat": 47.75583,
+    "lon": 9.71197
+   },
+   {
+    "k": "node/13930446373",
+    "n": "Bücherschrank",
+    "pl": "Laudenbach",
+    "lat": 49.94593,
+    "lon": 9.76675
+   },
+   {
+    "k": "node/13930769491",
+    "n": "Bücherschrank",
+    "pl": "Sinsheim",
+    "lat": 49.24954,
+    "lon": 8.88131
+   },
+   {
+    "k": "node/13931818502",
+    "n": "Bücherschrank",
+    "pl": "Grünberg",
+    "lat": 50.59147,
+    "lon": 8.95661
+   },
+   {
+    "k": "node/13931818525",
+    "n": "Büchertauschregal",
+    "pl": "Grünberg",
+    "lat": 50.59156,
+    "lon": 8.95989
+   },
+   {
+    "k": "node/13935496012",
+    "n": "Bücherschrank Malteser PikASZ",
+    "pl": "Reform",
+    "lat": 52.104,
+    "lon": 11.61991
+   },
+   {
+    "k": "node/13936811746",
+    "n": "Bücherschrank",
+    "pl": "Flörsheim",
+    "lat": 50.01485,
+    "lon": 8.43088
+   },
+   {
+    "k": "node/13937438715",
+    "n": "Bücherschrank",
+    "pl": "See",
+    "lat": 51.29593,
+    "lon": 14.78522
+   },
+   {
+    "k": "node/13938024793",
+    "n": "Bücherschrank",
+    "pl": "Üllendahlerbrunnen, Wuppertal",
+    "lat": 51.2739,
+    "lon": 7.14188
+   },
+   {
+    "k": "node/13938428201",
+    "n": "Bücherschrank",
+    "pl": "Zillhausen",
+    "lat": 48.25735,
+    "lon": 8.92342
+   },
+   {
+    "k": "node/13938611697",
+    "n": "Bücherschrank",
+    "pl": "Groß Vollstedt",
+    "lat": 54.23491,
+    "lon": 9.86799
+   },
+   {
+    "k": "node/13938809289",
+    "n": "Bücherschrank",
+    "pl": "Trebitz",
+    "lat": 51.74854,
+    "lon": 12.74917
+   },
+   {
+    "k": "node/13944058996",
+    "n": "Bücherschrank",
+    "pl": "Misselwarden",
+    "lat": 53.67426,
+    "lon": 8.51708
+   },
+   {
+    "k": "node/13946221251",
+    "n": "Bücherschrank",
+    "pl": "Merzen",
+    "lat": 52.47686,
+    "lon": 7.83034
+   },
+   {
+    "k": "node/13947843686",
+    "n": "Bücherschrank",
+    "pl": "Rieneck",
+    "lat": 50.09317,
+    "lon": 9.64858
+   },
+   {
+    "k": "node/13949053278",
+    "n": "Bücherschrank",
+    "pl": "Brückfeld",
+    "lat": 50.10922,
+    "lon": 8.83698
+   },
+   {
+    "k": "node/13949059386",
+    "n": "Bücherschrank Dietzenbach (02)",
+    "pl": "Dietzenbach",
+    "lat": 50.0235,
+    "lon": 8.78083
+   },
+   {
+    "k": "node/13949610208",
+    "n": "Bücherschrank",
+    "pl": "Dretschen",
+    "lat": 51.12226,
+    "lon": 14.35108
+   },
+   {
+    "k": "node/13949934586",
+    "n": "Bücherschrank",
+    "pl": "Steinwedel",
+    "lat": 52.40814,
+    "lon": 9.98619
+   },
+   {
+    "k": "node/13952284261",
+    "n": "Bücherhaltestelle",
+    "pl": "Weiten-Gesäß",
+    "lat": 49.70158,
+    "lon": 9.04995
+   },
+   {
+    "k": "node/13952516953",
+    "n": "Bücherschrank Mellenseestraße",
+    "pl": "Friedrichsfelde, Berlin",
+    "lat": 52.49306,
+    "lon": 13.51032
+   },
+   {
+    "k": "node/13952757711",
+    "n": "Bücherschrank",
+    "pl": "Priepert",
+    "lat": 53.21877,
+    "lon": 13.03854
+   },
+   {
+    "k": "node/13953619891",
+    "n": "Bücherschrank",
+    "pl": "Grünau",
+    "lat": 50.6544,
+    "lon": 12.60625
+   },
+   {
+    "k": "node/13953619892",
+    "n": "Bücherschrank",
+    "pl": "Langenbach",
+    "lat": 50.63855,
+    "lon": 12.62906
+   },
+   {
+    "k": "node/13954018378",
+    "n": "Offenes Kinderbücherregal Mauer",
+    "pl": "Mauer",
+    "lat": 49.33727,
+    "lon": 8.80194
+   },
+   {
+    "k": "node/13955298215",
+    "n": "Büchertelefonzelle",
+    "pl": "Seifersdorf",
+    "lat": 50.93399,
+    "lon": 13.6417
+   },
+   {
+    "k": "node/13955502961",
+    "n": "Bücherschrank",
+    "pl": "Fennpfuhl, Berlin",
+    "lat": 52.51866,
+    "lon": 13.48128
+   },
+   {
+    "k": "node/13956032774",
+    "n": "Bücherschrank",
+    "pl": "Kochel",
+    "lat": 47.65782,
+    "lon": 11.36841
+   },
+   {
+    "k": "node/13956182455",
+    "n": "Bücherschrank",
+    "pl": "Oberhohndorf",
+    "lat": 50.69714,
+    "lon": 12.5078
+   },
+   {
+    "k": "node/13956182456",
+    "n": "Bücherschrank",
+    "pl": "Bockwa",
+    "lat": 50.69681,
+    "lon": 12.49762
+   },
+   {
+    "k": "node/13956222714",
+    "n": "Bücherschrank Uckersdorf",
+    "pl": "Uckersdorf",
+    "lat": 50.69756,
+    "lon": 8.26257
+   },
+   {
+    "k": "node/13959588596",
+    "n": "Bücherschrank Oldenburg-Heiligengeistpark",
+    "pl": "Oldenburg",
+    "lat": 53.1454,
+    "lon": 8.21316
+   },
+   {
+    "k": "node/13959634860",
+    "n": "Bücherschrank",
+    "pl": "Malsch",
+    "lat": 48.88462,
+    "lon": 8.32706
+   },
+   {
+    "k": "node/13959889853",
+    "n": "Bücherschrank",
+    "pl": "Odenheim",
+    "lat": 49.17589,
+    "lon": 8.75664
+   },
+   {
+    "k": "node/13959944134",
+    "n": "Bücherschrank",
+    "pl": "Sankt Leonhard, Nürnberg",
+    "lat": 49.45129,
+    "lon": 11.04856
+   },
+   {
+    "k": "node/13959956401",
+    "n": "Kolmbacher Bücherzelle",
+    "pl": "Kolmbach",
+    "lat": 49.70807,
+    "lon": 8.75648
+   },
+   {
+    "k": "node/13962876000",
+    "n": "Bücherschrank",
+    "pl": "Freiberg, Kornwestheim",
+    "lat": 48.83868,
+    "lon": 9.20527
+   },
+   {
+    "k": "node/13963016866",
+    "n": "Bücherschrank",
+    "pl": "Frischenberg",
+    "lat": 51.08089,
+    "lon": 6.99987
+   },
+   {
+    "k": "node/13968460227",
+    "n": "Bücherschrank",
+    "pl": "Tegernbach",
+    "lat": 48.56837,
+    "lon": 11.43279
+   },
+   {
+    "k": "node/13968484405",
+    "n": "Bücherschrank",
+    "pl": "Waidhofen",
+    "lat": 48.5771,
+    "lon": 11.33421
+   },
+   {
+    "k": "node/13968804370",
+    "n": "Bücherschrank",
+    "pl": "Homberg",
+    "lat": 51.38175,
+    "lon": 7.15998
+   },
+   {
+    "k": "node/13970140693",
+    "n": "Öffentlicher bücherschrank",
+    "pl": "Niederwalluf",
+    "lat": 50.03472,
+    "lon": 8.16243
+   },
+   {
+    "k": "node/13974943032",
+    "n": "Bücherschrank",
+    "pl": "Grafenrheinfeld",
+    "lat": 50.0021,
+    "lon": 10.19855
+   },
+   {
+    "k": "node/13976171864",
+    "n": "Bücherschrank",
+    "pl": "Hadenfeld",
+    "lat": 54.03392,
+    "lon": 9.45626
+   },
+   {
+    "k": "node/13976338153",
+    "n": "Bücherschrank",
+    "pl": "Horn, Bremen",
+    "lat": 53.10219,
+    "lon": 8.86742
+   },
+   {
+    "k": "node/13976772154",
+    "n": "Bücherschrank",
+    "pl": "Wuppertal",
+    "lat": 51.25849,
+    "lon": 7.13605
+   },
+   {
+    "k": "node/13980190651",
+    "n": "Bücherschrank",
+    "pl": "Groß Borstel, Hamburg",
+    "lat": 53.60489,
+    "lon": 9.9914
+   },
+   {
+    "k": "node/13980342636",
+    "n": "Bücherschrank",
+    "pl": "Heimgarten, Ahrensburg",
+    "lat": 53.67507,
+    "lon": 10.21142
+   },
+   {
+    "k": "node/13981461577",
+    "n": "Bücherschrank",
+    "pl": "Ostendorf, Worpswede",
+    "lat": 53.20787,
+    "lon": 8.92954
+   },
+   {
+    "k": "node/13982417714",
+    "n": "Bücherschrank",
+    "pl": "Sprendlingen",
+    "lat": 49.86305,
+    "lon": 7.99612
+   },
+   {
+    "k": "node/13986754692",
+    "n": "Bücherschrank",
+    "pl": "Horn, Hamburg",
+    "lat": 53.55388,
+    "lon": 10.08145
+   },
+   {
+    "k": "node/13987644608",
+    "n": "Bücherschrank",
+    "pl": "Wotenitz, Grevesmühlen",
+    "lat": 53.83967,
+    "lon": 11.17646
+   },
+   {
+    "k": "node/13989540956",
+    "n": "Bücherschrank",
+    "pl": "Waldhausen",
+    "lat": 48.53724,
+    "lon": 9.05903
+   },
+   {
+    "k": "node/13990305080",
+    "n": "Bücherschrank",
+    "pl": "Queidersbach",
+    "lat": 49.37238,
+    "lon": 7.63043
+   },
+   {
+    "k": "node/13991937093",
+    "n": "Bücherschrank",
+    "pl": "Allensbach",
+    "lat": 47.71569,
+    "lon": 9.06606
+   },
+   {
+    "k": "node/13992189506",
+    "n": "Bücherschrank",
+    "pl": "Kriegsfeld",
+    "lat": 49.70773,
+    "lon": 7.91601
+   },
+   {
+    "k": "node/13992230767",
+    "n": "Bücherschrank",
+    "pl": "Darmstadt",
+    "lat": 49.86256,
+    "lon": 8.66092
+   },
+   {
+    "k": "node/13992230798",
+    "n": "Bücherschrank",
+    "pl": "Schlierbach",
+    "lat": 49.68342,
+    "lon": 8.764
+   },
+   {
+    "k": "node/13993495818",
+    "n": "Bücherschrank",
+    "pl": "Sonnholm",
+    "lat": 54.82,
+    "lon": 9.66887
+   },
+   {
+    "k": "node/13997032891",
+    "n": "Bücherschrank",
+    "pl": "Oberalpfen",
+    "lat": 47.65693,
+    "lon": 8.14782
+   },
+   {
+    "k": "node/13998597251",
+    "n": "Bücherschrank",
+    "pl": "Schülp bei Rendsburg",
+    "lat": 54.26084,
+    "lon": 9.63072
+   },
+   {
+    "k": "node/14000414379",
+    "n": "Bücherschrank",
+    "pl": "Uslar",
+    "lat": 51.65939,
+    "lon": 9.6366
+   },
+   {
+    "k": "node/14000507201",
+    "n": "Bücherschrank",
+    "pl": "Eschershausen",
+    "lat": 51.67964,
+    "lon": 9.64002
+   },
+   {
+    "k": "node/14003891278",
+    "n": "Bücherschrank",
+    "pl": "Sankt Blasien",
+    "lat": 47.76109,
+    "lon": 8.12683
+   },
+   {
+    "k": "node/14004109733",
+    "n": "Bücherschrank",
+    "pl": "Ückerath",
+    "lat": 51.11027,
+    "lon": 6.75247
+   },
+   {
+    "k": "node/14004460064",
+    "n": "Bücherschrank",
+    "pl": "Kassebruch",
+    "lat": 53.36721,
+    "lon": 8.63592
+   },
+   {
+    "k": "node/14006835415",
+    "n": "Petersbächler Bücher-Ecke",
+    "pl": "Petersbächel",
+    "lat": 49.06693,
+    "lon": 7.6995
+   },
+   {
+    "k": "node/14014570930",
+    "n": "Eis-, Getränke- und Bücherhütte",
+    "pl": "Rosenhagen",
+    "lat": 52.39712,
+    "lon": 9.09977
+   },
+   {
+    "k": "node/14014702496",
+    "n": "Bücherschrank",
+    "pl": "Arzheim",
+    "lat": 50.3545,
+    "lon": 7.63163
+   },
+   {
+    "k": "node/14017068340",
+    "n": "Bücherschrank",
+    "pl": "Groß Offenseth-Aspern",
+    "lat": 53.81754,
+    "lon": 9.74701
+   },
+   {
+    "k": "node/14017482191",
+    "n": "Bücherschrank",
+    "pl": "Schellsitz",
+    "lat": 51.15771,
+    "lon": 11.84475
+   },
+   {
+    "k": "node/14022888485",
+    "n": "Bücherschrank",
+    "pl": "Schwachhausen, Bremen",
+    "lat": 53.09162,
+    "lon": 8.83797
+   },
+   {
+    "k": "node/14023067688",
+    "n": "Bücherschrank",
+    "pl": "Langenhagen",
+    "lat": 52.44698,
+    "lon": 9.74099
+   },
+   {
+    "k": "node/14023553427",
+    "n": "Bücherschrank",
+    "pl": "Memmingen",
+    "lat": 47.98386,
+    "lon": 10.18256
+   },
+   {
+    "k": "node/14023850006",
+    "n": "Bücherschrank",
+    "pl": "Neuses",
+    "lat": 50.1275,
+    "lon": 9.14048
+   },
+   {
+    "k": "node/14023981664",
+    "n": "Bücherschrank",
+    "pl": "Lautrach",
+    "lat": 47.89809,
+    "lon": 10.11776
+   },
+   {
+    "k": "node/14026402315",
+    "n": "Bücherschrank",
+    "pl": "Betteldorf",
+    "lat": 50.25256,
+    "lon": 6.75453
+   },
+   {
+    "k": "node/14026433889",
+    "n": "Bücherschrank",
+    "pl": "Becherbach",
+    "lat": 49.741,
+    "lon": 7.50197
+   },
+   {
+    "k": "node/14026675138",
+    "n": "Bücherwaage",
+    "pl": "Gottenheim",
+    "lat": 48.05137,
+    "lon": 7.72571
+   },
+   {
+    "k": "node/14026699699",
+    "n": "Tauschregal",
+    "pl": "Sülldorf",
+    "lat": 53.58215,
+    "lon": 9.80027
+   },
+   {
+    "k": "node/14026963429",
+    "n": "Bücherschrank",
+    "pl": "Sülzenbrücken",
+    "lat": 50.88851,
+    "lon": 10.89476
+   },
+   {
+    "k": "node/14026986946",
+    "n": "Bücherschrank",
+    "pl": "Meißendorf",
+    "lat": 52.72858,
+    "lon": 9.84003
+   },
+   {
+    "k": "node/14027224949",
+    "n": "Bücherregal Balingen",
+    "pl": "Balingen",
+    "lat": 48.27847,
+    "lon": 8.85428
+   },
+   {
+    "k": "node/14027232150",
+    "n": "Bücherschrank",
+    "pl": "Orlen",
+    "lat": 50.18134,
+    "lon": 8.18765
+   },
+   {
+    "k": "node/14028085973",
+    "n": "Bücherschrank",
+    "pl": "Neuhof",
+    "lat": 50.17056,
+    "lon": 8.20849
+   },
+   {
+    "k": "node/14028262102",
+    "n": "Bücherschrank",
+    "pl": "Breitenbach",
+    "lat": 49.43302,
+    "lon": 7.26846
+   },
+   {
+    "k": "node/14029087435",
+    "n": "Bücherschrank",
+    "pl": "Neuhausen auf den Fildern",
+    "lat": 48.68507,
+    "lon": 9.27973
+   },
+   {
+    "k": "node/14029205713",
+    "n": "Bücherschrank",
+    "pl": "Wuhlgarten",
+    "lat": 52.51751,
+    "lon": 13.58236
+   },
+   {
+    "k": "node/14030754140",
+    "n": "Bücherschrank",
+    "pl": "Dinkelscherben",
+    "lat": 48.35213,
+    "lon": 10.59052
+   },
+   {
+    "k": "node/14031140710",
+    "n": "Bücherschrank",
+    "pl": "Weinbach",
+    "lat": 50.4383,
+    "lon": 8.29216
+   },
+   {
+    "k": "node/14032196460",
+    "n": "Bücherschrank",
+    "pl": "Garlstedt",
+    "lat": 53.28025,
+    "lon": 8.70203
+   },
+   {
+    "k": "node/14039485302",
+    "n": "Bücherschrank",
+    "pl": "Moosthenning",
+    "lat": 48.6768,
+    "lon": 12.49562
+   },
+   {
+    "k": "node/14040043957",
+    "n": "Bücherschrank",
+    "pl": "Massenheim",
+    "lat": 50.19072,
+    "lon": 8.72161
+   },
+   {
+    "k": "node/14040082113",
+    "n": "Bücherschrank",
+    "pl": "Neuss",
+    "lat": 51.19929,
+    "lon": 6.70584
+   },
+   {
+    "k": "node/14040269345",
+    "n": "Bücherschrank Butzbach",
+    "pl": "Butzbach",
+    "lat": 50.43532,
+    "lon": 8.67035
+   },
+   {
+    "k": "node/14041065207",
+    "n": "Bücherschrank",
+    "pl": "Schillig",
+    "lat": 53.7029,
+    "lon": 8.02356
+   },
+   {
+    "k": "node/14041561896",
+    "n": "Bücherschrank",
+    "pl": "Sankt Goar",
+    "lat": 50.15176,
+    "lon": 7.71283
+   },
+   {
+    "k": "node/14041940449",
+    "n": "Bücherschrank",
+    "pl": "Blasewitz, Dresden",
+    "lat": 51.05393,
+    "lon": 13.80352
+   },
+   {
+    "k": "node/14042270177",
+    "n": "Bücherschrank",
+    "pl": "Bargen",
+    "lat": 47.88231,
+    "lon": 8.76526
+   },
+   {
+    "k": "node/14045512299",
+    "n": "Bücherschrank im Rathaus",
+    "pl": "Nordwalde",
+    "lat": 52.08444,
+    "lon": 7.47992
+   },
+   {
+    "k": "node/14045736179",
+    "n": "Bücherschrank",
+    "pl": "Jungfernkopf",
+    "lat": 51.34486,
+    "lon": 9.45642
+   },
+   {
+    "k": "node/14046213372",
+    "n": "Bücherschrank",
+    "pl": "Windelsbleiche, Bielefeld",
+    "lat": 51.96207,
+    "lon": 8.51978
+   },
+   {
+    "k": "node/14048181498",
+    "n": "Bücherschrank",
+    "pl": "Kubach",
+    "lat": 50.47268,
+    "lon": 8.30196
+   },
+   {
+    "k": "node/14048233179",
+    "n": "Bücherschrank",
+    "pl": "Glambeck",
+    "lat": 52.93503,
+    "lon": 13.07152
+   },
+   {
+    "k": "node/14048309743",
+    "n": "Bücherschrank Emmelshausen",
+    "pl": "Emmelshausen",
+    "lat": 50.15553,
+    "lon": 7.55656
+   },
+   {
+    "k": "node/14049785630",
+    "n": "Bücherschrank",
+    "pl": "Groß Niendorf",
+    "lat": 53.84551,
+    "lon": 10.24518
+   },
+   {
+    "k": "node/14051820551",
+    "n": "Bücherschrank",
+    "pl": "Alsterkamp, Hamburg",
+    "lat": 53.61678,
+    "lon": 10.00953
+   },
+   {
+    "k": "node/14051912328",
+    "n": "Offener Bücherschrank",
+    "pl": "Knittlingen",
+    "lat": 49.02412,
+    "lon": 8.75969
+   },
+   {
+    "k": "node/14053335411",
+    "n": "Bücherschrank",
+    "pl": "Drögenbostel",
+    "lat": 53.01782,
+    "lon": 9.66037
+   },
+   {
+    "k": "node/14055045922",
+    "n": "Bücherkiste",
+    "pl": "Assenheim",
+    "lat": 50.29357,
+    "lon": 8.80982
+   },
+   {
+    "k": "node/14055590013",
+    "n": "Bücherschrank",
+    "pl": "Benhausen",
+    "lat": 51.73966,
+    "lon": 8.8251
+   },
+   {
+    "k": "node/14057118211",
+    "n": "Bücherschrank",
+    "pl": "Loge",
+    "lat": 52.95932,
+    "lon": 11.18408
+   },
+   {
+    "k": "node/14058044614",
+    "n": "Bücherschrank",
+    "pl": "Edesheim",
+    "lat": 49.26016,
+    "lon": 8.13021
+   },
+   {
+    "k": "node/14062528717",
+    "n": "Bücherschrank",
+    "pl": "Braunsfeld, Köln",
+    "lat": 50.93593,
+    "lon": 6.89847
+   },
+   {
+    "k": "node/14063513206",
+    "n": "Bücherschrank Alt-Müggelheim",
+    "pl": "Müggelheim , Bezirk Treptow-Köpenick",
+    "lat": 52.41187,
+    "lon": 13.66271
+   },
+   {
+    "k": "node/14063731817",
+    "n": "Bücherschrank Hagen-Gellenbeck",
+    "pl": "Hagen am Teutoburger Wald, Gemeindeteil Gellenbeck",
+    "lat": 52.20017,
+    "lon": 7.93924
+   },
+   {
+    "k": "node/14064232913",
+    "n": "Bücherschrank",
+    "pl": "Buhlendorf",
+    "lat": 52.03133,
+    "lon": 12.04054
+   },
+   {
+    "k": "node/14065098563",
+    "n": "Bücherschrank",
+    "pl": "Sebnitz",
+    "lat": 50.97223,
+    "lon": 14.27311
+   },
+   {
+    "k": "node/14065138917",
+    "n": "Bücherschrank",
+    "pl": "Wilhelmshöhe, Kassel",
+    "lat": 51.31175,
+    "lon": 9.42028
+   },
+   {
+    "k": "node/14066061152",
+    "n": "Bücherschrank",
+    "pl": "Berg",
+    "lat": 47.67767,
+    "lon": 9.82672
+   },
+   {
+    "k": "node/14067095946",
+    "n": "Bücherschrank",
+    "pl": "Esthal",
+    "lat": 49.37759,
+    "lon": 7.9853
+   },
+   {
+    "k": "node/14067523536",
+    "n": "Bücherschrank",
+    "pl": "Christophstal",
+    "lat": 48.45833,
+    "lon": 8.37356
+   },
+   {
+    "k": "node/14067561402",
+    "n": "Bücherschrank Seelze-Letter",
+    "pl": "Seelze-Letter",
+    "lat": 52.39787,
+    "lon": 9.63968
+   },
+   {
+    "k": "node/14067987249",
+    "n": "Bücherschrank",
+    "pl": "Ebenhausen",
+    "lat": 47.98287,
+    "lon": 11.45666
+   },
+   {
+    "k": "node/14070017413",
+    "n": "Bücherschrank",
+    "pl": "Biebernheim",
+    "lat": 50.14691,
+    "lon": 7.70841
+   },
+   {
+    "k": "node/14070885307",
+    "n": "Bücherschrank",
+    "pl": "Arfeld",
+    "lat": 51.01415,
+    "lon": 8.4397
+   },
+   {
+    "k": "node/14074705659",
+    "n": "Bücherschrank",
+    "pl": "Beuel-Mitte, Bonn",
+    "lat": 50.73715,
+    "lon": 7.1174
+   },
+   {
+    "k": "node/14076756266",
+    "n": "Bücherschrank",
+    "pl": "Dörrenbach",
+    "lat": 49.08986,
+    "lon": 7.96577
+   },
+   {
+    "k": "node/14077351900",
+    "n": "Bücherschrank",
+    "pl": "Grafenau",
+    "lat": 48.71421,
+    "lon": 8.90743
+   },
+   {
+    "k": "node/14079979538",
+    "n": "Bücherschrank",
+    "pl": "Kempten, Rüdesheim",
+    "lat": 49.96594,
+    "lon": 7.93847
+   },
+   {
+    "k": "node/14081829190",
+    "n": "Wietsoundjer Lezetimpe",
+    "pl": "Wittensand",
+    "lat": 53.13774,
+    "lon": 7.65406
+   },
+   {
+    "k": "node/14081913010",
+    "n": "Die 24/7 Kühlschrankbücherei",
+    "pl": "Hausen an der Fils",
+    "lat": 48.60607,
+    "lon": 9.76376
+   },
+   {
+    "k": "node/14083700053",
+    "n": "Bücherschrank",
+    "pl": "Probstzella",
+    "lat": 50.53112,
+    "lon": 11.38083
+   },
+   {
+    "k": "node/14085829145",
+    "n": "Bücherschrank",
+    "pl": "Göllsdorf",
+    "lat": 48.16337,
+    "lon": 8.65831
+   },
+   {
+    "k": "node/14087771155",
+    "n": "Bücherschrank",
+    "pl": "Mascherode",
+    "lat": 52.22359,
+    "lon": 10.56941
+   },
+   {
+    "k": "node/14090260850",
+    "n": "Bücherschrank",
+    "pl": "Sonneberg",
+    "lat": 50.35918,
+    "lon": 11.17289
+   },
+   {
+    "k": "node/14090556501",
+    "n": "Bücherschrank",
+    "pl": "Falkenstein",
+    "lat": 49.60756,
+    "lon": 7.87451
+   },
+   {
+    "k": "node/14092130764",
+    "n": "Bücherschrank",
+    "pl": "Rotenburg an der Fulda",
+    "lat": 50.99623,
+    "lon": 9.72575
+   },
+   {
+    "k": "node/14092898633",
+    "n": "Bücherschrank",
+    "pl": "Äußere Neustadt, Dresden",
+    "lat": 51.07531,
+    "lon": 13.75335
+   },
+   {
+    "k": "node/14092926866",
+    "n": "Bücherschrank",
+    "pl": "Eltershofen",
+    "lat": 49.13959,
+    "lon": 9.76378
+   },
+   {
+    "k": "node/14094056198",
+    "n": "Bücherschrank",
+    "pl": "Dobbin",
+    "lat": 53.61593,
+    "lon": 12.32697
+   },
+   {
+    "k": "node/14094229477",
+    "n": "Bücherschrank",
+    "pl": "Salzböden",
+    "lat": 50.68315,
+    "lon": 8.68405
+   },
+   {
+    "k": "node/14094620766",
+    "n": "Bücherschrank",
+    "pl": "Saalenstein",
+    "lat": 50.35553,
+    "lon": 11.85627
+   },
+   {
+    "k": "node/14094977765",
+    "n": "Bücherschrank",
+    "pl": "Plänterwald, Berlin",
+    "lat": 52.48053,
+    "lon": 13.47863
+   },
+   {
+    "k": "node/14096183661",
+    "n": "Bücherschrank",
+    "pl": "Kollmar",
+    "lat": 53.72973,
+    "lon": 9.47555
+   },
+   {
+    "k": "node/14096836301",
+    "n": "Bücherschrank",
+    "pl": "Sieglitzhof",
+    "lat": 49.6084,
+    "lon": 11.03379
+   },
+   {
+    "k": "node/14098404081",
+    "n": "Bücherschrank",
+    "pl": "Westerhorn",
+    "lat": 53.85532,
+    "lon": 9.67557
+   },
+   {
+    "k": "node/14098746373",
+    "n": "Bücherschrank",
+    "pl": "Neudörfel",
+    "lat": 50.85985,
+    "lon": 13.81486
+   },
+   {
+    "k": "node/14100422668",
+    "n": "Bücherschrank",
+    "pl": "Eischleben",
+    "lat": 50.88785,
+    "lon": 10.98954
+   },
+   {
+    "k": "node/14100505704",
+    "n": "Bücherschrank",
+    "pl": "Ottersleben",
+    "lat": 52.08989,
+    "lon": 11.57301
+   },
+   {
+    "k": "node/14100926878",
+    "n": "Bücherschrank",
+    "pl": "Großprüfening",
+    "lat": 49.00903,
+    "lon": 12.04509
+   },
+   {
+    "k": "node/14101766564",
+    "n": "Bücherschrank",
+    "pl": "Etzen",
+    "lat": 53.12563,
+    "lon": 10.19086
+   },
+   {
+    "k": "node/14102740941",
+    "n": "Bücherschrank",
+    "pl": "Hof",
+    "lat": 48.50786,
+    "lon": 8.37041
+   },
+   {
+    "k": "node/14103572319",
+    "n": "Guntersdorfer Bücherschrank",
+    "pl": "Guntersdorf",
+    "lat": 50.64976,
+    "lon": 8.24421
+   },
+   {
+    "k": "node/14105653480",
+    "n": "Bücherschrank",
+    "pl": "Albertshausen",
+    "lat": 51.11527,
+    "lon": 9.05758
+   },
+   {
+    "k": "node/14107512036",
+    "n": "Bücherschrank",
+    "pl": "Bechstedt-Wagd",
+    "lat": 50.90603,
+    "lon": 11.06774
+   },
+   {
+    "k": "node/14108308147",
+    "n": "Bücherschrank",
+    "pl": "Glashofen",
+    "lat": 49.62333,
+    "lon": 9.36536
+   },
+   {
+    "k": "node/14109118601",
+    "n": "Bücherschrank",
+    "pl": "Beiertheim, Karlsruhe",
+    "lat": 48.98852,
+    "lon": 8.37181
+   },
+   {
+    "k": "node/14109564123",
+    "n": "Bücherschrank",
+    "pl": "Pillkamp",
+    "lat": 53.25337,
+    "lon": 7.52761
+   },
+   {
+    "k": "node/14109568785",
+    "n": "Tauschschrank Findus",
+    "pl": "Rummelsburg, Berlin",
+    "lat": 52.50309,
+    "lon": 13.49439
+   },
+   {
+    "k": "node/14110517194",
+    "n": "Kinder-Bücherbox",
+    "pl": "Merkenich, Leverkusen",
+    "lat": 51.02685,
+    "lon": 6.95885
+   },
+   {
+    "k": "node/14110607450",
+    "n": "Eselsohr",
+    "pl": "Niehl, Leverkusen",
+    "lat": 50.98973,
+    "lon": 6.96148
+   },
+   {
+    "k": "node/14112035419",
+    "n": "Bücherschrank",
+    "pl": "Geldersheim",
+    "lat": 50.04179,
+    "lon": 10.15616
+   },
+   {
+    "k": "node/14112136615",
+    "n": "Bücherschrank",
+    "pl": "Karlshorst, Berlin",
+    "lat": 52.48748,
+    "lon": 13.52997
+   },
+   {
+    "k": "node/14112233255",
+    "n": "Nortorfer Bücherbox",
+    "pl": "Rumfleth",
+    "lat": 53.92759,
+    "lon": 9.35982
+   },
+   {
+    "k": "node/14113640810",
+    "n": "Bücherschrank",
+    "pl": "Gartenstadt",
+    "lat": 54.09656,
+    "lon": 9.96985
+   },
+   {
+    "k": "node/14114097449",
+    "n": "Bücherschrank",
+    "pl": "Meyhen",
+    "lat": 51.24703,
+    "lon": 12.17558
+   },
+   {
+    "k": "node/14114351802",
+    "n": "Bücherschrank",
+    "pl": "Nellingen auf den Fildern",
+    "lat": 48.71945,
+    "lon": 9.29255
+   },
+   {
+    "k": "node/14115935434",
+    "n": "Bücherschrank",
+    "pl": "Nordshausen, Baunatal",
+    "lat": 51.27996,
+    "lon": 9.43337
+   },
+   {
+    "k": "node/14115937248",
+    "n": "Bücherschrank",
+    "pl": "Windbergen",
+    "lat": 54.04658,
+    "lon": 9.1186
+   },
+   {
+    "k": "node/14116045964",
+    "n": "Bücherschrank",
+    "pl": "Burweg",
+    "lat": 53.62575,
+    "lon": 9.27302
+   },
+   {
+    "k": "node/14118177482",
+    "n": "Bücherschrank",
+    "pl": "Steigerthal",
+    "lat": 51.52027,
+    "lon": 10.86944
+   },
+   {
+    "k": "node/14119882311",
+    "n": "Bücherschrank",
+    "pl": "Steinbach-Hallenberg",
+    "lat": 50.70197,
+    "lon": 10.56882
+   },
+   {
+    "k": "node/14122640379",
+    "n": "Bücherschrank",
+    "pl": "Wittenberg",
+    "lat": 51.8652,
+    "lon": 12.64911
+   },
+   {
+    "k": "node/14123796078",
+    "n": "Bücherschrank",
+    "pl": "Bömenzien",
+    "lat": 52.99102,
+    "lon": 11.54547
+   },
+   {
+    "k": "node/14125091514",
+    "n": "Bücherschrank",
+    "pl": "Weiß",
+    "lat": 50.87391,
+    "lon": 7.03128
+   },
+   {
+    "k": "node/14125364503",
+    "n": "Bücherschrank",
+    "pl": "Eschede",
+    "lat": 52.73372,
+    "lon": 10.23359
+   },
+   {
+    "k": "node/14125415801",
+    "n": "Bücherschrank",
+    "pl": "Sankt Aldegund",
+    "lat": 50.08218,
+    "lon": 7.13072
+   },
+   {
+    "k": "node/14128758450",
+    "n": "Bücherschrank",
+    "pl": "Bornum",
+    "lat": 51.97628,
+    "lon": 10.13751
+   },
+   {
+    "k": "node/14128960839",
+    "n": "Bücherschrank",
+    "pl": "Mehle",
+    "lat": 52.11516,
+    "lon": 9.69468
+   },
+   {
+    "k": "node/14129321184",
+    "n": "Bücherschrank Laer",
+    "pl": "Laer",
+    "lat": 52.05544,
+    "lon": 7.36012
+   },
+   {
+    "k": "node/14131044585",
+    "n": "Bücherschrank",
+    "pl": "Höringhausen",
+    "lat": 51.27623,
+    "lon": 8.98646
+   },
+   {
+    "k": "node/14131122916",
+    "n": "Bücherschrank",
+    "pl": "Steilshoop, Hamburg",
+    "lat": 53.61227,
+    "lon": 10.06454
+   },
+   {
+    "k": "node/14131844463",
+    "n": "Bücherschrank",
+    "pl": "Gundershofen",
+    "lat": 48.37615,
+    "lon": 9.60813
+   },
+   {
+    "k": "node/14132840150",
+    "n": "Bücherschrank",
+    "pl": "Braunsdorf",
+    "lat": 50.88022,
+    "lon": 13.01207
+   },
+   {
+    "k": "node/14133061769",
+    "n": "Bücherschrank",
+    "pl": "Egstedt",
+    "lat": 50.91742,
+    "lon": 11.05555
+   },
+   {
+    "k": "node/14133508401",
+    "n": "Bücherschrank",
+    "pl": "Oberreichenbach",
+    "lat": 50.85761,
+    "lon": 13.24371
+   },
+   {
+    "k": "node/14133696898",
+    "n": "Bücherschrank",
+    "pl": "Göttingen",
+    "lat": 51.53213,
+    "lon": 9.91959
+   },
+   {
+    "k": "node/14133909966",
+    "n": "Bücherschrank",
+    "pl": "Sondernach",
+    "lat": 48.36767,
+    "lon": 9.6203
+   },
+   {
+    "k": "node/14134634946",
+    "n": "Bücherschrank",
+    "pl": "Luit",
+    "lat": 51.38695,
+    "lon": 6.55426
+   },
+   {
+    "k": "node/14134847819",
+    "n": "Bücherschrank",
+    "pl": "Neuendorf, Vallendar",
+    "lat": 50.37702,
+    "lon": 7.6104
+   },
+   {
+    "k": "node/14135016526",
+    "n": "Bücherschrank",
+    "pl": "Adelberg",
+    "lat": 48.7623,
+    "lon": 9.59992
+   },
+   {
+    "k": "node/14135838750",
+    "n": "Bücherzelle Fulda",
+    "pl": "Fulda-Zentrum",
+    "lat": 50.55173,
+    "lon": 9.67884
+   },
+   {
+    "k": "node/14136364661",
+    "n": "Puchheimer Bücherschrank",
+    "pl": "Puchheim",
+    "lat": 48.17342,
+    "lon": 11.35528
+   },
+   {
+    "k": "node/14136424757",
+    "n": "Bücherschrank",
+    "pl": "Friedrichshain, Berlin",
+    "lat": 52.51227,
+    "lon": 13.44338
+   },
+   {
+    "k": "node/14136469224",
+    "n": "Bücherschrank",
+    "pl": "Morscheid",
+    "lat": 49.73304,
+    "lon": 6.75158
+   },
+   {
+    "k": "node/14138367059",
+    "n": "Bücherschrank",
+    "pl": "Dorenkamp, Rheine",
+    "lat": 52.26996,
+    "lon": 7.43167
+   },
+   {
+    "k": "node/14140279055",
+    "n": "Bücherschrank",
+    "pl": "Obersuhl",
+    "lat": 50.95011,
+    "lon": 10.02773
+   },
+   {
+    "k": "node/14140282141",
+    "n": "Bücherschrank",
+    "pl": "Werningsleben",
+    "lat": 50.88797,
+    "lon": 11.06019
+   },
+   {
+    "k": "node/14143285641",
+    "n": "Buchhaltestelle",
+    "pl": "Griebo",
+    "lat": 51.88162,
+    "lon": 12.50761
+   },
+   {
+    "k": "node/14144307602",
+    "n": "Büchertauschregal Zorneding",
+    "pl": "Zorneding",
+    "lat": 48.08708,
+    "lon": 11.83093
+   },
+   {
+    "k": "node/14148306634",
+    "n": "Bücherschrank",
+    "pl": "Gelting",
+    "lat": 47.89374,
+    "lon": 11.42289
+   },
+   {
+    "k": "node/14151279293",
+    "n": "Bücherschrank",
+    "pl": "Grimlinghauserbrücke",
+    "lat": 51.1908,
+    "lon": 6.70452
+   },
+   {
+    "k": "node/14152325273",
+    "n": "Gesobau Bücherbox",
+    "pl": "Wedding, Berlin",
+    "lat": 52.55657,
+    "lon": 13.35879
+   },
+   {
+    "k": "node/14155710666",
+    "n": "Bücherschrank",
+    "pl": "Lankwitz, Berlin",
+    "lat": 52.4298,
+    "lon": 13.35684
+   },
+   {
+    "k": "node/14156206023",
+    "n": "Bücherschrank",
+    "pl": "Nordweststadt, Karlsruhe",
+    "lat": 49.02549,
+    "lon": 8.35999
+   },
+   {
+    "k": "node/14157264050",
+    "n": "Bücherschrank Kirchdorf bei Sulingen",
+    "pl": "Kirchdorf (bei Sulingen)",
+    "lat": 52.59684,
+    "lon": 8.8336
+   },
+   {
+    "k": "node/14157481796",
+    "n": "Bücherschrank",
+    "pl": "Alkersleben",
+    "lat": 50.84611,
+    "lon": 11.04235
+   },
+   {
+    "k": "node/14157864279",
+    "n": "Bücherschrank",
+    "pl": "Crengeldanz, Witten",
+    "lat": 51.44776,
+    "lon": 7.32104
+   },
+   {
+    "k": "node/14158086102",
+    "n": "Bücherschrank",
+    "pl": "Gunzenhausen",
+    "lat": 49.11506,
+    "lon": 10.75506
+   },
+   {
+    "k": "node/14159449713",
+    "n": "Bücherschrank",
+    "pl": "Kirchberg",
+    "lat": 50.62313,
+    "lon": 12.52405
+   },
+   {
+    "k": "node/14160258393",
+    "n": "Bücherschrank",
+    "pl": "Wiederau",
+    "lat": 51.1925,
+    "lon": 12.28497
+   },
+   {
+    "k": "node/14162177347",
+    "n": "Bücherschrank",
+    "pl": "Töpchin",
+    "lat": 52.17049,
+    "lon": 13.57737
+   },
+   {
+    "k": "node/14165086339",
+    "n": "Bücherschrank",
+    "pl": "Barnstedt",
+    "lat": 53.13522,
+    "lon": 10.37275
+   },
+   {
+    "k": "node/14166591143",
+    "n": "Bücherschrank",
+    "pl": "Steißlingen",
+    "lat": 47.79813,
+    "lon": 8.92599
+   },
+   {
+    "k": "node/14166591209",
+    "n": "Schmöker Eckle Am Promenadenweg",
+    "pl": "Beuren an der Aach",
+    "lat": 47.80005,
+    "lon": 8.87672
+   },
+   {
+    "k": "node/14167019987",
+    "n": "Bücherschrank",
+    "pl": "Herborn",
+    "lat": 50.6804,
+    "lon": 8.30229
+   },
+   {
+    "k": "node/14167640606",
+    "n": "Bücherschrank",
+    "pl": "Meitze",
+    "lat": 52.56615,
+    "lon": 9.76458
+   },
+   {
+    "k": "node/14167701586",
+    "n": "Bücherschrank",
+    "pl": "Groß Hehlen",
+    "lat": 52.65638,
+    "lon": 10.06141
+   },
+   {
+    "k": "node/14169937774",
+    "n": "Bücherschrank",
+    "pl": "Werlte",
+    "lat": 52.85175,
+    "lon": 7.67313
+   },
+   {
+    "k": "node/14169937775",
+    "n": "Bücherschrank",
+    "pl": "Werlte",
+    "lat": 52.85034,
+    "lon": 7.67535
+   },
+   {
+    "k": "node/14170107236",
+    "n": "Bücherschrank",
+    "pl": "Ottersheim",
+    "lat": 49.62323,
+    "lon": 8.10894
+   },
+   {
+    "k": "node/14170107237",
+    "n": "Bücherschrank",
+    "pl": "Immesheim",
+    "lat": 49.63779,
+    "lon": 8.10352
+   },
+   {
+    "k": "node/14170205471",
+    "n": "Bücherschrank",
+    "pl": "Wassermungenau",
+    "lat": 49.21785,
+    "lon": 10.8857
+   },
+   {
+    "k": "node/14173507845",
+    "n": "Büchertauschregal",
+    "pl": "Bach",
+    "lat": 47.84669,
+    "lon": 12.34856
+   },
+   {
+    "k": "node/14174866021",
+    "n": "Bücherschrank",
+    "pl": "Herbram",
+    "lat": 51.67169,
+    "lon": 8.91831
+   },
+   {
+    "k": "node/14175339792",
+    "n": "Bücherschrank",
+    "pl": "Orsbach",
+    "lat": 50.79905,
+    "lon": 5.99631
+   },
+   {
+    "k": "node/14175444235",
+    "n": "Bücherschrank",
+    "pl": "Neuaubing, Gräfelfing",
+    "lat": 48.14419,
+    "lon": 11.41733
+   },
+   {
+    "k": "node/14175526842",
+    "n": "Bücherschrank",
+    "pl": "Niederseelbach",
+    "lat": 50.17799,
+    "lon": 8.2848
+   },
+   {
+    "k": "node/14177954258",
+    "n": "Bücherschrank",
+    "pl": "Schwalbach am Taunus",
+    "lat": 50.14796,
+    "lon": 8.53439
+   },
+   {
+    "k": "node/14178546413",
+    "n": "Bücherbörse",
+    "pl": "Buchenbühl, Heroldsberg",
+    "lat": 49.5029,
+    "lon": 11.11066
+   },
+   {
+    "k": "node/14178612901",
+    "n": "Bücherschrank",
+    "pl": "Trautskirchen",
+    "lat": 49.45649,
+    "lon": 10.59453
+   },
+   {
+    "k": "node/14180090899",
+    "n": "Bücherschrank",
+    "pl": "Schluchsee",
+    "lat": 47.81689,
+    "lon": 8.17717
+   },
+   {
+    "k": "node/14181197910",
+    "n": "Bücherschrank",
+    "pl": "Tiengen",
+    "lat": 47.63878,
+    "lon": 8.27664
+   },
+   {
+    "k": "node/14181640947",
+    "n": "Bücherschrank",
+    "pl": "Neuwarmbüchen",
+    "lat": 52.4654,
+    "lon": 9.89164
+   },
+   {
+    "k": "node/14182730515",
+    "n": "Bücherschrank",
+    "pl": "Niederlehme",
+    "lat": 52.32692,
+    "lon": 13.64475
+   },
+   {
+    "k": "node/14189480500",
+    "n": "Bücherschrank",
+    "pl": "Dom Pedro, München",
+    "lat": 48.15787,
+    "lon": 11.5308
+   },
+   {
+    "k": "node/14191197072",
+    "n": "Bücherschrank",
+    "pl": "Fürth",
+    "lat": 49.46729,
+    "lon": 10.99163
+   },
+   {
+    "k": "node/14191823369",
+    "n": "Bücherschrank",
+    "pl": "Rudisleben",
+    "lat": 50.85959,
+    "lon": 10.97112
+   },
+   {
+    "k": "node/14193429182",
+    "n": "Bücherschrank",
+    "pl": "Schillingstadt",
+    "lat": 49.45973,
+    "lon": 9.57484
+   },
+   {
+    "k": "node/14196287159",
+    "n": "Bücherschrank",
+    "pl": "Pegnitz",
+    "lat": 49.75669,
+    "lon": 11.54718
+   },
+   {
+    "k": "node/14196516125",
+    "n": "Bücherschrank",
+    "pl": "Etzelwang",
+    "lat": 49.52662,
+    "lon": 11.5849
+   },
+   {
+    "k": "node/14197735909",
+    "n": "Bücherschrank",
+    "pl": "Kaunitz",
+    "lat": 51.85708,
+    "lon": 8.56417
+   },
+   {
+    "k": "node/14200533388",
+    "n": "Bücherschrank",
+    "pl": "Hockweiler",
+    "lat": 49.70148,
+    "lon": 6.69118
+   },
+   {
+    "k": "node/14201096631",
+    "n": "Bücherschrank",
+    "pl": "Hausen, Butzbach",
+    "lat": 50.42163,
+    "lon": 8.62518
+   },
+   {
+    "k": "node/14201284360",
+    "n": "Bücherschrank",
+    "pl": "Prieschka",
+    "lat": 51.47817,
+    "lon": 13.42201
+   },
+   {
+    "k": "node/14201384976",
+    "n": "Bücherschrank",
+    "pl": "Winterhude, Hamburg",
+    "lat": 53.58884,
+    "lon": 10.01077
+   },
+   {
+    "k": "node/14202314201",
+    "n": "Bücherschrank vor dem Bürgerbüro Konz",
+    "pl": "Konz",
+    "lat": 49.69785,
+    "lon": 6.57322
+   },
+   {
+    "k": "node/14204036048",
+    "n": "Bücherschrank",
+    "pl": "Tröbsdorf",
+    "lat": 50.98343,
+    "lon": 11.2819
+   },
+   {
+    "k": "node/14204593133",
+    "n": "Bücherschrank",
+    "pl": "Üfingen",
+    "lat": 52.20069,
+    "lon": 10.40982
+   },
+   {
+    "k": "node/14204754439",
+    "n": "Bücherschrank",
+    "pl": "Kirchweyhe",
+    "lat": 52.9915,
+    "lon": 8.86568
+   },
+   {
+    "k": "node/14205979306",
+    "n": "Bücherschrank",
+    "pl": "Rodheim",
+    "lat": 50.61458,
+    "lon": 8.60557
+   },
+   {
+    "k": "node/14206616189",
+    "n": "Bücherschrank",
+    "pl": "Baienfurt",
+    "lat": 47.82723,
+    "lon": 9.65097
+   },
+   {
+    "k": "node/14207373124",
+    "n": "Bücherschrank",
+    "pl": "Birkengang",
+    "lat": 50.78065,
+    "lon": 6.22854
+   },
+   {
+    "k": "node/14214178811",
+    "n": "Bücherschrank",
+    "pl": "Schobüll",
+    "lat": 54.50902,
+    "lon": 9.00409
+   },
+   {
+    "k": "node/14214547407",
+    "n": "Bücherschrank",
+    "pl": "Gudenhagen",
+    "lat": 51.37218,
+    "lon": 8.58557
+   },
+   {
+    "k": "node/14218595710",
+    "n": "Bökerschap",
+    "pl": "Rabenkirchen-Faulück",
+    "lat": 54.63571,
+    "lon": 9.87298
+   },
+   {
+    "k": "node/14221632521",
+    "n": "Bücherschrank",
+    "pl": "Bosen",
+    "lat": 49.57182,
+    "lon": 7.05435
+   },
+   {
+    "k": "node/14222350483",
+    "n": "Bücherschrank",
+    "pl": "Straupitz",
+    "lat": 51.91184,
+    "lon": 14.1197
+   },
+   {
+    "k": "node/14224487453",
+    "n": "Anselfinger Bücherschrank",
+    "pl": "Anselfingen",
+    "lat": 47.84493,
+    "lon": 8.76025
+   },
+   {
+    "k": "node/14224662472",
+    "n": "Naußlitzer Bücherzelle",
+    "pl": "Naußlitz",
+    "lat": 51.03468,
+    "lon": 13.68667
+   },
+   {
+    "k": "node/14224909600",
+    "n": "Bücherschrank",
+    "pl": "Drakenburg",
+    "lat": 52.68773,
+    "lon": 9.21894
+   },
+   {
+    "k": "node/14225007810",
+    "n": "Bücherschrank",
+    "pl": "Paschel",
+    "lat": 49.63888,
+    "lon": 6.68888
+   },
+   {
+    "k": "node/14225009575",
+    "n": "Bücherschrank",
+    "pl": "Neu Frankenfelde",
+    "lat": 52.10113,
+    "lon": 13.12529
+   },
+   {
+    "k": "node/14225052123",
+    "n": "Bücherschrank",
+    "pl": "Erichshagen",
+    "lat": 52.66233,
+    "lon": 9.23557
+   },
+   {
+    "k": "node/14230152172",
+    "n": "Bücherschrank",
+    "pl": "Köppern",
+    "lat": 50.27424,
+    "lon": 8.64668
+   },
+   {
+    "k": "node/14231625153",
+    "n": "Bücherschrank",
+    "pl": "Wiesneck",
+    "lat": 47.96543,
+    "lon": 7.99617
+   },
+   {
+    "k": "node/14232154143",
+    "n": "Bücherschrank",
+    "pl": "Rauchfangswerder, Wildau",
+    "lat": 52.34755,
+    "lon": 13.64559
+   },
+   {
+    "k": "node/14232307384",
+    "n": "Bücherschrank",
+    "pl": "Grün",
+    "lat": 50.03355,
+    "lon": 10.24793
+   },
+   {
+    "k": "node/14232821283",
+    "n": "Bücherschrank",
+    "pl": "Erlenbach",
+    "lat": 49.38492,
+    "lon": 9.55076
+   },
+   {
+    "k": "node/14233839397",
+    "n": "Bücherschrank",
+    "pl": "Alstätte",
+    "lat": 52.12721,
+    "lon": 6.91645
+   },
+   {
+    "k": "node/14234882050",
+    "n": "Bücherschrank",
+    "pl": "Zimmern",
+    "lat": 48.81286,
+    "lon": 9.87448
+   },
+   {
+    "k": "node/14239874181",
+    "n": "Bücherschrank",
+    "pl": "Nidderau",
+    "lat": 50.2286,
+    "lon": 8.87072
+   },
+   {
+    "k": "node/14240533801",
+    "n": "Bücherschrank",
+    "pl": "Uffeln",
+    "lat": 52.1773,
+    "lon": 8.86756
+   },
+   {
+    "k": "node/14240545610",
+    "n": "Bücherschrank",
+    "pl": "Neckarhausen",
+    "lat": 48.61855,
+    "lon": 9.30858
+   },
+   {
+    "k": "node/14241815060",
+    "n": "Bücherschrank",
+    "pl": "Pfaffenhofen an der Ilm",
+    "lat": 48.52921,
+    "lon": 11.50513
+   },
+   {
+    "k": "node/14242435099",
+    "n": "Bücherschrank",
+    "pl": "Oberlörick, Meerbusch",
+    "lat": 51.24141,
+    "lon": 6.7279
+   },
+   {
+    "k": "node/14246170587",
+    "n": "Bücherschrank",
+    "pl": "Messinghausen",
+    "lat": 51.39307,
+    "lon": 8.67484
+   },
+   {
+    "k": "node/14246305985",
+    "n": "Hin & Weg",
+    "pl": "Niederschönhausen, Berlin",
+    "lat": 52.58158,
+    "lon": 13.39798
+   },
+   {
+    "k": "node/14248505496",
+    "n": "Bücherschrank",
+    "pl": "Ovelgönne, Hamburg",
+    "lat": 53.54964,
+    "lon": 9.89845
+   },
+   {
+    "k": "node/14248571791",
+    "n": "Bücherschrank",
+    "pl": "Werther (Westf.)",
+    "lat": 52.07375,
+    "lon": 8.41466
+   },
+   {
+    "k": "node/14249001187",
+    "n": "Bücherschrank",
+    "pl": "Dörrenbach",
+    "lat": 49.09067,
+    "lon": 7.9617
+   },
+   {
+    "k": "node/14252971153",
+    "n": "Bücherschrank",
+    "pl": "Iserlohn",
+    "lat": 51.37692,
+    "lon": 7.71239
+   },
+   {
+    "k": "node/14253146464",
+    "n": "Bücherschrank",
+    "pl": "Oderding",
+    "lat": 47.81982,
+    "lon": 11.11185
+   },
+   {
+    "k": "node/14255865101",
+    "n": "Bücherschrank",
+    "pl": "Uhlenhorst",
+    "lat": 52.46556,
+    "lon": 13.57525
+   },
+   {
+    "k": "node/14256305243",
+    "n": "Bücherschrank",
+    "pl": "Riedböhringen",
+    "lat": 47.86827,
+    "lon": 8.53756
+   },
+   {
+    "k": "node/14256501930",
+    "n": "Bücherschrank",
+    "pl": "Wehnserhorst",
+    "lat": 52.42946,
+    "lon": 10.26672
+   },
+   {
+    "k": "node/14257715401",
+    "n": "Tauschregal Paulinenplatz",
+    "pl": "St. Pauli, Hamburg",
+    "lat": 53.55484,
+    "lon": 9.9629
+   },
+   {
+    "k": "node/14258358460",
+    "n": "Bücherschrank",
+    "pl": "Dickschied",
+    "lat": 50.12327,
+    "lon": 7.94312
+   },
+   {
+    "k": "node/14258980979",
+    "n": "Bücherschrank",
+    "pl": "Meschede",
+    "lat": 51.34516,
+    "lon": 8.28854
+   },
+   {
+    "k": "node/14264474069",
+    "n": "Bücherschrank",
+    "pl": "Bräunlingen",
+    "lat": 47.92795,
+    "lon": 8.44974
+   },
+   {
+    "k": "node/14267995641",
+    "n": "Bücherschrank",
+    "pl": "Oer-Erkenschwick",
+    "lat": 51.63878,
+    "lon": 7.2772
+   },
+   {
+    "k": "node/14269387001",
+    "n": "Bücherschrank",
+    "pl": "Bültum",
+    "lat": 52.0235,
+    "lon": 10.06475
+   },
+   {
+    "k": "node/14270873616",
+    "n": "Bücherschrank",
+    "pl": "Nordend, Berlin",
+    "lat": 52.58913,
+    "lon": 13.38786
+   },
+   {
+    "k": "node/14271236251",
+    "n": "Bücherschrank",
+    "pl": "Stadtfeld-Ost, Magdeburg",
+    "lat": 52.12852,
+    "lon": 11.6098
+   },
+   {
+    "k": "node/14271414981",
+    "n": "Bücherschrank",
+    "pl": "Göttingen",
+    "lat": 51.5414,
+    "lon": 9.91349
+   },
+   {
+    "k": "node/14272464961",
+    "n": "Bücherschrank",
+    "pl": "Kirnsulzbach",
+    "lat": 49.76294,
+    "lon": 7.43449
+   },
+   {
+    "k": "node/14273253442",
+    "n": "Bücherschrank",
+    "pl": "Watzelhain",
+    "lat": 50.14016,
+    "lon": 8.00683
+   },
+   {
+    "k": "node/14274419819",
+    "n": "Bücherschrank",
+    "pl": "Altenbochum, Bochum",
+    "lat": 51.46771,
+    "lon": 7.23021
+   },
+   {
+    "k": "node/14277115147",
+    "n": "Offener Bücherschrank Die Linke",
+    "pl": "Klingenberg am Main",
+    "lat": 49.78234,
+    "lon": 9.18256
+   },
+   {
+    "k": "node/14277722568",
+    "n": "Bücherschrank",
+    "pl": "Langwasser, Nürnberg",
+    "lat": 49.41361,
+    "lon": 11.12746
+   },
+   {
+    "k": "node/14279830240",
+    "n": "Bücherschrank",
+    "pl": "Karlsbrunn",
+    "lat": 49.17408,
+    "lon": 6.81026
+   },
+   {
+    "k": "node/14280051513",
+    "n": "Bücherschrank",
+    "pl": "Hinterhof",
+    "lat": 49.40595,
+    "lon": 11.09396
+   },
+   {
+    "k": "node/14284615754",
+    "n": "Kinder-Bücherschrank",
+    "pl": "Oberwälden",
+    "lat": 48.73872,
+    "lon": 9.61277
+   },
+   {
+    "k": "node/14284864134",
+    "n": "Bücherschrank",
+    "pl": "Hamfelde in Lauenburg",
+    "lat": 53.59801,
+    "lon": 10.44653
+   },
+   {
+    "k": "node/14286830605",
+    "n": "Bücherschrank",
+    "pl": "Klingetal Siedlung",
+    "lat": 52.36181,
+    "lon": 14.51316
+   },
+   {
+    "k": "node/14290220565",
+    "n": "Bücherschrank",
+    "pl": "Stock",
+    "lat": 47.86218,
+    "lon": 12.36698
+   },
+   {
+    "k": "node/14293242801",
+    "n": "Bücherschrank",
+    "pl": "Fuhlenhagen",
+    "lat": 53.56989,
+    "lon": 10.53082
+   },
+   {
+    "k": "node/14293863799",
+    "n": "Bücherschrank",
+    "pl": "Hundsmühlen",
+    "lat": 53.09715,
+    "lon": 8.17126
+   },
+   {
+    "k": "node/14294853717",
+    "n": "Bücherschrank",
+    "pl": "Vietmannsdorf",
+    "lat": 53.05019,
+    "lon": 13.53123
+   },
+   {
+    "k": "node/14295832658",
+    "n": "Bücherschrank",
+    "pl": "Langenharm",
+    "lat": 53.71819,
+    "lon": 9.99622
+   },
+   {
+    "k": "node/14296644563",
+    "n": "Bücherschrank",
+    "pl": "Fladungen",
+    "lat": 50.51961,
+    "lon": 10.15029
+   },
+   {
+    "k": "node/14296843445",
+    "n": "WortOrt",
+    "pl": "Lippstadt",
+    "lat": 51.67464,
+    "lon": 8.34427
+   },
+   {
+    "k": "node/14296853127",
+    "n": "Bücherschrank",
+    "pl": "Ostertor, Bremen",
+    "lat": 53.07209,
+    "lon": 8.82154
+   },
+   {
+    "k": "node/14298515425",
+    "n": "Bücherschrank",
+    "pl": "Neumarkt-Sankt Veit",
+    "lat": 48.36088,
+    "lon": 12.50823
+   },
+   {
+    "k": "node/14299790542",
+    "n": "Bücherbox Mildensee",
+    "pl": "Mildensee",
+    "lat": 51.82575,
+    "lon": 12.2891
+   },
+   {
+    "k": "node/14302959884",
+    "n": "Bücherschrank",
+    "pl": "Geising",
+    "lat": 50.75457,
+    "lon": 13.80495
+   },
+   {
+    "k": "node/14304683816",
+    "n": "Bücherschrank",
+    "pl": "Güster",
+    "lat": 53.53296,
+    "lon": 10.67427
+   },
+   {
+    "k": "node/14304775258",
+    "n": "Bücherschrank",
+    "pl": "Steinautal, Büchen",
+    "lat": 53.48814,
+    "lon": 10.59151
+   },
+   {
+    "k": "node/14306550559",
+    "n": "Bücherschrank",
+    "pl": "Tittling",
+    "lat": 48.72798,
+    "lon": 13.38027
+   },
+   {
+    "k": "node/14308670862",
+    "n": "Bücherschrank",
+    "pl": "Taufkirchen (Vils)",
+    "lat": 48.34348,
+    "lon": 12.13093
+   },
+   {
+    "k": "node/14310389836",
+    "n": "Bücherschrank",
+    "pl": "Koserow",
+    "lat": 54.05618,
+    "lon": 13.99752
+   },
+   {
+    "k": "node/14311847282",
+    "n": "Bücherschrank Gärtringen",
+    "pl": "Gärtringen",
+    "lat": 48.64195,
+    "lon": 8.90057
+   },
+   {
+    "k": "node/14315769624",
+    "n": "Bücherschrank",
+    "pl": "Unterschondorf",
+    "lat": 48.05204,
+    "lon": 11.10029
+   },
+   {
+    "k": "node/14315925825",
+    "n": "Bücherschrank",
+    "pl": "Buchen (Odenwald)",
+    "lat": 49.52072,
+    "lon": 9.32319
+   },
+   {
+    "k": "node/14315985165",
+    "n": "Bücherschrank",
+    "pl": "Bad Wildungen",
+    "lat": 51.12008,
+    "lon": 9.12376
+   },
+   {
+    "k": "node/14316378253",
+    "n": "Bücherschrank",
+    "pl": "Schömberg",
+    "lat": 48.78267,
+    "lon": 8.65135
+   },
+   {
+    "k": "node/14317711780",
+    "n": "Bücherzelle",
+    "pl": "Menkhofen",
+    "lat": 47.87759,
+    "lon": 11.93482
+   },
+   {
+    "k": "node/14318422381",
+    "n": "Bücherschrank",
+    "pl": "Sülldorf",
+    "lat": 53.5832,
+    "lon": 9.80873
+   },
+   {
+    "k": "node/14319803584",
+    "n": "Bücherschrank",
+    "pl": "Wittenburg",
+    "lat": 53.51113,
+    "lon": 11.07762
+   },
+   {
+    "k": "node/14319898941",
+    "n": "Bücherschrank",
+    "pl": "Böbingen an der Rems",
+    "lat": 48.81835,
+    "lon": 9.92215
+   },
+   {
+    "k": "node/14320436937",
+    "n": "Bücherschrank",
+    "pl": "Bischofsgrün",
+    "lat": 50.05153,
+    "lon": 11.79844
+   },
+   {
+    "k": "node/14321519535",
+    "n": "Bücherschrank",
+    "pl": "Ezelsdorf",
+    "lat": 49.32713,
+    "lon": 11.34592
+   },
+   {
+    "k": "node/14322618062",
+    "n": "Unna - Bücherschrank",
+    "pl": "Unna",
+    "lat": 51.53489,
+    "lon": 7.68749
+   },
+   {
+    "k": "node/14323094772",
+    "n": "Bücherschrank",
+    "pl": "Halden",
+    "lat": 51.37573,
+    "lon": 7.51341
+   },
+   {
+    "k": "node/14323227372",
+    "n": "Bücherschrank",
+    "pl": "Geyer",
+    "lat": 50.62609,
+    "lon": 12.92851
+   },
+   {
+    "k": "node/14323573143",
+    "n": "Bücherschrank",
+    "pl": "Rohrau",
+    "lat": 48.62507,
+    "lon": 8.9236
+   },
+   {
+    "k": "node/14332900026",
+    "n": "Bücherschrank",
+    "pl": "Polenz",
+    "lat": 51.02536,
+    "lon": 14.18001
+   },
+   {
+    "k": "node/14334045878",
+    "n": "Bücherschrank",
+    "pl": "Niedersedlitz, Heidenau",
+    "lat": 51.00064,
+    "lon": 13.83015
+   },
+   {
+    "k": "node/14335912119",
+    "n": "Bücherschrank",
+    "pl": "Lübstorf",
+    "lat": 53.72939,
+    "lon": 11.40675
+   },
+   {
+    "k": "node/14338231244",
+    "n": "Bücherschrank",
+    "pl": "Grumbach",
+    "lat": 51.03065,
+    "lon": 13.54985
+   },
+   {
+    "k": "node/14338809789",
+    "n": "Bücherschrank",
+    "pl": "Bonn-Castell, Bonn",
+    "lat": 50.74653,
+    "lon": 7.09433
+   },
+   {
+    "k": "node/14339699023",
+    "n": "Bücherschrank",
+    "pl": "Demern",
+    "lat": 53.74461,
+    "lon": 10.99137
+   },
+   {
+    "k": "node/14340544775",
+    "n": "Bücherzelle Venrath",
+    "pl": "Venrath",
+    "lat": 51.09103,
+    "lon": 6.37149
+   },
+   {
+    "k": "node/14341068239",
+    "n": "Bücherschrank",
+    "pl": "Ohrnberg",
+    "lat": 49.24997,
+    "lon": 9.45696
+   },
+   {
+    "k": "node/14341718251",
+    "n": "Bücherschrank",
+    "pl": "Lippersdorf",
+    "lat": 50.82872,
+    "lon": 11.79656
+   },
+   {
+    "k": "node/14341822121",
+    "n": "Bücherschrank",
+    "pl": "Adenau",
+    "lat": 50.38269,
+    "lon": 6.92924
+   },
+   {
+    "k": "node/14346133235",
+    "n": "Bücherschrank",
+    "pl": "Stapel",
+    "lat": 53.17941,
+    "lon": 9.20122
+   },
+   {
+    "k": "node/14348442655",
+    "n": "Bücherschrank",
+    "pl": "Lommersum",
+    "lat": 50.71055,
+    "lon": 6.79831
+   },
+   {
+    "k": "node/14354524101",
+    "n": "Bücherbox",
+    "pl": "Karow",
+    "lat": 52.61512,
+    "lon": 13.47077
+   },
+   {
+    "k": "node/14358008426",
+    "n": "Bücherschrank",
+    "pl": "Neu Olvenstedt",
+    "lat": 52.14823,
+    "lon": 11.58418
+   },
+   {
+    "k": "node/14359141066",
+    "n": "Eibacher Bücherschrank",
+    "pl": "Eibach",
+    "lat": 50.74496,
+    "lon": 8.32469
+   },
+   {
+    "k": "node/14364524201",
+    "n": "Bücherschrank",
+    "pl": "Hammerschmiede, Gersthofen",
+    "lat": 48.40083,
+    "lon": 10.90823
+   },
+   {
+    "k": "node/14365546464",
+    "n": "Bücherschrank",
+    "pl": "Osdorf, Schenefeld",
+    "lat": 53.57418,
+    "lon": 9.86708
+   },
+   {
+    "k": "node/14367080806",
+    "n": "Bürgerbox",
+    "pl": "Buchhalde",
+    "lat": 48.5215,
+    "lon": 9.37009
+   },
+   {
+    "k": "node/14368797425",
+    "n": "Bücherschrank",
+    "pl": "Redefin",
+    "lat": 53.3487,
+    "lon": 11.20212
+   },
+   {
+    "k": "node/14376624299",
+    "n": "Stollberg, Bücherzelle",
+    "pl": "Stollberg",
+    "lat": 50.70729,
+    "lon": 12.77819
+   },
+   {
+    "k": "node/14380208515",
+    "n": "IOS Bücherzelle",
+    "pl": "Schiedel",
+    "lat": 50.79568,
+    "lon": 12.37891
+   },
+   {
+    "k": "node/14388416137",
+    "n": "Bücherschrank Heeseplatz",
+    "pl": "Celle",
+    "lat": 52.61709,
+    "lon": 10.05555
+   },
+   {
+    "k": "node/14388967520",
+    "n": "Bücherschrank",
+    "pl": "Klein Meckelsen",
+    "lat": 53.30475,
+    "lon": 9.45177
+   },
+   {
+    "k": "node/14398677061",
+    "n": "Bücherschrank",
+    "pl": "Hirrlingen",
+    "lat": 48.41098,
+    "lon": 8.88718
+   },
+   {
+    "k": "node/14400349463",
+    "n": "Bücherschrank",
+    "pl": "Oberrot",
+    "lat": 49.01445,
+    "lon": 9.66331
+   },
+   {
+    "k": "node/14400485369",
+    "n": "Bücherschrank",
+    "pl": "Groß-Buchholz, Hannover",
+    "lat": 52.40225,
+    "lon": 9.79384
+   },
+   {
+    "k": "node/14402804552",
+    "n": "Bücherschrank",
+    "pl": "Lerchenberg, Mainz",
+    "lat": 49.95932,
+    "lon": 8.19378
+   },
+   {
+    "k": "node/14404244101",
+    "n": "Bücherschrank",
+    "pl": "Deutschbaselitz",
+    "lat": 51.28737,
+    "lon": 14.14779
+   },
+   {
+    "k": "node/14405385916",
+    "n": "Bücherschrank",
+    "pl": "Britz, Berlin",
+    "lat": 52.44633,
+    "lon": 13.42632
+   },
+   {
+    "k": "node/14407398827",
+    "n": "Bücherschrank",
+    "pl": "Friedrichshain, Berlin",
+    "lat": 52.51955,
+    "lon": 13.45836
+   },
+   {
+    "k": "node/14410155913",
+    "n": "Bücherschrank",
+    "pl": "Höxter",
+    "lat": 51.77698,
+    "lon": 9.38631
+   },
+   {
+    "k": "node/14411642318",
+    "n": "KON",
+    "pl": "Schelfstadt, Schwerin",
+    "lat": 53.63186,
+    "lon": 11.41688
+   },
+   {
+    "k": "node/14412389308",
+    "n": "Der Bücherwurm",
+    "pl": "Halchter",
+    "lat": 52.15025,
+    "lon": 10.54345
+   },
+   {
+    "k": "node/14413219123",
+    "n": "Bücherschrank",
+    "pl": "Groß Särchen",
+    "lat": 51.36706,
+    "lon": 14.3064
+   },
+   {
+    "k": "node/14415854162",
+    "n": "Bücherschrank",
+    "pl": "Brombach",
+    "lat": 47.63247,
+    "lon": 7.69357
+   },
+   {
+    "k": "node/14416863330",
+    "n": "Bücherschrank",
+    "pl": "Luga",
+    "lat": 51.24558,
+    "lon": 14.34644
+   },
+   {
+    "k": "node/14417722310",
+    "n": "Bücherschrank",
+    "pl": "Groß Flottbek, Schenefeld",
+    "lat": 53.5678,
+    "lon": 9.86426
+   },
+   {
+    "k": "node/14422938162",
+    "n": "Bücherschrank",
+    "pl": "Kösching",
+    "lat": 48.81091,
+    "lon": 11.49992
+   },
+   {
+    "k": "node/14423299680",
+    "n": "Bücherschrank",
+    "pl": "Lenting",
+    "lat": 48.81354,
+    "lon": 11.45526
+   },
+   {
+    "k": "node/14423320758",
+    "n": "Bücherschrank",
+    "pl": "Unterhaunstadt",
+    "lat": 48.78595,
+    "lon": 11.45042
+   },
+   {
+    "k": "node/14427368945",
+    "n": "Q1 Bücherbox",
+    "pl": "Bochum",
+    "lat": 51.47657,
+    "lon": 7.20166
+   },
+   {
+    "k": "node/14427554379",
+    "n": "Bücherschrank",
+    "pl": "Möhrendorf",
+    "lat": 49.63954,
+    "lon": 10.99967
+   },
+   {
+    "k": "node/14430003878",
+    "n": "Bücherschrank",
+    "pl": "Dobbrikow",
+    "lat": 52.16572,
+    "lon": 13.06182
+   },
+   {
+    "k": "node/14430270499",
+    "n": "Wundersamer Bücherschrank",
+    "pl": "Sankt Georgen, Bayreuth",
+    "lat": 49.95491,
+    "lon": 11.59355
+   },
+   {
+    "k": "node/14431391518",
+    "n": "Bücherschrank",
+    "pl": "Nieperfitz",
+    "lat": 53.15764,
+    "lon": 10.88137
+   },
+   {
+    "k": "node/14433799663",
+    "n": "Bücherschrank",
+    "pl": "Landau an der Isar",
+    "lat": 48.66958,
+    "lon": 12.69202
+   },
+   {
+    "k": "node/14434464245",
+    "n": "Bücherschrank",
+    "pl": "Kröllwitz",
+    "lat": 51.50262,
+    "lon": 11.93197
+   },
+   {
+    "k": "node/14434464246",
+    "n": "Bücherschrank",
+    "pl": "Heide-Süd",
+    "lat": 51.49824,
+    "lon": 11.93016
+   },
+   {
+    "k": "node/14437124488",
+    "n": "Bücherschrank",
+    "pl": "Höxter",
+    "lat": 51.77343,
+    "lon": 9.37668
+   },
+   {
+    "k": "node/14439317826",
+    "n": "Bücherschrank",
+    "pl": "Sennelager",
+    "lat": 51.77416,
+    "lon": 8.71695
+   },
+   {
+    "k": "node/14442291271",
+    "n": "Wilshuser Büchertausch",
+    "pl": "Wildeshausen",
+    "lat": 52.899,
+    "lon": 8.42793
+   },
+   {
+    "k": "node/14443365693",
+    "n": "Der Bücherwurm",
+    "pl": "Delmenhorst",
+    "lat": 53.0544,
+    "lon": 8.63004
+   },
+   {
+    "k": "node/14449109960",
+    "n": "Bücherzelle Bad Klosterlausnitz",
+    "pl": "Bad Klosterlausnitz",
+    "lat": 50.91642,
+    "lon": 11.86279
+   },
+   {
+    "k": "node/14449207623",
+    "n": "Bücherschrank",
+    "pl": "Quersa",
+    "lat": 51.30406,
+    "lon": 13.64683
+   },
+   {
+    "k": "node/14453249264",
+    "n": "Bücherschrank",
+    "pl": "Niederdonk",
+    "lat": 51.24445,
+    "lon": 6.69807
+   },
+   {
+    "k": "node/14454671024",
+    "n": "Bücherschrank",
+    "pl": "Hettstedt",
+    "lat": 51.64591,
+    "lon": 11.51231
+   },
+   {
+    "k": "node/14455702586",
+    "n": "Bücherschrank",
+    "pl": "Großherrischwand",
+    "lat": 47.68021,
+    "lon": 8.00739
+   },
+   {
+    "k": "node/14456655768",
+    "n": "Bücherschrank",
+    "pl": "Russow",
+    "lat": 54.06007,
+    "lon": 11.64852
+   },
+   {
+    "k": "node/14457255511",
+    "n": "Bücherschrank",
+    "pl": "Schuttertal",
+    "lat": 48.2693,
+    "lon": 7.95614
+   },
+   {
+    "k": "node/14457347646",
+    "n": "Bücherschrank",
+    "pl": "Rimschweiler",
+    "lat": 49.21957,
+    "lon": 7.37323
+   },
+   {
+    "k": "node/14457929601",
+    "n": "Bücherbox",
+    "pl": "Karow, Panketal",
+    "lat": 52.61743,
+    "lon": 13.48988
+   },
+   {
+    "k": "node/14477120932",
+    "n": "Kayher Bücherschrank",
+    "pl": "Kayh",
+    "lat": 48.57708,
+    "lon": 8.92262
+   },
+   {
+    "k": "node/14483555902",
+    "n": "Bücherschrank",
+    "pl": "Universität, München",
+    "lat": 48.14951,
+    "lon": 11.58133
+   },
+   {
+    "k": "node/14484613901",
+    "n": "Bücherschrank",
+    "pl": "Sankt Peter Dorf",
+    "lat": 54.30623,
+    "lon": 8.63955
+   },
+   {
+    "k": "node/14487887110",
+    "n": "Bücherschrank",
+    "pl": "Wendlingen am Neckar",
+    "lat": 48.67467,
+    "lon": 9.38485
+   },
+   {
+    "k": "node/14489740292",
+    "n": "Bücherschrank",
+    "pl": "Dietrichingen",
+    "lat": 49.19081,
+    "lon": 7.4142
+   },
+   {
+    "k": "node/14495002028",
+    "n": "Bücherschrank",
+    "pl": "Bohle",
+    "lat": 50.82647,
+    "lon": 6.8877
+   },
+   {
+    "k": "node/14495481328",
+    "n": "Bücherschrank",
+    "pl": "Lengefeld",
+    "lat": 50.71911,
+    "lon": 13.19274
+   },
+   {
+    "k": "node/14495658064",
+    "n": "Bücherschrank",
+    "pl": "Mornshausen",
+    "lat": 50.75197,
+    "lon": 8.59616
+   },
+   {
+    "k": "node/14497238494",
+    "n": "Kruschteltauschhäusle",
+    "pl": "Lohrbach",
+    "lat": 49.39994,
+    "lon": 9.13604
+   },
+   {
+    "k": "node/14498618209",
+    "n": "Bücherschrank",
+    "pl": "Messingen",
+    "lat": 52.46617,
+    "lon": 7.45947
+   },
+   {
+    "k": "node/14503457056",
+    "n": "BüBox",
+    "pl": "Bischofsheim in der Rhön",
+    "lat": 50.40207,
+    "lon": 10.00524
+   },
+   {
+    "k": "node/14503732910",
+    "n": "Bücherschrank",
+    "pl": "Kemnat",
+    "lat": 48.71717,
+    "lon": 9.22978
+   },
+   {
+    "k": "node/14504648401",
+    "n": "Bücherschrank Düsseldorf-Hellerhof",
+    "pl": "Düsseldorf-Hellerhof",
+    "lat": 51.13015,
+    "lon": 6.90605
+   },
+   {
+    "k": "node/14505807163",
+    "n": "Bücherschrank",
+    "pl": "Buchholz in der Nordheide",
+    "lat": 53.31918,
+    "lon": 9.86773
+   },
+   {
+    "k": "node/14506067702",
+    "n": "Bücherschrank",
+    "pl": "Bollensdorf",
+    "lat": 52.5129,
+    "lon": 13.70014
+   },
+   {
+    "k": "node/1915103474",
+    "n": "Bücherschrank",
+    "pl": "Pöhl, Schöneck",
+    "lat": 50.39584,
+    "lon": 12.33762
+   },
+   {
+    "k": "node/1942466574",
+    "n": "Bücherschrank",
+    "pl": "Ostervesede",
+    "lat": 53.15441,
+    "lon": 9.57832
+   },
+   {
+    "k": "node/246527169",
+    "n": "Bücherschrank",
+    "pl": "Ischert",
+    "lat": 49.68688,
+    "lon": 6.86956
+   },
+   {
+    "k": "node/3696161337",
+    "n": "Bücherschrank Vahrenheider Markt",
+    "pl": "Hannover-Vahrenheide",
+    "lat": 52.4115,
+    "lon": 9.75016
+   },
+   {
+    "k": "node/4444063136",
+    "n": "Oberlenninger Bücherhäusle",
+    "pl": "Oberlenningen",
+    "lat": 48.5507,
+    "lon": 9.47036
+   },
+   {
+    "k": "node/5738806823",
+    "n": "Bücherschrank",
+    "pl": "Hemslingen",
+    "lat": 53.08694,
+    "lon": 9.59867
+   },
+   {
+    "k": "node/677595344",
+    "n": "Keesburger Bücherkiste",
+    "pl": "Heidingsfeld",
+    "lat": 49.77475,
+    "lon": 9.95425
+   },
+   {
+    "k": "node/9155243904",
+    "n": "Bibel Box",
+    "pl": "Bärenwalde",
+    "lat": 50.56585,
+    "lon": 12.52899
+   },
+   {
+    "k": "node/967008271",
+    "n": "Bücherschrank",
+    "pl": "Dürrloh",
+    "lat": 50.16285,
+    "lon": 12.13844
+   },
+   {
+    "k": "way/1542846988",
+    "n": "Bücherbahnhof Ulberndorf",
+    "pl": "Ulberndorf",
+    "lat": 50.87931,
+    "lon": 13.6776
+   },
+   {
+    "k": "way/1549142214",
+    "n": "Bücherschrank",
+    "pl": "Kolochau",
+    "lat": 51.72655,
+    "lon": 13.31649
+   },
+   {
+    "k": "way/1565299245",
+    "n": "Bücherschrank",
+    "pl": "Gisingen",
+    "lat": 49.33293,
+    "lon": 6.65356
+   },
+   {
+    "k": "way/1567366020",
+    "n": "\"Bücher-Treff\" Herborn-Seelbach",
+    "pl": "Herbornseelbach",
+    "lat": 50.70015,
+    "lon": 8.34492
+   },
+   {
+    "k": "way/1574124470",
+    "n": "Lesehütte am Bildungscampus",
+    "pl": "Rückersdorf",
+    "lat": 51.56834,
+    "lon": 13.56869
+   },
+   {
+    "k": "way/519492298",
+    "n": "Bücherpavillon",
+    "pl": "Schlangenluch, Erkner",
+    "lat": 52.4229,
+    "lon": 13.8226
+   },
+   {
+    "k": "way/924932472",
+    "n": "LeseHalteStelle",
+    "pl": "Oppelhain",
+    "lat": 51.55385,
+    "lon": 13.59062
+   }
+  ],
+  "removed": 31
+ },
+ {
+  "date": "2026-12-20",
+  "added": [
+   {
     "k": "w:48.2783,8.8506",
     "n": "Bücherregal Balingen",
     "pl": "Balingen",
