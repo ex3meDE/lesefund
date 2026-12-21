@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20",
- "fetchedAt": "2026-12-20T19:22:08.199Z",
+ "updated": "2026-12-21",
+ "fetchedAt": "2026-12-21T10:42:16.868Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -21961,8 +21961,8 @@
   },
   {
    "osm": "node/12715425788",
-   "lat": 49.14124,
-   "lon": 9.22185,
+   "lat": 49.14112,
+   "lon": 9.22183,
    "name": "",
    "addr": "",
    "hours": "",
@@ -44362,6 +44362,32 @@
    "osm": "node/14506067702",
    "lat": 52.5129,
    "lon": 13.70014,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14506904601",
+   "lat": 49.28309,
+   "lon": 7.15874,
+   "name": "Öffentlicher Bücherschrank",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14507002712",
+   "lat": 48.75628,
+   "lon": 9.14448,
    "name": "",
    "addr": "",
    "hours": "",
@@ -72758,7 +72784,7 @@
    "addr": "",
    "hours": "",
    "operator": "",
-   "note": "Bücherzelle in eine alte rote englische telefonzelle",
+   "note": "Bücherzelle in eine alte rote englische Telefonzelle",
    "wheelchair": "",
    "books": "",
    "website": ""

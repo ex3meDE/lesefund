@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-21",
+  "added": [
+   {
+    "k": "node/14507002712",
+    "n": "Bücherschrank",
+    "pl": "Südheim, Stuttgart",
+    "lat": 48.75628,
+    "lon": 9.14448
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-21",
   "added": [],
   "removed": 2
  },
