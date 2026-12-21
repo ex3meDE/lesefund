@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-21",
- "fetchedAt": "2026-12-21T10:42:16.868Z",
+ "fetchedAt": "2026-12-21T21:06:21.400Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44389,6 +44389,19 @@
    "lat": 48.75628,
    "lon": 9.14448,
    "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14509459601",
+   "lat": 53.15796,
+   "lon": 8.6987,
+   "name": "Dunger Bücherbutze",
    "addr": "",
    "hours": "",
    "operator": "",

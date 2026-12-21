@@ -3,6 +3,19 @@
   "date": "2026-12-21",
   "added": [
    {
+    "k": "node/14509459601",
+    "n": "Dunger Bücherbutze",
+    "pl": "Burglesum, Ritterhude",
+    "lat": 53.15796,
+    "lon": 8.6987
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-21",
+  "added": [
+   {
     "k": "node/14507002712",
     "n": "Bücherschrank",
     "pl": "Südheim, Stuttgart",
