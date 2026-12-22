@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21",
- "fetchedAt": "2026-12-21T21:06:21.400Z",
+ "updated": "2026-12-22",
+ "fetchedAt": "2026-12-22T19:23:22.474Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -44411,6 +44411,58 @@
    "website": ""
   },
   {
+   "osm": "node/14511846636",
+   "lat": 48.69208,
+   "lon": 9.12202,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14512367708",
+   "lat": 50.71016,
+   "lon": 7.1056,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14512450950",
+   "lat": 50.77186,
+   "lon": 6.04063,
+   "name": "Bücherschrank Kullen",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14512767988",
+   "lat": 52.52146,
+   "lon": 13.69777,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
    "osm": "node/1494281198",
    "lat": 50.83096,
    "lon": 12.92354,
@@ -49371,6 +49423,19 @@
    "addr": "",
    "hours": "24/7",
    "operator": "Lions Club",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/3817161488",
+   "lat": 51.92699,
+   "lon": 7.84507,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
    "note": "",
    "wheelchair": "",
    "books": "",
