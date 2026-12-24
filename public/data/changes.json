@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-24",
+  "added": [
+   {
+    "k": "node/14516624402",
+    "n": "Bücherschrank",
+    "pl": "Wohlsdorf",
+    "lat": 53.12801,
+    "lon": 9.46312
+   }
+  ],
+  "removed": 1
+ },
+ {
   "date": "2026-12-23",
   "added": [],
   "removed": 2
