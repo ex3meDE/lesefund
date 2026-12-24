@@ -3,6 +3,19 @@
   "date": "2026-12-24",
   "added": [
    {
+    "k": "node/4883900688",
+    "n": "Bücherschrank",
+    "pl": "Villingen",
+    "lat": 50.50515,
+    "lon": 8.93503
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-24",
+  "added": [
+   {
     "k": "node/14516624402",
     "n": "Bücherschrank",
     "pl": "Wohlsdorf",

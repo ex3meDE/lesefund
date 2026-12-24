@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23",
- "fetchedAt": "2026-12-23T10:12:34.517Z",
+ "updated": "2026-12-24",
+ "fetchedAt": "2026-12-24T18:48:36.284Z",
  "datasets": [
   {
    "name": "offentliche-bucherschranke",
@@ -9,6 +9,14 @@
    "license": "CC0",
    "url": "https://www.govdata.de/suche/daten/offentliche-bucherschranke",
    "count": 20
+  },
+  {
+   "name": "standorte-der-give-boxen-und-offentlichen-bucherregale",
+   "title": "Standorte der Give-Boxen und öffentlichen Bücherregale",
+   "org": "Open.NRW",
+   "license": "dl-de/by-2.0",
+   "url": "https://www.govdata.de/suche/daten/standorte-der-give-boxen-und-offentlichen-bucherregale",
+   "count": 8
   }
  ],
  "items": [
@@ -231,6 +239,94 @@
    "note": "Standort: im Park am Altbach ·",
    "website": "www.westenergie.de/de/fuer-kommunen/regionales-engagement/kultur-und-soziales/buecherschraenke.html",
    "ds": "offentliche-bucherschranke"
+  },
+  {
+   "lat": 51.90274,
+   "lon": 7.62657,
+   "name": "Hiltrup Meesenstiege",
+   "addr": "Hiltrup am E-Center, Meesenstiege 54, 48165 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Nordrhein-Westfalen",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.90332,
+   "lon": 7.64295,
+   "name": "Hiltrup Marktallee",
+   "addr": "Hiltrup Ecke Marktallee/Hohe Geest, Hohe Geest 1, 48165 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Nordrhein-Westfalen",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.90597,
+   "lon": 7.66384,
+   "name": "Hiltrup Osttor",
+   "addr": "Hiltrup neben \"Das andere Restaurant\", Osttor 60, 48165 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "https://de.wikipedia.org/wiki/Liste_%C3%B6ffentlicher_B%C3%BCcherschr%C3%A4nke_in_Nordrhein-Westfalen",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.92621,
+   "lon": 7.62007,
+   "name": "Alte Post",
+   "addr": "Bürger- und Beratungszentrum Alte Post in Berg Fidel, Rincklakeweg 21, 48153 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.94056,
+   "lon": 7.60388,
+   "name": "Blau-Weiß Aasee",
+   "addr": "Multifunktionshaus von Blau-Weiß Aasee, Bonhoefferstraße 54, 48151 Münster",
+   "hours": "?",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.96531,
+   "lon": 7.62154,
+   "name": "Rosenplatz",
+   "addr": "Rosenplatz im Kuhviertel",
+   "hours": "immer",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.97013,
+   "lon": 7.55701,
+   "name": "Haus Mariengrund x 2",
+   "addr": "Haus Mariengrund, Nünningweg 133, 48161 Münster",
+   "hours": "immer",
+   "operator": "Ludgerusgemeinschaft e.V.",
+   "note": "Dort gibt es zwei Giveboxen: 1. Der Schrank bei den Wurzelkindern ist für Kinderkleidung, Kinderbücher und Spielzeug. 2. Der Schrank am Holzhaus bei den Eseln ist für Bücher und Alles aus dem Haushalt.",
+   "website": "https://www.haus-mariengrund.de/",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
+  },
+  {
+   "lat": 51.97123,
+   "lon": 7.61173,
+   "name": "Schloßtheater",
+   "addr": "Im Café im Schloßtheater (Kreuzviertel), Melchersstraße 81, 48149 Münster",
+   "hours": "13:30-23:00",
+   "operator": "",
+   "note": "",
+   "website": "http://wiki.muenster.org/index.php/Öffentliche_Bücherregale_in_Münster",
+   "ds": "standorte-der-give-boxen-und-offentlichen-bucherregale"
   }
  ]
 }

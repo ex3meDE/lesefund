@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-24",
- "fetchedAt": "2026-12-24T01:30:31.671Z",
+ "fetchedAt": "2026-12-24T18:48:36.284Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -52022,6 +52022,19 @@
    "name": "",
    "addr": "",
    "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/4883900688",
+   "lat": 50.50515,
+   "lon": 8.93503,
+   "name": "",
+   "addr": "",
+   "hours": "Mo-Fr 07:00-18:30; Sa 07:00-13:00",
    "operator": "",
    "note": "",
    "wheelchair": "",
