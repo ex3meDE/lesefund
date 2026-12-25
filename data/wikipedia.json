@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21",
- "fetchedAt": "2026-12-21T21:06:21.400Z",
+ "updated": "2026-12-25",
+ "fetchedAt": "2026-12-25T18:45:18.696Z",
  "pages": 62,
  "revs": {
   "Liste öffentlicher Bücherschränke in Baden-Württemberg": 261920585,
@@ -12,7 +12,7 @@
   "Liste öffentlicher Bücherschränke in Hessen": 273212411,
   "Liste öffentlicher Bücherschränke in Mecklenburg-Vorpommern": 272729554,
   "Liste öffentlicher Bücherschränke in Niedersachsen": 273249825,
-  "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen": 272696754,
+  "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen": 273357560,
   "Liste öffentlicher Bücherschränke in Rheinland-Pfalz": 272374896,
   "Liste öffentlicher Bücherschränke im Saarland": 271829038,
   "Liste öffentlicher Bücherschränke in Sachsen": 272157975,
@@ -31088,6 +31088,18 @@
    "page": "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen"
   },
   {
+   "lat": 50.62291,
+   "lon": 6.85365,
+   "name": "Bücherschrank Flamersheim",
+   "type": "",
+   "place": "Euskirchen (Flamersheim)",
+   "since": "August 2025",
+   "note": "",
+   "addr": "Horchheimer Straße/Große Höhle, Flamersheim",
+   "img": "",
+   "page": "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen"
+  },
+  {
    "lat": 50.626,
    "lon": 6.94836,
    "name": "Bücherschrank Rheinbach",
@@ -31211,24 +31223,24 @@
    "lat": 50.6513,
    "lon": 6.4929,
    "name": "Bücherschrank Hausen",
-   "type": "blauer ehem. Coca-cola Kuhlschrank",
+   "type": "ehem. Telephonzelle",
    "place": "Heimbach - Hausen",
    "since": "",
    "note": "",
    "addr": "Hausener Str. 14 bei Bushaltestelle",
-   "img": "",
+   "img": "Hausen-Heimbach_Bucherschrank.jpg",
    "page": "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen"
   },
   {
    "lat": 50.6599,
    "lon": 6.4809,
    "name": "Bücherschrank Blens",
-   "type": "",
+   "type": "ehem. Telephonzelle",
    "place": "Heimbach - Blens",
    "since": "",
    "note": "",
    "addr": "Blenser Platz 1, Parkplatz",
-   "img": "",
+   "img": "Blens-Heimbach_Bucherschrank.jpg",
    "page": "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen"
   },
   {
@@ -31250,8 +31262,8 @@
    "type": "",
    "place": "Euskirchen",
    "since": "2021-11-04",
-   "note": "Kinderbuchtausch-Schrank | | , Luisenstrasse, Luisenplätzchen",
-   "addr": "Kinderbuchtausch-Schrank | | , Luisenstrasse, Luisenplätzchen",
+   "note": "Kinderbuchtausch-Schrank",
+   "addr": "Luisenstrasse, Luisenplätzchen",
    "img": "26-11 Bücherschrank Euskirchen Luisenplätzchen 02.jpg",
    "page": "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen"
   },
@@ -33146,8 +33158,8 @@
    "type": "Bücherschrank",
    "place": "Hürth-Gleuel",
    "since": "September 2023",
-   "note": "HDG Interessengemeinschaft Gleueler Gewerbetreibender | | , Schnellermaarstraße 19",
-   "addr": "HDG Interessengemeinschaft Gleueler Gewerbetreibender | | , Schnellermaarstraße 19",
+   "note": "HDG Interessengemeinschaft Gleueler Gewerbetreibender",
+   "addr": "Schnellermaarstraße 19",
    "img": "26-01 Bücherschrank Gleuel 01.jpg",
    "page": "Liste öffentlicher Bücherschränke in Nordrhein-Westfalen"
   },
