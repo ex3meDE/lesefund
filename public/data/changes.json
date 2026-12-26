@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-26",
+  "added": [
+   {
+    "k": "node/14521383389",
+    "n": "Bücherschrank",
+    "pl": "Horgen",
+    "lat": 48.14703,
+    "lon": 8.54958
+   },
+   {
+    "k": "node/14521783639",
+    "n": "Bücherschrank",
+    "pl": "Ekholt",
+    "lat": 53.74177,
+    "lon": 9.729
+   }
+  ],
+  "removed": 0
+ },
+ {
   "date": "2026-12-24",
   "added": [
    {
