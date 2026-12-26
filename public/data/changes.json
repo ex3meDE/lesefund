@@ -3,6 +3,33 @@
   "date": "2026-12-26",
   "added": [
    {
+    "k": "node/14522831803",
+    "n": "Froschberg Bücherschränkle",
+    "pl": "Öschelbronn",
+    "lat": 48.54969,
+    "lon": 8.81975
+   },
+   {
+    "k": "node/14523215063",
+    "n": "Bücherschrank",
+    "pl": "Schiedel",
+    "lat": 51.30468,
+    "lon": 14.15599
+   },
+   {
+    "k": "node/14523400313",
+    "n": "Bücherschrank",
+    "pl": "Maxhütte-Haidhof",
+    "lat": 49.19855,
+    "lon": 12.09355
+   }
+  ],
+  "removed": 2
+ },
+ {
+  "date": "2026-12-26",
+  "added": [
+   {
     "k": "node/14521383389",
     "n": "Bücherschrank",
     "pl": "Horgen",

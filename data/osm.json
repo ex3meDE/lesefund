@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-26",
- "fetchedAt": "2026-12-26T01:14:50.741Z",
+ "fetchedAt": "2026-12-26T17:42:14.627Z",
  "items": [
   {
    "osm": "node/10000690174",
@@ -43671,8 +43671,8 @@
   },
   {
    "osm": "node/14404244101",
-   "lat": 51.28737,
-   "lon": 14.14779,
+   "lat": 51.2874,
+   "lon": 14.14771,
    "name": "",
    "addr": "",
    "hours": "",
@@ -44492,6 +44492,58 @@
    "osm": "node/14521783639",
    "lat": 53.74177,
    "lon": 9.729,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14522796608",
+   "lat": 50.65122,
+   "lon": 6.49257,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14522831803",
+   "lat": 48.54969,
+   "lon": 8.81975,
+   "name": "Froschberg Bücherschränkle",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14523215063",
+   "lat": 51.30468,
+   "lon": 14.15599,
+   "name": "",
+   "addr": "",
+   "hours": "",
+   "operator": "",
+   "note": "",
+   "wheelchair": "",
+   "books": "",
+   "website": ""
+  },
+  {
+   "osm": "node/14523400313",
+   "lat": 49.19855,
+   "lon": 12.09355,
    "name": "",
    "addr": "",
    "hours": "",
